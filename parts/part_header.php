@@ -1,48 +1,17 @@
-<header class="site-header">
-
-    <a href="./" class="acceuill">
-
-        <img
-            src="./assets/img/logo/logo_light.png"
-            alt="france municipale"
-            class="site-logo"
-        >
-
-        <span class="brand-name">
-            FRANCE<br>
-            MUNICIPALE
-        </span>
-
+<header>
+    <a href="./" aria-label="Accueil">
+        <img src="./assets/img/logo/logo_light.png" alt="france municipale" class="site-logo">
+        <span>FRANCE<br>MUNICIPALE</span>
     </a>
-
-
-    <div class="header-center">
-
-        <nav class="main-navigation">
-
-            
-
+    <div>
+        <nav aria-label="Menu du site">
+            <a href="./" aria-label="">test</a>
+            <a href="./" aria-label="">test</a>
+            <a href="./" aria-label="">test</a>
         </nav>
-
     </div>
-
-
-    <div class="header-actions">
-
-        <a href="https://www.raquettegolbeenne.fr/le-club/adhesions-et-cotisations/" class="register-button">
-            Me connecter
-        </a>
-
-
-        <button
-            id="theme-toggle"
-            class="theme-toggle"
-            aria-label="Changer le thème"
-            type="button"
-        >
-            🌙
-        </button>
-
+    <div>
+        <a href="./login.php" aria-label="Me connecter">Me connecter</a>
+        <button id="theme-toggle" aria-label="Changer de mode d'affichage" type="button">🌙</button>
     </div>
-
 </header>
