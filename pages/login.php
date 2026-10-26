@@ -10,6 +10,9 @@
         <script src="/france-municipale/assets/js/theme.js" defer></script>
     </head>
     <body>
-        <a href="/france-municipale/" aria-label="Accueil">bouton temporaire vers acceuil</a>
+        <?php require __DIR__ . '/../parts/part_header.php'; ?>
+        <?php require __DIR__ . '/../parts/part_login.php'; ?>
+        <?php require __DIR__ . '/../parts/part_signup.php'; ?>
+        <?php require __DIR__ . '/../parts/part_mdpo.php'; ?>
     </body>
 </html>
