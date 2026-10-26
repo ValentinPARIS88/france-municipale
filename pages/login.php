@@ -14,5 +14,25 @@
         <?php require __DIR__ . '/../parts/part_login.php'; ?>
         <?php require __DIR__ . '/../parts/part_signup.php'; ?>
         <?php require __DIR__ . '/../parts/part_mdpo.php'; ?>
+        <script>
+            function ShowDiv(toShow) {
+                let loginDiv = document.getElementById("login");
+                let signupDiv = document.getElementById("signup");
+                let mdpoDiv = document.getElementById("mdpo");
+                if(toShow === "mdpo") {
+                    loginDiv.display = 'none';
+                    signupDiv.display = 'none';
+                    mdpoDiv.display = '';
+                } else if(toShow === "signup") {
+                    loginDiv.display = 'none';
+                    signupDiv.display = '';
+                    mdpoDiv.display = 'none';
+                } else {
+                    loginDiv.display = '';
+                    signupDiv.display = 'none';
+                    mdpoDiv.display = 'none';
+                }
+            }
+        </script>
     </body>
 </html>
