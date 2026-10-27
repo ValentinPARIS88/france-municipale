@@ -1,3 +1,11 @@
 <div class = "login">
-    <p>Div connexion</p>
+    <h1>Se Connecter</h1>
+    <h2>Connectez-vous à votre compte France Municipales pour accéder à vos services</h2>
+    <form data-action="login">
+        <h2>Connexion</h2>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Mot de Passe<input name="mpd" type="password" required></label>
+        <button class="login-button" type="submit">Se connecter</button>
+    </form>
+    <p>Pas encore inscrit ? <a href="#" onclick='showDiv("signup");'>Créer un compte</a></p>
 </div>
