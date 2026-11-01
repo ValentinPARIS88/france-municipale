@@ -6,7 +6,7 @@
         <label>Email<input name="email" type="email" required></label>
         <label>Mot de Passe<input name="mpd" type="password" required></label>
         <a href="#" onclick='showDiv("mdpo");'>Mot de Passe oublié</a>
-        <button class="login-button" type="submit">Se connecter</button>
+        <button class="login-submit" type="submit">Se connecter</button>
     </form>
     <p>Pas encore inscrit ? <a href="#" onclick='showDiv("signup");'>Créer un compte</a></p>
 </div>
