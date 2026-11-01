@@ -8,5 +8,5 @@
         <label>Confirmer Mot de Passe<input name="cmpd" type="password" required></label>
         <button class="signup-submit" type="submit">S'inscrire</button>
     </form>
-    <p>Déjà inscrit ? <a href="#" onclick='showDiv("signup");'>Se connecter</a></p>
+    <p>Déjà inscrit ? <a href="#" onclick='showDiv("login");'>Se connecter</a></p>
 </div>
