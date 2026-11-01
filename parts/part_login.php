@@ -3,7 +3,7 @@
     <h2>Connectez-vous à votre compte France Municipales pour accéder à vos services</h2>
     <form data-action="login">
         <h2>Connexion</h2>
-        <label>Email<input name="email" type="email" required></label>
+        <label>Identifiant Unique<input name="id" type="number" required></label>
         <label>Mot de Passe<input name="mpd" type="password" required></label>
         <a href="#" onclick='showDiv("mdpo");'>Mot de Passe oublié</a>
         <button class="login-submit" type="submit">Se connecter</button>

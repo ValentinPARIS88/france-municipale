@@ -1,9 +1,18 @@
 <div id = "signup">
     <h1>S'inscrire</h1>
-    <h2>Créez un compte France Municipales pour accéder aux services</h2>
+    <h2>Créez un compte France Municipale pour accéder aux services</h2>
     <form data-action="signup">
         <h2>Inscription</h2>
-        <label>Email<input name="email" type="email" required></label>
+        <label>Nom<input name="nom" type="text" required></label>
+        <label>Prénom<input name="prenom" type="text" required></label>
+        <input type="radio" id="m" name="genre" value="m">
+        <label for="m">M</label>
+        <input type="radio" id="f" name="genre" value="f">
+        <label for="f">F</label>
+        <input type="radio" id="x" name="genre" value="x">
+        <label for="x">X</label>
+        <label>Date de Naissance<input name="date" type="date" required></label>
+        <label>Identifiant Unique<input name="id" type="number" required></label>
         <label>Mot de Passe<input name="mpd" type="password" required></label>
         <label>Confirmer Mot de Passe<input name="cmpd" type="password" required></label>
         <button class="signup-submit" type="submit">S'inscrire</button>
