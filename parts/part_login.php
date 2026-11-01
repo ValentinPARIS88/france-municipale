@@ -1,6 +1,6 @@
 <div id = "login">
     <h1>Se Connecter</h1>
-    <h2>Connectez-vous à votre compte France Municipales pour accéder à vos services</h2>
+    <h2>Connectez-vous à votre compte France Municipale pour accéder à vos services</h2>
     <form data-action="login">
         <h2>Connexion</h2>
         <label>Identifiant Unique<input name="id" type="number" required></label>
