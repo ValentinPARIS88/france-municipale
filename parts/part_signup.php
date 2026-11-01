@@ -1,3 +1,3 @@
-<div class = "signup" display = "none">
+<div id = "signup">
     <p>Div inscription</p>
 </div>

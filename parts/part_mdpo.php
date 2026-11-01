@@ -1,3 +1,3 @@
-<div class = "mdpo" display = "none">
+<div id = "mdpo">
     <p>Div mot de passe oublié</p>
 </div>

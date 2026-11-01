@@ -15,24 +15,25 @@
         <?php require __DIR__ . '/../parts/part_signup.php'; ?>
         <?php require __DIR__ . '/../parts/part_mdpo.php'; ?>
         <script>
-            function ShowDiv(toShow) {
+            function showDiv(toShow) {
                 let loginDiv = document.getElementById("login");
                 let signupDiv = document.getElementById("signup");
                 let mdpoDiv = document.getElementById("mdpo");
                 if(toShow === "mdpo") {
-                    loginDiv.display = 'none';
-                    signupDiv.display = 'none';
-                    mdpoDiv.display = '';
+                    loginDiv.style.display = 'none';
+                    signupDiv.style.display = 'none';
+                    mdpoDiv.style.display = '';
                 } else if(toShow === "signup") {
-                    loginDiv.display = 'none';
-                    signupDiv.display = '';
-                    mdpoDiv.display = 'none';
+                    loginDiv.style.display = 'none';
+                    signupDiv.style.display = '';
+                    mdpoDiv.style.display = 'none';
                 } else {
-                    loginDiv.display = '';
-                    signupDiv.display = 'none';
-                    mdpoDiv.display = 'none';
+                    loginDiv.style.display = '';
+                    signupDiv.style.display = 'none';
+                    mdpoDiv.style.display = 'none';
                 }
             }
+            showDiv("login");
         </script>
     </body>
 </html>
