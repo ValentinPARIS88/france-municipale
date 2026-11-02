@@ -4,7 +4,7 @@
     <form data-action="login">
         <h2>Connexion</h2>
         <label>Identifiant Unique<input name="id" type="number" required></label>
-        <label>Mot de Passe<input name="mpd" type="password" required></label>
+        <label class="mdp">Mot de Passe<input name="mpd" type="password" required></label>
         <a href="#" onclick='showDiv("mdpo");'>Mot de Passe oublié</a>
         <button class="login-submit" type="submit">Se connecter</button>
     </form>

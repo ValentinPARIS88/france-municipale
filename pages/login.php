@@ -6,6 +6,7 @@
         <title>Connexion — France Municipale</title>
         <link rel="stylesheet" href="/france-municipale/assets/css/root.css">
         <link rel="stylesheet" href="/france-municipale/assets/css/style.css">
+        <link rel="stylesheet" href="/france-municipale/assets/css/login.css">
         <link rel="icon" href="/france-municipale/assets/img/logo/logo_light.png">
         <script src="/france-municipale/assets/js/theme.js" defer></script>
         <script src="/france-municipale/assets/js/login divs.js" dynamic_div></script>

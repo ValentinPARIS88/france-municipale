@@ -1,0 +1,82 @@
+h1,h2,p{
+    text-align: center;
+}
+
+h1{
+    color: var(--couleur-title);
+    font-size: 50px;
+}
+
+form{
+    background-color: var(--couleur-card);
+    border-radius: 35px;
+    margin-top: 4%;
+    width: 25%;
+    margin-left: 37.5%;
+    padding-top: 0.3%;
+    padding-left: 1.5%;
+    padding-right: 1.5%;
+    padding-bottom: 1%;
+}
+
+form h2{
+    font-size: 30px;
+    color: var(--couleur-primary-light);
+}
+
+form:not(.genre) label{
+    display: block;
+    margin-bottom: 25px;
+    font-weight: bold;
+    padding-right: 3%;
+    color: var(--couleur-text);
+}
+
+form:not(.genre) label input{
+    display: block;
+    width: 100%;
+    font-weight: normal;
+    margin-top: 10px;
+}
+
+form .genre{
+    display:flex;
+    flex-direction: row;
+    font-weight: bold;
+    color: var(--couleur-text);
+}
+
+form p{
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 0px;
+    padding-bottom: 0px;
+    color: var(--couleur-text);
+}
+
+form .genre label{
+    padding-top: 30px;
+}
+
+form a{
+    font-size: 12px;
+}
+
+form button{
+    margin-left: 78%;
+    background-color: var(--couleur-primary);
+    color: var(--couleur-primary-light);
+    padding: 7px 10px;
+    display: block;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    transition: .25s;
+}
+form button.login-submit{
+    margin-left: 74%;
+}
