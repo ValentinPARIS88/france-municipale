@@ -1,7 +1,10 @@
-DirectoryIndex pages/index.php
-
+Options -MultiViews
 RewriteEngine On
 
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.+?)/?$ pages/$1.php [L]
+DirectoryIndex pages/index.php
+RewriteRule ^$ pages/index.php [L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^([^/]+)/?$ pages/$1.php [L]
