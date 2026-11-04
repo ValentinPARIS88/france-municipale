@@ -10,6 +10,10 @@
         <script src="/france-municipale/assets/js/theme.js" defer></script>
     </head>
     <body>
-        <?php require __DIR__ . '/../parts/part_header.php'; ?>
+        <?php
+            require __DIR__ . '/../parts/part_header.php';
+            require __DIR__ . '/../parts/part_connect.php';
+            $bdd = db_connect();
+        ?>
     </body>
 </html>
