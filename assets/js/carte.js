@@ -58,8 +58,14 @@ document.addEventListener('DOMContentLoaded', () => {
     fiche.append(blocNom, blocCode, blocPopulation);
     cartePage.appendChild(fiche);
 
+
+    // ==========================================
+    // GESTION DES LABELS ET DES ÉLÉMENTS SVG
+    // ==========================================
+
     function lireLabel(element) {
-        return element.getAttributeNS(namespaceInkscape, 'label') || element.getAttribute('inkscape:label') || '';
+        return element.getAttributeNS(namespaceInkscape, 'label') ||
+            element.getAttribute('inkscape:label') || '';
     }
 
     function estUnGroupe(element) {
@@ -77,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         while (courant && courant.parentElement !== parent) {
             courant = courant.parentElement;
+
             if (!courant) return null;
         }
 
@@ -88,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         while (courant && courant !== carte) {
             if (courant.localName === 'path') return courant;
+
             courant = courant.parentElement;
         }
 
@@ -99,9 +107,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return Array.from(departement.children).find(element =>
             estUnGroupe(element) &&
-            (element.id.startsWith('M_') || lireLabel(element).toLowerCase().includes('métropole'))
+            (
+                element.id.startsWith('M_') ||
+                lireLabel(element).toLowerCase().includes('métropole')
+            )
         ) || null;
     }
+
+
+    // ==========================================
+    // INFORMATIONS DES COMMUNES
+    // ==========================================
 
     function obtenirInfosCommune(path) {
         const label = lireLabel(path).trim();
@@ -137,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function afficherFicheCommune(path) {
         const informations = obtenirInfosCommune(path);
+
         if (!informations) return;
 
         nomCommune.textContent = informations.nom;
@@ -152,8 +169,16 @@ document.addEventListener('DOMContentLoaded', () => {
         cartePage.classList.remove('carte-avec-fiche');
     }
 
+
+    // ==========================================
+    // GESTION DU SURVOL
+    // ==========================================
+
     function effacerSurvol() {
-        if (elementSurvole) elementSurvole.classList.remove('carte-survolee');
+        if (elementSurvole) {
+            elementSurvole.classList.remove('carte-survolee');
+        }
+
         elementSurvole = null;
     }
 
@@ -161,15 +186,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (niveauCarte === 'france') return carte;
         if (niveauCarte === 'region') return regionSelectionnee;
         if (niveauCarte === 'departement') return departementSelectionne;
+
         return null;
     }
+
+
+    // ==========================================
+    // FILTRAGE DE LA CARTE
+    // ==========================================
 
     function masquerFreres(element, uniquementGroupes = true) {
         if (!element || !element.parentElement) return;
 
         Array.from(element.parentElement.children).forEach(frere => {
             if (frere === element) return;
+
             if (uniquementGroupes && !estUnGroupe(frere)) return;
+
             frere.classList.add('carte-masquee');
         });
     }
@@ -192,7 +225,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const region = obtenirElementDirect(departementSelectionne, carte);
 
-        if (region) masquerFreres(region);
+        if (region) {
+            masquerFreres(region);
+        }
 
         if (niveauCarte === 'departement') {
             masquerFreres(departementSelectionne);
@@ -204,6 +239,11 @@ document.addEventListener('DOMContentLoaded', () => {
             masquerFreres(metropoleSelectionnee, false);
         }
     }
+
+
+    // ==========================================
+    // HISTORIQUE DE NAVIGATION
+    // ==========================================
 
     function sauvegarderEtat() {
         historique.push({
@@ -225,117 +265,219 @@ document.addEventListener('DOMContentLoaded', () => {
         metropoleSelectionnee = etat.metropole;
 
         carte.setAttribute('viewBox', etat.viewBox);
+
         mettreAJourInterface();
     }
+
+
+    // ==========================================
+    // INTERFACE
+    // ==========================================
 
     function mettreAJourInterface() {
         boutonRetour.hidden = niveauCarte === 'france';
 
         if (niveauCarte === 'france') {
             titreCarte.textContent = 'Carte Interactive de France';
+
         } else if (niveauCarte === 'region') {
-            titreCarte.textContent = 'Carte Interactive ' + obtenirNomElement(regionSelectionnee);
+            titreCarte.textContent =
+                'Carte Interactive ' + obtenirNomElement(regionSelectionnee);
+
         } else if (niveauCarte === 'departement') {
-            titreCarte.textContent = 'Carte Interactive ' + obtenirNomElement(departementSelectionne);
+            titreCarte.textContent =
+                'Carte Interactive ' + obtenirNomElement(departementSelectionne);
+
         } else if (niveauCarte === 'metropole') {
-            titreCarte.textContent = 'Carte Interactive ' + obtenirNomElement(metropoleSelectionnee);
+            titreCarte.textContent =
+                'Carte Interactive ' + obtenirNomElement(metropoleSelectionnee);
         }
 
         appliquerFiltrageCarte();
     }
+
+
+    // ==========================================
+    // ZOOM CORRIGÉ POUR LES TERRITOIRES D'OUTRE-MER
+    // ==========================================
 
     function zoomerSurElement(element) {
         if (!element) return;
 
         try {
             const boite = element.getBBox();
+
             if (!boite.width || !boite.height) return;
 
-            const marge = 1.12;
-            let largeur = boite.width * marge;
-            let hauteur = boite.height * marge;
+            // Récupération des matrices de transformation SVG.
+            const matriceElement = element.getCTM();
+            const matriceCarte = carte.getCTM();
 
+            if (!matriceElement || !matriceCarte) return;
+
+            // Conversion des coordonnées de l'élément
+            // vers le système de coordonnées du SVG principal.
+            const matrice = matriceCarte.inverse().multiply(matriceElement);
+
+            // Récupération des quatre coins de la boîte.
+            const coins = [
+                [boite.x, boite.y],
+                [boite.x + boite.width, boite.y],
+                [boite.x, boite.y + boite.height],
+                [boite.x + boite.width, boite.y + boite.height]
+            ].map(([x, y]) => {
+                const point = carte.createSVGPoint();
+
+                point.x = x;
+                point.y = y;
+
+                return point.matrixTransform(matrice);
+            });
+
+            // Calcul des nouvelles limites réelles.
+            const minX = Math.min(...coins.map(point => point.x));
+            const maxX = Math.max(...coins.map(point => point.x));
+
+            const minY = Math.min(...coins.map(point => point.y));
+            const maxY = Math.max(...coins.map(point => point.y));
+
+            const largeurBoite = maxX - minX;
+            const hauteurBoite = maxY - minY;
+
+            if (!largeurBoite || !hauteurBoite) return;
+
+            // Marge autour du territoire.
+            const marge = 1.12;
+
+            let largeur = largeurBoite * marge;
+            let hauteur = hauteurBoite * marge;
+
+            // Conservation du rapport initial du SVG.
             if (largeur / hauteur < rapportInitial) {
                 largeur = hauteur * rapportInitial;
             } else {
                 hauteur = largeur / rapportInitial;
             }
 
-            const centreX = boite.x + boite.width / 2;
-            const centreY = boite.y + boite.height / 2;
+            const centreX = (minX + maxX) / 2;
+            const centreY = (minY + maxY) / 2;
 
+            // Application du nouveau viewBox.
             carte.setAttribute('viewBox', [
                 centreX - largeur / 2,
                 centreY - hauteur / 2,
                 largeur,
                 hauteur
             ].join(' '));
+
         } catch (erreur) {
             console.error('Impossible de zoomer sur cet élément :', erreur);
         }
     }
+
+
+    // ==========================================
+    // NAVIGATION FRANCE
+    // ==========================================
 
     function afficherFrance() {
         effacerSurvol();
         fermerFicheCommune();
 
         niveauCarte = 'france';
+
         regionSelectionnee = null;
         departementSelectionne = null;
         metropoleSelectionnee = null;
 
         carte.setAttribute('viewBox', viewBoxInitialTexte);
+
         historique.length = 0;
+
         mettreAJourInterface();
     }
+
+
+    // ==========================================
+    // NAVIGATION RÉGION
+    // ==========================================
 
     function afficherRegion(region) {
         effacerSurvol();
         fermerFicheCommune();
 
         niveauCarte = 'region';
+
         regionSelectionnee = region;
         departementSelectionne = null;
         metropoleSelectionnee = null;
 
         zoomerSurElement(region);
+
         mettreAJourInterface();
     }
+
+
+    // ==========================================
+    // NAVIGATION DÉPARTEMENT
+    // ==========================================
 
     function afficherDepartement(departement) {
         effacerSurvol();
         fermerFicheCommune();
 
         niveauCarte = 'departement';
+
         departementSelectionne = departement;
         metropoleSelectionnee = trouverGroupeMetropole(departement);
 
         zoomerSurElement(departement);
+
         mettreAJourInterface();
     }
+
+
+    // ==========================================
+    // NAVIGATION MÉTROPOLE DE LYON
+    // ==========================================
 
     function afficherMetropole(metropole) {
         effacerSurvol();
         fermerFicheCommune();
 
         niveauCarte = 'metropole';
+
         metropoleSelectionnee = metropole;
 
         zoomerSurElement(metropole);
+
         mettreAJourInterface();
     }
 
+
+    // ==========================================
+    // RETOUR EN ARRIÈRE
+    // ==========================================
+
     function revenirEnArriere() {
         if (!historique.length) return;
+
         restaurerEtat(historique.pop());
     }
 
     boutonRetour.addEventListener('click', revenirEnArriere);
 
+
+    // ==========================================
+    // CLICS SUR LA CARTE
+    // ==========================================
+
     carte.addEventListener('click', event => {
         const cible = event.target;
 
+        // NIVEAU 1 : FRANCE -> RÉGION
         if (niveauCarte === 'france') {
+
             const region = obtenirElementDirect(cible, carte);
 
             if (estUnGroupe(region)) {
@@ -346,8 +488,14 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+
+        // NIVEAU 2 : RÉGION -> DÉPARTEMENT
         if (niveauCarte === 'region') {
-            const departement = obtenirElementDirect(cible, regionSelectionnee);
+
+            const departement = obtenirElementDirect(
+                cible,
+                regionSelectionnee
+            );
 
             if (estUnGroupe(departement)) {
                 sauvegarderEtat();
@@ -357,8 +505,15 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+
+        // NIVEAU 3 : DÉPARTEMENT -> COMMUNE
+        // Exception : DÉPARTEMENT 69 -> MÉTROPOLE DE LYON
         if (niveauCarte === 'departement') {
-            if (metropoleSelectionnee && metropoleSelectionnee.contains(cible)) {
+
+            if (
+                metropoleSelectionnee &&
+                metropoleSelectionnee.contains(cible)
+            ) {
                 sauvegarderEtat();
                 afficherMetropole(metropoleSelectionnee);
                 return;
@@ -366,36 +521,61 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const path = obtenirPath(cible);
 
-            if (path && departementSelectionne.contains(path)) {
+            if (
+                path &&
+                departementSelectionne.contains(path)
+            ) {
                 afficherFicheCommune(path);
             }
 
             return;
         }
 
+
+        // NIVEAU 4 : MÉTROPOLE DE LYON -> COMMUNE
         if (niveauCarte === 'metropole') {
+
             const path = obtenirPath(cible);
 
-            if (path && metropoleSelectionnee.contains(path)) {
+            if (
+                path &&
+                metropoleSelectionnee.contains(path)
+            ) {
                 afficherFicheCommune(path);
             }
         }
     });
 
+
+    // ==========================================
+    // SURVOL DES RÉGIONS ET DÉPARTEMENTS
+    // ==========================================
+
     carte.addEventListener('pointermove', event => {
         const contenant = obtenirContenantActif();
+
         if (!contenant) return;
 
-        const elementDirect = obtenirElementDirect(event.target, contenant);
-        let nouvelElementSurvole = estUnGroupe(elementDirect) ? elementDirect : null;
+        const elementDirect = obtenirElementDirect(
+            event.target,
+            contenant
+        );
 
-        if (niveauCarte === 'departement' && nouvelElementSurvole !== metropoleSelectionnee) {
+        let nouvelElementSurvole = estUnGroupe(elementDirect)
+            ? elementDirect
+            : null;
+
+        if (
+            niveauCarte === 'departement' &&
+            nouvelElementSurvole !== metropoleSelectionnee
+        ) {
             nouvelElementSurvole = null;
         }
 
         if (nouvelElementSurvole === elementSurvole) return;
 
         effacerSurvol();
+
         elementSurvole = nouvelElementSurvole;
 
         if (elementSurvole) {
@@ -403,7 +583,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+
+    // Suppression du survol en quittant la carte.
     carte.addEventListener('pointerleave', effacerSurvol);
 
+
+    // ==========================================
+    // INITIALISATION
+    // ==========================================
+
     afficherFrance();
+
 });
