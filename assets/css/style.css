@@ -1,4 +1,5 @@
 /* #region Header */
+
 header {
     background-color: var(--couleur-card);
     display: flex;
@@ -10,7 +11,7 @@ header {
     border-image: linear-gradient(to right, var(--couleur-primary) 0% 33.33%, #FFFFFF 33.33% 66.66%, var(--couleur-secondary) 66.66% 100%) 1;
 }
 
-header > a {
+header>a {
     display: flex;
     align-items: center;
     text-decoration: none;
@@ -19,17 +20,17 @@ header > a {
     transition: .25s;
 }
 
-header > a:hover {
+header>a:hover {
     color: var(--couleur-secondary);
     transition: .25s;
 }
 
-header > a > img {
+header>a>img {
     width: 65px;
     height: auto;
 }
 
-header > a > span {
+header>a>span {
     line-height: 1;
 }
 
@@ -78,7 +79,9 @@ header > a > span {
     background: var(--couleur-secondary);
 }
 
+
 /* #region nav */
+
 nav {
     display: flex;
     align-items: center;
@@ -86,7 +89,7 @@ nav {
     gap: 38px;
 }
 
-nav > ul {
+nav>ul {
     display: flex;
     align-items: center;
     gap: 38px;
@@ -100,7 +103,8 @@ nav li {
     list-style: none;
 }
 
-nav a, nav p {
+nav a,
+nav p {
     display: inline-block;
     text-decoration: none;
     color: var(--couleur-title);
@@ -110,18 +114,18 @@ nav a, nav p {
     transition: color 0.25s ease;
 }
 
-nav > ul > li > a,
-nav > ul > li > p {
+nav>ul>li>a,
+nav>ul>li>p {
     border-bottom: 2px solid var(--couleur-title);
     padding-bottom: 3px;
 }
 
-nav > ul > li > a:hover {
+nav>ul>li>a:hover {
     color: var(--couleur-secondary);
     border-color: var(--couleur-secondary);
 }
 
-nav li > ul {
+nav li>ul {
     display: none;
     position: absolute;
     top: 100%;
@@ -135,12 +139,12 @@ nav li > ul {
     z-index: 1000;
 }
 
-nav li:hover > ul,
-nav li:focus-within > ul {
+nav li:hover>ul,
+nav li:focus-within>ul {
     display: block;
 }
 
-nav li > ul a {
+nav li>ul a {
     display: block;
     padding: 10px 16px;
     font-size: 14px;
@@ -150,18 +154,18 @@ nav li > ul a {
     white-space: nowrap;
 }
 
-nav li > ul a:hover {
+nav li>ul a:hover {
     background-color: var(--couleur-secondary);
     color: var(--couleur-secondary-light);
 }
 
-nav li > ul li > ul {
+nav li>ul li>ul {
     top: 0;
     left: 100%;
 }
 
-nav > ul > li:has(> ul) > a::after,
-nav > ul > li:has(> ul) > p::after {
+nav>ul>li:has(> ul)>a::after,
+nav>ul>li:has(> ul)>p::after {
     content: " ▾";
     display: inline-block;
     font-size: 14px;
@@ -169,22 +173,23 @@ nav > ul > li:has(> ul) > p::after {
     transition: transform 0.25s ease;
 }
 
-nav > ul > li:has(> ul):hover > a::after,
-nav > ul > li:has(> ul):hover > p::after {
+nav>ul>li:has(> ul):hover>a::after,
+nav>ul>li:has(> ul):hover>p::after {
     transform: rotate(180deg);
 }
 
-nav li > ul > li:has(> ul) > a::after {
+nav li>ul>li:has(> ul)>a::after {
     content: " ›";
     float: right;
     margin-left: 15px;
     font-size: 18px;
 }
 
-nav li:hover > ul,
-nav li:focus-within > ul {
+nav li:hover>ul,
+nav li:focus-within>ul {
     display: block;
 }
+
 
 /* #endregion */
 
@@ -211,7 +216,24 @@ nav li:focus-within > ul {
     pointer-events: none;
 }
 
+
 /* #endregion */
+
+
+/* #region footer */
+
+.footer-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    gap: 35px;
+}
+
+
+/* #endregion */
+
 
 /* #region Carte interactive */
 
@@ -278,7 +300,9 @@ nav li:focus-within > ul {
     max-height: none;
 }
 
+
 /* Communes de la carte */
+
 .carte-interactive svg path {
     fill: var(--couleur-bg) !important;
     stroke: var(--couleur-text) !important;
@@ -287,7 +311,9 @@ nav li:focus-within > ul {
     transition: fill 0.15s ease;
 }
 
+
 /* Survol d'une commune */
+
 .carte-interactive svg path:hover {
     fill: var(--couleur-primary-light) !important;
 }
@@ -296,7 +322,9 @@ nav li:focus-within > ul {
     fill: var(--couleur-secondary-hover) !important;
 }
 
+
 /* Survol d'une région ou d'un département entier */
+
 .carte-interactive svg g.carte-survolee path {
     fill: var(--couleur-primary-light) !important;
 }
@@ -305,18 +333,20 @@ nav li:focus-within > ul {
     fill: var(--couleur-secondary-hover) !important;
 }
 
+
 /* Curseur sur les éléments interactifs */
+
 .carte-interactive svg g[id] {
     cursor: pointer;
 }
 
+
 /* Disposition de la carte avec la fiche commune */
+
 .carte-page.carte-avec-fiche {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
-    grid-template-areas:
-        "entete fiche"
-        "carte fiche";
+    grid-template-areas: "entete fiche" "carte fiche";
     align-items: start;
     gap: 20px;
     width: calc(100% - 20px);
@@ -336,7 +366,9 @@ nav li:focus-within > ul {
     margin: 0;
 }
 
+
 /* Fiche commune */
+
 .carte-fiche-commune {
     grid-area: fiche;
     display: flex;
@@ -348,7 +380,7 @@ nav li:focus-within > ul {
     display: none;
 }
 
-.carte-fiche-commune > * {
+.carte-fiche-commune>* {
     padding: 18px 20px;
     background-color: var(--couleur-card);
     color: var(--couleur-text);
@@ -356,9 +388,12 @@ nav li:focus-within > ul {
     box-shadow: var(--ombre-card);
 }
 
+
 /* Masquer les groupes non sélectionnés du SVG */
+
 .carte-interactive svg .carte-masquee {
     display: none !important;
 }
+
 
 /* #endregion */
