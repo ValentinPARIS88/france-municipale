@@ -15,5 +15,9 @@
             require __DIR__ . '/../parts/part_connect.php';
             $bdd = db_connect();
         ?>
+        <h1>Liste des élections programmées</h1>
+        <div class="liste">
+            /*un div de classe "element" pour chaque éléction*/
+        </div>
     </body>
 </html>
