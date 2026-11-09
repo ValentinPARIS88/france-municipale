@@ -1,11 +1,54 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const carte = document.querySelector('.carte-interactive svg');
+document.addEventListener('DOMContentLoaded', async () => {
+    const conteneurCarte = document.querySelector('.carte-interactive');
+    const chargement = document.getElementById('carte-chargement');
+
+    if (!conteneurCarte) return;
+
+    try {
+        const reponse = await fetch('/france-municipale/assets/communes/France_communes.svg');
+
+        if (!reponse.ok) {
+            throw new Error(`Erreur HTTP : ${reponse.status}`);
+        }
+
+        const svgTexte = await reponse.text();
+        const parseur = new DOMParser();
+        const documentSVG = parseur.parseFromString(svgTexte, 'image/svg+xml');
+
+        if (documentSVG.querySelector('parsererror')) {
+            throw new Error('Le fichier SVG contient une erreur XML.');
+        }
+
+        const svg = documentSVG.documentElement;
+
+        if (svg.localName !== 'svg') {
+            throw new Error('Le document chargé ne contient pas de SVG.');
+        }
+
+        conteneurCarte.appendChild(document.importNode(svg, true));
+
+        if (chargement) chargement.remove();
+    } catch (erreur) {
+        console.error('Erreur de chargement de la carte :', erreur);
+
+        if (chargement) {
+            chargement.innerHTML = `
+                <p>Impossible de charger la carte.</p>
+                <button type="button" onclick="location.reload()">Réessayer</button>
+            `;
+        }
+
+        return;
+    }
+
+    const carte = conteneurCarte.querySelector('svg');
     const cartePage = document.querySelector('.carte-page');
     const titreCarte = document.getElementById('carte-titre');
     const boutonRetour = document.getElementById('carte-retour');
+    const boutonSubdivisions = document.getElementById('carte-subdivisions');
     const namespaceInkscape = 'http://www.inkscape.org/namespaces/inkscape';
 
-    if (!carte || !cartePage || !titreCarte || !boutonRetour) {
+    if (!carte || !cartePage || !titreCarte || !boutonRetour || !boutonSubdivisions) {
         console.error('Un élément nécessaire à la carte interactive est introuvable.');
         return;
     }
@@ -19,6 +62,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let departementSelectionne = null;
     let metropoleSelectionnee = null;
     let elementSurvole = null;
+    let communeSelectionnee = null;
+    let contexteSubdivision = null;
+
     const historique = [];
 
     const fiche = document.createElement('aside');
@@ -41,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const codeCommune = document.createElement('p');
     codeCommune.id = 'carte-fiche-code';
-
     blocCode.append(titreCode, codeCommune);
 
     const blocPopulation = document.createElement('div');
@@ -52,18 +97,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const populationCommune = document.createElement('p');
     populationCommune.id = 'carte-fiche-population';
-
     blocPopulation.append(titrePopulation, populationCommune);
 
     fiche.append(blocNom, blocCode, blocPopulation);
     cartePage.appendChild(fiche);
 
     function lireLabel(element) {
-        return element.getAttributeNS(namespaceInkscape, 'label') || element.getAttribute('inkscape:label') || '';
+        return element.getAttributeNS(namespaceInkscape, 'label') ||
+            element.getAttribute('inkscape:label') || '';
     }
 
     function estUnGroupe(element) {
-        return element && element.localName === 'g';
+        return Boolean(element && element.localName === 'g');
     }
 
     function obtenirNomElement(element) {
@@ -77,10 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         while (courant && courant.parentElement !== parent) {
             courant = courant.parentElement;
-            if (!courant) return null;
         }
 
-        return courant;
+        return courant || null;
     }
 
     function obtenirPath(element) {
@@ -99,28 +143,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return Array.from(departement.children).find(element =>
             estUnGroupe(element) &&
-            (element.id.startsWith('M_') || lireLabel(element).toLowerCase().includes('métropole'))
+            (
+                element.id.startsWith('M_') ||
+                lireLabel(element).toLowerCase().includes('métropole')
+            )
         ) || null;
     }
 
     function obtenirInfosCommune(path) {
         const label = lireLabel(path).trim();
-        const correspondance = label.match(/^([A-Za-z0-9]{5})\s+(.+)$/);
+        const correspondance = label.match(/^([A-Za-z0-9-]{5,12})\s+(.+)$/);
 
-        if (!correspondance) return null;
+        if (!correspondance) {
+            return {
+                nom: label || path.id || 'Subdivision',
+                code: path.id || 'Non renseigné',
+                population: 'Non renseignée'
+            };
+        }
 
         const code = correspondance[1];
         let reste = correspondance[2].trim();
         let population = '';
-
         const correspondancePopulation = reste.match(/^(.*?)\s+([\d\s]+)$/);
 
         if (correspondancePopulation) {
             reste = correspondancePopulation[1].trim();
             population = correspondancePopulation[2].replace(/\s/g, '');
         }
-
-        if (!reste) return null;
 
         if (population && !Number.isNaN(Number(population))) {
             population = new Intl.NumberFormat('fr-FR').format(Number(population));
@@ -129,15 +179,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         return {
-            nom: reste,
-            code: code,
-            population: population
+            nom: reste || label,
+            code,
+            population
         };
     }
 
     function afficherFicheCommune(path) {
         const informations = obtenirInfosCommune(path);
-        if (!informations) return;
 
         nomCommune.textContent = informations.nom;
         codeCommune.textContent = informations.code;
@@ -152,15 +201,140 @@ document.addEventListener('DOMContentLoaded', () => {
         cartePage.classList.remove('carte-avec-fiche');
     }
 
+    function effacerSelectionCommune() {
+        if (communeSelectionnee) {
+            communeSelectionnee.classList.remove('carte-commune-selectionnee');
+        }
+
+        communeSelectionnee = null;
+    }
+
+    function selectionnerCommune(path) {
+        if (!path || communeSelectionnee === path) return;
+
+        effacerSelectionCommune();
+        communeSelectionnee = path;
+        communeSelectionnee.classList.add('carte-commune-selectionnee');
+    }
+
     function effacerSurvol() {
-        if (elementSurvole) elementSurvole.classList.remove('carte-survolee');
+        if (elementSurvole) {
+            elementSurvole.classList.remove('carte-survolee');
+        }
+
         elementSurvole = null;
+    }
+
+    function trouverContexteSubdivision(path) {
+        let expression = null;
+        let libelle = '';
+        let type = '';
+
+        if (path.id === '75056') {
+            expression = /^751/;
+            libelle = 'les arrondissements de Paris';
+            type = 'arrondissements';
+        } else if (path.id === '69123') {
+            expression = /^6938[1-9]$/;
+            libelle = 'les arrondissements de Lyon';
+            type = 'arrondissements';
+        } else if (path.id === '13055') {
+            expression = /^13055-(I|II|III|IV|V|VI|VII|VIII)$/;
+            libelle = 'les secteurs de Marseille';
+            type = 'secteurs';
+        } else {
+            return null;
+        }
+
+        const parent = path.parentElement;
+        const subdivisions = Array.from(parent.children).filter(element =>
+            element.localName === 'path' && expression.test(element.id)
+        );
+
+        if (!subdivisions.length) return null;
+
+        return {
+            mainPath: path,
+            subdivisions,
+            libelle,
+            type,
+            actif: false
+        };
+    }
+
+    function actualiserBoutonSubdivisions() {
+        if (!contexteSubdivision) {
+            boutonSubdivisions.hidden = true;
+            boutonSubdivisions.textContent = 'Afficher les subdivisions';
+            boutonSubdivisions.setAttribute('aria-pressed', 'false');
+            return;
+        }
+
+        boutonSubdivisions.hidden = false;
+        boutonSubdivisions.textContent = contexteSubdivision.actif
+            ? 'Masquer ' + contexteSubdivision.libelle
+            : 'Afficher ' + contexteSubdivision.libelle;
+        boutonSubdivisions.setAttribute('aria-pressed', String(contexteSubdivision.actif));
+    }
+
+    function effacerContexteSubdivision() {
+        if (contexteSubdivision) {
+            contexteSubdivision.mainPath.classList.remove('carte-subdivisions-masque');
+        }
+
+        contexteSubdivision = null;
+        actualiserBoutonSubdivisions();
+    }
+
+    function gererSelectionPath(path) {
+        if (!path) return;
+
+        if (
+            contexteSubdivision &&
+            contexteSubdivision.actif &&
+            contexteSubdivision.subdivisions.includes(path)
+        ) {
+            selectionnerCommune(path);
+            afficherFicheCommune(path);
+            actualiserBoutonSubdivisions();
+            return;
+        }
+
+        effacerContexteSubdivision();
+        effacerSelectionCommune();
+
+        const nouveauContexte = trouverContexteSubdivision(path);
+
+        if (nouveauContexte) {
+            contexteSubdivision = nouveauContexte;
+        }
+
+        selectionnerCommune(path);
+        afficherFicheCommune(path);
+        actualiserBoutonSubdivisions();
+    }
+
+    function basculerSubdivisions() {
+        if (!contexteSubdivision) return;
+
+        contexteSubdivision.actif = !contexteSubdivision.actif;
+        effacerSelectionCommune();
+        fermerFicheCommune();
+
+        if (contexteSubdivision.actif) {
+            contexteSubdivision.mainPath.classList.add('carte-subdivisions-masque');
+        } else {
+            contexteSubdivision.mainPath.classList.remove('carte-subdivisions-masque');
+        }
+
+        actualiserBoutonSubdivisions();
     }
 
     function obtenirContenantActif() {
         if (niveauCarte === 'france') return carte;
         if (niveauCarte === 'region') return regionSelectionnee;
         if (niveauCarte === 'departement') return departementSelectionne;
+        if (niveauCarte === 'metropole') return metropoleSelectionnee;
         return null;
     }
 
@@ -217,6 +391,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function restaurerEtat(etat) {
         effacerSurvol();
+        effacerSelectionCommune();
+        effacerContexteSubdivision();
         fermerFicheCommune();
 
         niveauCarte = etat.niveau;
@@ -251,9 +427,36 @@ document.addEventListener('DOMContentLoaded', () => {
             const boite = element.getBBox();
             if (!boite.width || !boite.height) return;
 
+            const matriceElement = element.getCTM();
+            const matriceCarte = carte.getCTM();
+
+            if (!matriceElement || !matriceCarte) return;
+
+            const matrice = matriceCarte.inverse().multiply(matriceElement);
+            const coins = [
+                [boite.x, boite.y],
+                [boite.x + boite.width, boite.y],
+                [boite.x, boite.y + boite.height],
+                [boite.x + boite.width, boite.y + boite.height]
+            ].map(([x, y]) => {
+                const point = carte.createSVGPoint();
+                point.x = x;
+                point.y = y;
+                return point.matrixTransform(matrice);
+            });
+
+            const minX = Math.min(...coins.map(point => point.x));
+            const maxX = Math.max(...coins.map(point => point.x));
+            const minY = Math.min(...coins.map(point => point.y));
+            const maxY = Math.max(...coins.map(point => point.y));
+            const largeurBoite = maxX - minX;
+            const hauteurBoite = maxY - minY;
+
+            if (!largeurBoite || !hauteurBoite) return;
+
             const marge = 1.12;
-            let largeur = boite.width * marge;
-            let hauteur = boite.height * marge;
+            let largeur = largeurBoite * marge;
+            let hauteur = hauteurBoite * marge;
 
             if (largeur / hauteur < rapportInitial) {
                 largeur = hauteur * rapportInitial;
@@ -261,8 +464,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 hauteur = largeur / rapportInitial;
             }
 
-            const centreX = boite.x + boite.width / 2;
-            const centreY = boite.y + boite.height / 2;
+            const centreX = (minX + maxX) / 2;
+            const centreY = (minY + maxY) / 2;
 
             carte.setAttribute('viewBox', [
                 centreX - largeur / 2,
@@ -277,6 +480,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function afficherFrance() {
         effacerSurvol();
+        effacerSelectionCommune();
+        effacerContexteSubdivision();
         fermerFicheCommune();
 
         niveauCarte = 'france';
@@ -291,6 +496,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function afficherRegion(region) {
         effacerSurvol();
+        effacerSelectionCommune();
+        effacerContexteSubdivision();
         fermerFicheCommune();
 
         niveauCarte = 'region';
@@ -304,6 +511,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function afficherDepartement(departement) {
         effacerSurvol();
+        effacerSelectionCommune();
+        effacerContexteSubdivision();
         fermerFicheCommune();
 
         niveauCarte = 'departement';
@@ -316,6 +525,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function afficherMetropole(metropole) {
         effacerSurvol();
+        effacerSelectionCommune();
+        effacerContexteSubdivision();
         fermerFicheCommune();
 
         niveauCarte = 'metropole';
@@ -331,6 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     boutonRetour.addEventListener('click', revenirEnArriere);
+    boutonSubdivisions.addEventListener('click', basculerSubdivisions);
 
     carte.addEventListener('click', event => {
         const cible = event.target;
@@ -367,7 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const path = obtenirPath(cible);
 
             if (path && departementSelectionne.contains(path)) {
-                afficherFicheCommune(path);
+                gererSelectionPath(path);
             }
 
             return;
@@ -377,21 +589,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const path = obtenirPath(cible);
 
             if (path && metropoleSelectionnee.contains(path)) {
-                afficherFicheCommune(path);
+                gererSelectionPath(path);
             }
         }
     });
 
     carte.addEventListener('pointermove', event => {
+        if (niveauCarte !== 'france' && niveauCarte !== 'region') {
+            effacerSurvol();
+            return;
+        }
+
         const contenant = obtenirContenantActif();
         if (!contenant) return;
 
         const elementDirect = obtenirElementDirect(event.target, contenant);
-        let nouvelElementSurvole = estUnGroupe(elementDirect) ? elementDirect : null;
-
-        if (niveauCarte === 'departement' && nouvelElementSurvole !== metropoleSelectionnee) {
-            nouvelElementSurvole = null;
-        }
+        const nouvelElementSurvole = estUnGroupe(elementDirect) ? elementDirect : null;
 
         if (nouvelElementSurvole === elementSurvole) return;
 

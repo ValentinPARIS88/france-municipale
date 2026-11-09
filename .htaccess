@@ -1,10 +1,21 @@
 Options -MultiViews
 RewriteEngine On
-
 DirectoryIndex pages/index.php
+RewriteRule ^login/?$ /france-municipale/connexion [R=302,L]
 RewriteRule ^$ pages/index.php [L]
-
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
+RewriteRule ^connexion/?$ pages/login.php [L]
 RewriteRule ^([^/]+)/?$ pages/$1.php [L]
+
+# pour la carte, jérémy merci de pas touché ^^ (-valentin)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.svg$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>

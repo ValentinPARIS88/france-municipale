@@ -1,11 +1,20 @@
-<!Doctype html>
+<!DOCTYPE html>
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Carte — France Municipale</title>
+        <script>
+            (() => {
+                const theme = localStorage.getItem('theme');
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            })();
+        </script>
         <link rel="stylesheet" href="/france-municipale/assets/css/root.css">
         <link rel="stylesheet" href="/france-municipale/assets/css/style.css">
+        <link rel="stylesheet" href="/france-municipale/assets/css/carte.css">
         <link rel="icon" href="/france-municipale/assets/img/logo/logo_light.png">
         <script src="/france-municipale/assets/js/theme.js" defer></script>
         <script src="/france-municipale/assets/js/carte.js" defer></script>
