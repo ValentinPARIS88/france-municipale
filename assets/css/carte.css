@@ -212,10 +212,8 @@
     }
 }
 
-/* #endregion Carte Interactive */
 
 
-/* #region Recherche de communes */
 .carte-recherche {
     position: relative;
     width: min(100%, 560px);
@@ -340,4 +338,8 @@
     fill: var(--couleur-secondary-hover) !important;
     stroke: #ffffff !important;
 }
-/* #endregion Recherche de communes */
+/* #endregion Carte Interactive */
+
+/* #region stats */
+
+/* #endregion stats */

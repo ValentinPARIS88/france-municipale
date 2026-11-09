@@ -18,6 +18,7 @@
         <link rel="icon" href="/france-municipale/assets/img/logo/logo_light.png">
         <script src="/france-municipale/assets/js/theme.js" defer></script>
         <script src="/france-municipale/assets/js/carte.js" defer></script>
+        <script src="/france-municipale/assets/js/stats.js" defer></script>
     </head>
     <body>
         <?php require __DIR__ . '/../parts/part_header.php'; ?>
