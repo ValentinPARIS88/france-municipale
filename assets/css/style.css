@@ -362,3 +362,23 @@ nav li:focus-within > ul {
 }
 
 /* #endregion */
+
+/* #region Statistiques */
+.stat-page {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.stat-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-entete h1 {
+    color: var(--couleur-title);
+    margin: 0 0 8px 0;
+}
