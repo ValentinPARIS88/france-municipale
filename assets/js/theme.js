@@ -1,62 +1,99 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const themeToggle = document.getElementById('theme-toggle');
+(() => {
     const root = document.documentElement;
 
-    if (!themeToggle) return;
-    function updateThemeImages() {
-        const images = document.querySelectorAll('img');
+    const savedTheme = localStorage.getItem('theme');
+    const theme = savedTheme === 'dark' ? 'dark' : 'light';
 
-        images.forEach((img) => {
-            if (!img.dataset.lightSrc) {
-                const src = img.getAttribute('src');
+    function appliquerTheme(theme) {
+        if (theme === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+        } else {
+            root.removeAttribute('data-theme');
+        }
+    }
 
-                if (!src || !src.includes('_light.')) {
-                    return;
-                }
+    appliquerTheme(theme);
 
-                img.dataset.lightSrc = src;
-                img.dataset.darkSrc = src.replace('_light.', '_dark.');
-            }
 
-            const isDark = root.getAttribute('data-theme') === 'dark';
+    function initialiserImagesTheme() {
+        const images = document.querySelectorAll('img[src*="_light."]');
 
-            img.src = isDark
-                ? img.dataset.darkSrc
-                : img.dataset.lightSrc;
+        images.forEach(img => {
+            if (img.dataset.themeInitialized) return;
+
+            const src = img.getAttribute('src');
+
+            if (!src) return;
+
+            img.dataset.lightSrc = src;
+            img.dataset.darkSrc = src.replace('_light.', '_dark.');
+
+            img.dataset.themeInitialized = 'true';
         });
     }
 
-    const savedTheme = localStorage.getItem('theme');
-
-    if (savedTheme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-    }
-
-    updateThemeImages();
-
-    themeToggle.addEventListener('click', () => {
+    function actualiserImagesTheme() {
         const isDark = root.getAttribute('data-theme') === 'dark';
 
-        if (isDark) {
-            root.removeAttribute('data-theme');
-            localStorage.setItem('theme', 'light');
+        document.querySelectorAll('img[data-theme-initialized]').forEach(img => {
 
-            themeToggle.textContent = '🌙';
-            themeToggle.setAttribute(
-                'aria-label',
-                'Passer mode sombre'
-            );
-        } else {
-            root.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
+            const nouvelleSource = isDark
+                ? img.dataset.darkSrc
+                : img.dataset.lightSrc;
+            if (img.getAttribute('src') !== nouvelleSource) {
+                img.setAttribute('src', nouvelleSource);
+            }
+        });
+    }
 
-            themeToggle.textContent = '☀️';
-            themeToggle.setAttribute(
-                'aria-label',
-                'Passer mode clair'
-            );
-        }
+    function actualiserBoutonTheme() {
+        const bouton = document.getElementById('theme-toggle');
 
-        updateThemeImages();
-    });
-});
+        if (!bouton) return;
+
+        const isDark = root.getAttribute('data-theme') === 'dark';
+
+        bouton.textContent = isDark ? '☀️' : '🌙';
+
+        bouton.setAttribute(
+            'aria-label',
+            isDark ? 'Passer mode clair' : 'Passer mode sombre'
+        );
+    }
+
+    function initialiserTheme() {
+
+        initialiserImagesTheme();
+
+        actualiserImagesTheme();
+
+        actualiserBoutonTheme();
+
+        const bouton = document.getElementById('theme-toggle');
+
+        if (!bouton) return;
+
+        bouton.addEventListener('click', () => {
+
+            const isDark = root.getAttribute('data-theme') === 'dark';
+
+            const nouveauTheme = isDark ? 'light' : 'dark';
+
+            appliquerTheme(nouveauTheme);
+
+            localStorage.setItem('theme', nouveauTheme);
+
+            actualiserBoutonTheme();
+
+            actualiserImagesTheme();
+
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initialiserTheme);
+    } else {
+        initialiserTheme();
+    }
+
+})();

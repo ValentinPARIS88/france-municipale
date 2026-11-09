@@ -1,9 +1,10 @@
-/* #region Carte interactive */
-
+/* #region Carte Interactive */
 .carte-page {
+    width: 100%;
     max-width: 1200px;
     margin: 30px auto;
     padding: 0 20px;
+    box-sizing: border-box;
 }
 
 .carte-entete {
@@ -15,33 +16,44 @@
 }
 
 .carte-entete h1 {
+    margin: 0 0 8px;
     color: var(--couleur-title);
-    margin: 0 0 8px 0;
 }
 
 .carte-entete p {
-    color: var(--couleur-text);
     margin: 0;
+    color: var(--couleur-text);
 }
 
-.carte-retour {
-    background-color: var(--couleur-primary);
-    color: white;
+.carte-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.carte-retour,
+.carte-bouton-subdivisions {
+    padding: 10px 16px;
     border: none;
     border-radius: 8px;
-    padding: 10px 16px;
+    background-color: var(--couleur-primary);
+    color: #fff;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
-.carte-retour:hover {
+.carte-retour:hover,
+.carte-bouton-subdivisions:hover {
     background-color: var(--couleur-secondary);
 }
 
-.carte-retour[hidden] {
-    display: none;
+.carte-retour[hidden],
+.carte-bouton-subdivisions[hidden] {
+    display: none !important;
 }
 
 .carte-interactive {
@@ -50,52 +62,72 @@
     height: auto;
     margin: 0 auto;
     padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
     background-color: var(--couleur-card);
     border-radius: 12px;
     box-shadow: var(--ombre-card);
-    overflow: hidden;
 }
 
 .carte-interactive svg {
     display: block;
     width: 100%;
     height: auto;
+    max-width: 100%;
     max-height: none;
+    filter: none !important;
 }
 
-/* Communes de la carte */
 .carte-interactive svg path {
-    fill: var(--couleur-bg) !important;
-    stroke: var(--couleur-text) !important;
+    fill: #e1e1e1 !important;
+    stroke: #051850 !important;
+    stroke-width: 0.5px;
     pointer-events: all;
     cursor: pointer;
-    transition: fill 0.15s ease;
+    transition: none !important;
 }
 
-/* Survol d'une commune */
-.carte-interactive svg path:hover {
-    fill: var(--couleur-primary-light) !important;
-}
-
-[data-theme="dark"] .carte-interactive svg path:hover {
-    fill: var(--couleur-secondary-hover) !important;
-}
-
-/* Survol d'une région ou d'un département entier */
+.carte-interactive svg path:hover,
 .carte-interactive svg g.carte-survolee path {
-    fill: var(--couleur-primary-light) !important;
+    fill: #3c6cfd !important;
 }
 
-[data-theme="dark"] .carte-interactive svg g.carte-survolee path {
-    fill: var(--couleur-secondary-hover) !important;
-}
-
-/* Curseur sur les éléments interactifs */
 .carte-interactive svg g[id] {
     cursor: pointer;
 }
 
-/* Disposition de la carte avec la fiche commune */
+.carte-interactive svg path.carte-commune-selectionnee,
+.carte-interactive svg path.carte-commune-selectionnee:hover {
+    fill: #3c6cfd !important;
+    stroke: #051850 !important;
+}
+
+.carte-interactive svg path.carte-subdivisions-masque {
+    display: none !important;
+}
+
+[data-theme="dark"] .carte-interactive svg path {
+    fill: #090a0c !important;
+    stroke: #aab7d0 !important;
+    stroke-width: 0.5px;
+}
+
+[data-theme="dark"] .carte-interactive svg path:hover,
+[data-theme="dark"] .carte-interactive svg g.carte-survolee path {
+    fill: var(--couleur-secondary-hover) !important;
+    stroke: #ffffff !important;
+}
+
+[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee,
+[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee:hover {
+    fill: var(--couleur-secondary-hover) !important;
+    stroke: #ffffff !important;
+}
+
+[data-theme="dark"] .carte-interactive svg {
+    filter: none !important;
+}
+
 .carte-page.carte-avec-fiche {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
@@ -117,33 +149,66 @@
 
 .carte-page.carte-avec-fiche .carte-interactive {
     grid-area: carte;
+    width: 100%;
     max-width: none;
     margin: 0;
 }
 
-/* Fiche commune */
 .carte-fiche-commune {
     grid-area: fiche;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
 }
 
 .carte-fiche-commune[hidden] {
-    display: none;
+    display: none !important;
 }
 
 .carte-fiche-commune > * {
     padding: 18px 20px;
+    box-sizing: border-box;
     background-color: var(--couleur-card);
     color: var(--couleur-text);
     border-radius: 12px;
     box-shadow: var(--ombre-card);
 }
 
-/* Masquer les groupes non sélectionnés du SVG */
 .carte-interactive svg .carte-masquee {
     display: none !important;
 }
 
-/* #endregion */
+.carte-chargement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 450px;
+    color: var(--couleur-text);
+}
+
+.carte-chargement p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.carte-spinner {
+    width: 38px;
+    height: 38px;
+    box-sizing: border-box;
+    border: 4px solid var(--couleur-border);
+    border-top-color: var(--couleur-primary);
+    border-radius: 50%;
+    animation: carte-rotation 0.8s linear infinite;
+}
+
+@keyframes carte-rotation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* #endregion Carte Interactive */

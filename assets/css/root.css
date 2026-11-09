@@ -2,7 +2,7 @@
 :root {
   /* couleurs */
 
-  --couleur-primary: #051440;
+  --couleur-primary: #051850;
   --couleur-primary-hover: #05237e;
   --couleur-primary-light: #3c6cfd;
 
@@ -21,7 +21,7 @@
   --couleur-title: #002395;
   --couleur-title-2: var(--couleur-secondary);
   --couleur-text: var(--couleur-primary);
-  --couleur-text-muted: #8993a3;
+  --couleur-text-muted: #6e7785;
 
   /* border */
 
@@ -138,3 +138,10 @@ body {
     color 280ms ease;
 }
 
+H1, H2, H3, H4, H5, H6 {
+  color: var(--couleur-title);
+}
+
+p {
+  color: var(--couleur-text);
+}
