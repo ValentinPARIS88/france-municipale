@@ -17,7 +17,18 @@
         ?>
         <h1>Liste des élections programmées</h1>
         <div class="liste">
-            /*un div de classe "element" pour chaque éléction*/
+            <?php
+                //test de la connexion
+                if(!$bdd->query("SELECT * FROM election;")) {
+                    echo "Erreur 501 : Erreur de connexion à la base de données";
+                }
+
+                //récupération des données pour chaque élection
+                foreach($bdd->query("SELECT * FROM election;") as $election) {
+                    //récupération du nom de la commune/métropole/secteur/arrondissement
+                    //affichage
+                }
+            ?>
         </div>
     </body>
 </html>
