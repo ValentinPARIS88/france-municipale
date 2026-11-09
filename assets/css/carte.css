@@ -1,3 +1,4 @@
+
 /* #region Carte Interactive */
 .carte-page {
     width: 100%;
@@ -212,3 +213,131 @@
 }
 
 /* #endregion Carte Interactive */
+
+
+/* #region Recherche de communes */
+.carte-recherche {
+    position: relative;
+    width: min(100%, 560px);
+    margin-top: 14px;
+}
+
+.carte-recherche-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--couleur-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.carte-recherche-input {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border: 1px solid var(--couleur-border);
+    border-radius: 8px;
+    background-color: var(--couleur-card);
+    color: var(--couleur-text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carte-recherche-input::placeholder {
+    color: var(--couleur-text);
+    opacity: 0.55;
+}
+
+.carte-recherche-input:focus {
+    outline: none;
+    border-color: var(--couleur-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--couleur-primary) 15%, transparent);
+}
+
+.carte-recherche-resultats {
+    position: absolute;
+    z-index: 100;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 320px;
+    overflow-y: auto;
+    margin: 5px 0 0;
+    padding: 5px;
+    box-sizing: border-box;
+    list-style: none;
+    border: 1px solid var(--couleur-border);
+    border-radius: 8px;
+    background-color: var(--couleur-card);
+    color: var(--couleur-text);
+    box-shadow: var(--ombre-card);
+}
+
+.carte-recherche-resultats[hidden] {
+    display: none !important;
+}
+
+.carte-recherche-resultats li {
+    margin: 0;
+    padding: 0;
+}
+
+.carte-recherche-resultat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--couleur-text);
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.carte-recherche-resultat:hover,
+.carte-recherche-resultat:focus {
+    outline: none;
+    background-color: var(--couleur-background);
+}
+
+.carte-recherche-resultat span:first-child {
+    font-weight: 600;
+}
+
+.carte-recherche-code {
+    flex-shrink: 0;
+    color: var(--couleur-text);
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.carte-recherche-vide {
+    padding: 12px;
+    color: var(--couleur-text);
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+[data-theme="dark"] .carte-recherche-input {
+    color-scheme: dark;
+}
+
+.carte-interactive svg g.carte-metropole-selectionnee path,
+.carte-interactive svg g.carte-metropole-selectionnee path:hover {
+    fill: #3c6cfd !important;
+    stroke: #051850 !important;
+}
+
+[data-theme="dark"] .carte-interactive svg g.carte-metropole-selectionnee path,
+[data-theme="dark"] .carte-interactive svg g.carte-metropole-selectionnee path:hover {
+    fill: var(--couleur-secondary-hover) !important;
+    stroke: #ffffff !important;
+}
+/* #endregion Recherche de communes */
