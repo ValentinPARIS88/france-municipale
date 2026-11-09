@@ -1,9 +1,10 @@
 <nav aria-label="Menu principal">
     <ul>
         <li>
-            <li><a href="liste-elections">Liste des élections</a></li>
+            <a href="liste-elections">Liste des élections</a>
         </li>
-
-        <li><a href="carte">Carte électorale et Résultats</a></li>
+        <li>
+            <a href="carte">Carte électorale et résultats</a>
+        </li>
     </ul>
 </nav>

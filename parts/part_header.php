@@ -1,14 +1,15 @@
 <header>
-    <a href="/france-municipale/" aria-label="Accueil">
-        <img src="assets/img/logo/logo_light.png" alt="france municipale" class="site-logo">
+    <a href="/france-municipale/" aria-label="Accueil France Municipale">
+        <img src="assets/img/logo/logo_light.png" alt="" class="site-logo">
         <span>FRANCE<br>MUNICIPALE</span>
     </a>
     <div>
-    <?php require __DIR__ . '/../parts/part_nav.php'; ?>
+        <?php require __DIR__ . '/../parts/part_nav.php'; ?>
     </div>
     <div class="header-actions">
-        <a href="login" class="login-button" aria-label="Me connecter">Connexion</a>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Changer de mode d'affichage" type="button">🌙</button>
+        <a href="login" class="login-button">Connexion</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aaria-label="Activer le mode sombre">
+            <span aria-hidden="true">🌙</span>
+        </button>
     </div>
-    
 </header>
