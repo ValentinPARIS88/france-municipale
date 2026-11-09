@@ -1,4 +1,4 @@
-/* #region Carte interactive */
+/* #region Carte Interactive */
 .carte-page {
     width: 100%;
     max-width: 1200px;
@@ -25,8 +25,16 @@
     color: var(--couleur-text);
 }
 
-.carte-retour {
+.carte-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
     flex-shrink: 0;
+}
+
+.carte-retour,
+.carte-bouton-subdivisions {
     padding: 10px 16px;
     border: none;
     border-radius: 8px;
@@ -38,11 +46,13 @@
     transition: background-color 0.2s ease;
 }
 
-.carte-retour:hover {
+.carte-retour:hover,
+.carte-bouton-subdivisions:hover {
     background-color: var(--couleur-secondary);
 }
 
-.carte-retour[hidden] {
+.carte-retour[hidden],
+.carte-bouton-subdivisions[hidden] {
     display: none !important;
 }
 
@@ -86,6 +96,16 @@
     cursor: pointer;
 }
 
+.carte-interactive svg path.carte-commune-selectionnee,
+.carte-interactive svg path.carte-commune-selectionnee:hover {
+    fill: #3c6cfd !important;
+    stroke: #051850 !important;
+}
+
+.carte-interactive svg path.carte-subdivisions-masque {
+    display: none !important;
+}
+
 [data-theme="dark"] .carte-interactive svg path {
     fill: #090a0c !important;
     stroke: #aab7d0 !important;
@@ -94,6 +114,12 @@
 
 [data-theme="dark"] .carte-interactive svg path:hover,
 [data-theme="dark"] .carte-interactive svg g.carte-survolee path {
+    fill: var(--couleur-secondary-hover) !important;
+    stroke: #ffffff !important;
+}
+
+[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee,
+[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee:hover {
     fill: var(--couleur-secondary-hover) !important;
     stroke: #ffffff !important;
 }
@@ -185,16 +211,4 @@
     }
 }
 
-.carte-interactive svg path.carte-commune-selectionnee,
-.carte-interactive svg path.carte-commune-selectionnee:hover {
-    fill: #3c6cfd !important;
-    stroke: #051850 !important;
-}
-
-[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee,
-[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee:hover {
-    fill: var(--couleur-secondary-hover) !important;
-    stroke: #ffffff !important;
-}
-
-/* #endregion */
+/* #endregion Carte Interactive */

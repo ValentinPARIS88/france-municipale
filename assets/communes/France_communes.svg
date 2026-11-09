@@ -42,13 +42,13 @@
    inkscape:window-height="974"
    id="namedview36622"
    showgrid="false"
-   inkscape:zoom="57.926187"
-   inkscape:cx="674.68621"
-   inkscape:cy="526.52352"
+   inkscape:zoom="0.90509668"
+   inkscape:cx="301.62524"
+   inkscape:cy="297.75825"
    inkscape:window-x="1909"
    inkscape:window-y="-11"
    inkscape:window-maximized="1"
-   inkscape:current-layer="g40086"
+   inkscape:current-layer="g1"
    showguides="true"
    inkscape:guide-bbox="true"
    inkscape:snap-midpoints="false"
@@ -3592,56 +3592,56 @@
    style="display:inline;fill:none;fill-opacity:1">
         <path
    id="13055-VIII"
-   inkscape:label="13055-VIII MARSEILLE-VIIIe-SECTEUR 95015"
+   inkscape:label="13055 MARSEILLE-VIIIe-SECTEUR 95015"
    style="display:inline;fill:none;fill-opacity:1;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    sodipodi:nodetypes="ccccccccccccccccccccccccccccccc"
    inkscape:connector-curvature="0"
    d="m 5.3685669,49.133362 0.0023,-0.0028 -5.127e-4,-0.01144 0.0082,-0.0011 -2.99e-5,-0.01591 0.018243,-0.01874 0.00704,-0.0031 -5.438e-4,-0.0034 -0.00997,0.0029 -0.015002,0.0018 -0.00132,-0.01341 -0.00555,-0.0043 -0.020633,0.0058 0.00301,0.006 -0.015976,-3.68e-4 -0.0059,0.0056 -0.012799,-8.43e-4 -0.018651,-0.01483 -0.021198,0.0065 0.00402,0.0055 -0.00444,0.0088 0.00384,0.01245 0.021354,-0.0066 0.010008,9.36e-4 0.021586,0.01256 -0.00145,0.0054 0.00383,0.0021 0.00774,0.0031 0.004,0.0048 0.00756,1.08e-4 z" />
         <path
    id="13055-VII"
-   inkscape:label="13055-VII MARSEILLE-VIIe-SECTEUR 155617"
+   inkscape:label="13055 MARSEILLE-VIIe-SECTEUR 155617"
    style="display:inline;fill:none;fill-opacity:1;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    sodipodi:nodetypes="ccccccccccccccccccccc"
    inkscape:connector-curvature="0"
    d="m 5.4629643,49.091157 -0.010168,0.01517 0.0021,0.01069 0.013705,0.01476 -0.030107,0.0013 -0.00178,-0.0031 -0.014723,5.65e-4 -0.026333,3.66e-4 -0.014775,8.84e-4 -0.00241,-0.0019 -0.00761,6.26e-4 -5.127e-4,-0.01144 0.0082,-0.0011 -2.99e-5,-0.01591 0.018243,-0.01874 0.00704,-0.0031 -5.438e-4,-0.0034 0.012281,-0.0037 0.024294,-0.01128 0.00742,0.0033 z" />
         <path
    id="13055-VI"
-   inkscape:label="13055-VI MARSEILLE-VIe-SECTEUR 124282"
+   inkscape:label="13055 MARSEILLE-VIe-SECTEUR 124282"
    style="display:inline;fill:none;fill-opacity:1;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    sodipodi:nodetypes="cccccccccccccccccccccccccc"
    inkscape:connector-curvature="0"
    d="m 5.514577,49.184518 -0.00155,0.0044 -0.013072,8.59e-4 -0.00687,0.01157 -0.027441,-0.0034 2.31e-4,-0.02241 -0.00662,-0.0014 0.00134,-0.0051 -0.020542,-4.07e-4 -0.00228,-0.0049 -0.012969,-8e-6 -0.00696,-0.02518 0.00403,-0.008 0.014505,-7.52e-4 0.00212,0.0032 0.030577,-0.0011 0.00582,0.0054 0.022666,-3.83e-4 0.01632,-0.0065 0.00863,7.74e-4 0.00754,0.02251 -0.011946,0.01028 -0.00432,-2.99e-4 -0.00818,0.0071 4.417e-4,0.0063 z" />
         <path
    id="13055-V"
-   inkscape:label="13055-V MARSEILLE-Ve-SECTEUR 137723"
+   inkscape:label="13055 MARSEILLE-Ve-SECTEUR 137723"
    style="display:inline;fill:none;fill-opacity:1;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    sodipodi:nodetypes="ccccccccccccccccccccccccccccccccc"
    inkscape:connector-curvature="0"
    d="m 5.3815277,49.242478 0.015158,-0.0027 0.026555,0.0071 0.00709,-0.0029 0.018287,0.003 0.00115,-0.0034 0.00881,-0.0017 0.036202,0.0092 0.01424,-2.78e-4 0.00115,0.0034 v 2.37e-4 l 0.0068,-0.01627 -0.00965,-0.01545 0.00554,-0.005 0.00933,-8.9e-4 0.00189,-0.0031 -0.00445,-0.0057 -0.0066,-0.01912 -0.013072,8.59e-4 -0.00687,0.01157 -0.027441,-0.0034 2.31e-4,-0.02241 -0.00662,-0.0014 0.00134,-0.0051 -0.020542,-4.07e-4 -0.00228,-0.0049 -0.02,1.23e-4 -0.020063,0.0076 -0.00329,0.0038 0.00582,0.0031 -0.00729,0.03474 -0.00932,0.0039 z" />
         <path
    id="13055-IV"
-   inkscape:label="13055-IV MARSEILLE-IVe-SECTEUR 123159"
+   inkscape:label="13055 MARSEILLE-IVe-SECTEUR 123159"
    style="display:inline;fill:none;fill-opacity:1;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    sodipodi:nodetypes="ccccccccccccccccc"
    inkscape:connector-curvature="0"
    d="m 5.3815277,49.242478 -0.018806,0.0019 -0.022312,-0.0067 0.00997,-0.0161 0.022951,-0.0176 2.007e-4,-0.01109 -0.00592,-0.0096 -0.00603,-0.0037 0.011137,3.47e-4 -9.329e-4,-0.01453 0.015785,-0.0067 0.010143,0.01275 -0.00329,0.0038 0.00582,0.0031 -0.00729,0.03474 -0.00932,0.0039 z" />
         <path
    id="13055-III"
-   inkscape:label="13055-III MARSEILLE-IIIe-SECTEUR 95065"
+   inkscape:label="13055 MARSEILLE-IIIe-SECTEUR 95065"
    style="display:inline;fill:none;fill-opacity:1;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    sodipodi:nodetypes="ccccccccccc"
    inkscape:connector-curvature="0"
    d="m 5.3885514,49.152423 -9.809e-4,0.0063 0.010143,0.01275 0.020136,-0.0074 0.00687,-5.86e-4 -0.00683,-0.02466 0.00411,-0.0083 -0.026333,3.66e-4 -0.00421,0.0069 0.00529,0.0095 z" />
         <path
    id="13055-II"
-   inkscape:label="13055-II MARSEILLE-IIe-SECTEUR 82407"
+   inkscape:label="13055 MARSEILLE-IIe-SECTEUR 82407"
    style="display:inline;fill:none;fill-opacity:1;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    sodipodi:nodetypes="cccccccccccccc"
    inkscape:connector-curvature="0"
    d="m 5.3806101,49.131972 0.015056,-0.0011 -0.00421,0.0069 -0.016758,0.01314 -0.00111,0.0058 -0.012589,-0.0026 0.00221,-0.01068 -0.00306,-0.01067 -0.010546,-0.01226 0.0078,1.38e-4 0.011045,0.01274 0.00222,-0.0027 0.00728,-7.1e-4 z" />
         <path
    id="13055-I"
-   inkscape:label="13055-I MARSEILLE-Ier-SECTEUR 72772"
+   inkscape:label="13055 MARSEILLE-Ier-SECTEUR 72772"
    style="display:inline;fill:none;fill-opacity:1;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    sodipodi:nodetypes="ccccccccccccc"
    inkscape:connector-curvature="0"
@@ -86435,119 +86435,119 @@
    style="fill:none;fill-opacity:1">
       <path
    id="75120"
-   inkscape:label="75120 PARIS-20E-ARRONDISSEMENT 185140"
+   inkscape:label="75120 PARIS - 20e ARRONDISSEMENT 185140"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="ccccccc"
    d="m 2.4031269,43.604594 0.012316,0.0011 7.372e-4,-0.003 -0.00295,-0.02378 -0.00284,-0.0056 -0.025709,0.0059 z" />
       <path
    id="75119"
-   inkscape:label="75119 PARIS-19E-ARRONDISSEMENT 178691"
+   inkscape:label="75119 PARIS - 19e ARRONDISSEMENT 178691"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccccccc"
    d="m 2.3892319,43.551005 0.00703,0.0048 0.00211,0.0068 0.00187,0.0058 0.010136,0.0049 -0.025824,0.0057 -0.00531,-0.0093 -3.133e-4,-0.004 -0.011801,-4.3e-4 0.00254,-0.0062 7.687e-4,-0.0087 z" />
       <path
    id="75118"
-   inkscape:label="75118 PARIS-18E-ARRONDISSEMENT 183127"
+   inkscape:label="75118 PARIS - 18e ARRONDISSEMENT 183127"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="ccccccccc"
    d="m 2.3297475,43.551005 -0.00387,0.01185 9.632e-4,0.0042 0.00308,-8.97e-4 0.00966,0.0033 0.027548,-0.0042 0.00254,-0.0062 7.687e-4,-0.0087 z" />
       <path
    id="75117"
-   inkscape:label="75117 PARIS-17E-ARRONDISSEMENT 159212"
+   inkscape:label="75117 PARIS - 17e ARRONDISSEMENT 159212"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccccc"
    d="m 2.3297475,43.551005 -0.00387,0.01185 9.632e-4,0.0042 -0.028913,0.0066 -8.685e-4,0.0046 -0.017037,-0.0046 0.00421,-0.007 0.019502,-0.0087 0.016175,-0.0061 z" />
       <path
    id="75116"
-   inkscape:label="75116 PARIS-16E-ARRONDISSEMENT 159386"
+   inkscape:label="75116 PARIS - 16e ARRONDISSEMENT 159386"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccccccccccc"
    d="m 2.2627994,43.618218 -0.00924,-0.0029 -0.0055,-0.0095 -0.023831,-0.0072 0.00145,-0.0059 0.00606,-0.0097 0.013962,-0.0074 0.00959,0.0021 0.0047,-0.0058 0.019957,0.0017 0.017257,0.005 0.00703,0.01235 -0.00125,0.0018 -0.00596,1.97e-4 -0.00685,0.0027 z" />
       <path
    id="75115"
-   inkscape:label="75115 PARIS-15E-ARRONDISSEMENT 229713"
+   inkscape:label="75115 PARIS - 15e ARRONDISSEMENT 229713"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccccccc"
    d="m 2.2627994,43.618218 0.00505,-4.37e-4 0.00377,0.0054 0.00893,-0.0021 0.00921,0.0028 0.010912,0.0031 0.016539,-0.0141 0.00447,-0.0041 -0.00743,-9.79e-4 -0.00288,0.002 -0.023744,-0.01224 z" />
       <path
    id="75114"
-   inkscape:label="75114 PARIS-14E-ARRONDISSEMENT 136455"
+   inkscape:label="75114 PARIS - 14e ARRONDISSEMENT 136455"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="ccccccccc"
    d="m 2.314334,43.629976 -0.013663,-0.003 c 0.00643,-0.0054 0.014864,-0.01266 0.021236,-0.01814 l 0.021236,0.0067 -0.00319,0.01446 0.00116,0.0029 -0.00111,0.0029 -0.00814,-7.35e-4 z" />
       <path
    id="75113"
-   inkscape:label="75113 PARIS-13E-ARRONDISSEMENT 181271"
+   inkscape:label="75113 PARIS - 13e ARRONDISSEMENT 181271"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="ccccccccccccc"
    d="m 2.3433727,43.615497 -0.00342,0.01446 0.00116,0.0029 -0.00111,0.0029 0.00403,6.9e-4 0.00875,-0.0023 0.00306,0.002 0.00837,-3.98e-4 0.026122,-0.009 -0.014949,-0.01474 -0.00918,0.0059 -0.01349,0.0011 z" />
       <path
    id="75112"
-   inkscape:label="75112 PARIS-12E-ARRONDISSEMENT 138024"
+   inkscape:label="75112 PARIS - 12e ARRONDISSEMENT 138024"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccccccccccccc"
    d="m 2.379316,43.603621 0.03629,0.002 -0.00219,0.0093 0.0033,0.0025 0.00618,-0.008 0.0044,0.001 0.02034,-0.0033 0.019532,0.0058 -0.00172,0.01291 -0.00426,0.0079 -0.024433,-3.26e-4 -0.007,-0.0047 -0.00981,-6.95e-4 -0.016692,-0.0048 -0.012915,0.0035 -0.014719,-0.0145 -0.00309,-0.0029 z" />
       <path
    id="75111"
-   inkscape:label="75111 PARIS-11E-ARRONDISSEMENT 138170"
+   inkscape:label="75111 PARIS - 11e ARRONDISSEMENT 138170"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="ccccc"
    d="m 2.3794164,43.603587 0.023847,0.0012 c 1.406e-4,-5.72e-4 -0.010492,-0.01347 -0.019161,-0.02577 l -0.013764,0.0027 z" />
       <path
    id="75110"
-   inkscape:label="75110 PARIS-10E-ARRONDISSEMENT 83873"
+   inkscape:label="75110 PARIS - 10e ARRONDISSEMENT 83873"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccc"
    d="m 2.3841794,43.57875 -0.00505,-0.0091 -4.841e-4,-0.0041 -0.011582,-2.82e-4 -0.013493,0.0021 -3.878e-4,0.01373 0.016954,4.27e-4 z" />
       <path
    id="75109"
-   inkscape:label="75109 PARIS-9E-ARRONDISSEMENT 57271"
+   inkscape:label="75109 PARIS - 9e ARRONDISSEMENT 57271"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccc"
    d="m 2.3281511,43.583452 -0.00131,-0.0164 0.00317,-9.31e-4 0.00953,0.0033 0.014034,-0.0021 -3.878e-4,0.01373 -0.012278,-4.13e-4 z" />
       <path
    id="75108"
-   inkscape:label="75108 PARIS-8E-ARRONDISSEMENT 35317"
+   inkscape:label="75108 PARIS - 8e ARRONDISSEMENT 35317"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccc"
    d="m 2.3281511,43.583452 -0.00131,-0.0164 -0.028913,0.0066 -8.685e-4,0.0046 0.00716,0.01264 -0.00113,0.0019 0.02142,-0.0017 z" />
       <path
    id="75107"
-   inkscape:label="75107 PARIS-7E-ARRONDISSEMENT 48015"
+   inkscape:label="75107 PARIS - 7e ARRONDISSEMENT 48015"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccccc"
    d="m 2.3147483,43.608025 0.014407,-0.005 0.0092,-0.0086 -0.013509,-0.0031 -0.021686,0.0016 -0.00578,1.49e-4 -0.00677,0.0024 -0.00261,0.0022 0.023256,0.01213 z" />
       <path
    id="75106"
-   inkscape:label="75106 PARIS-6E-ARRONDISSEMENT 40389"
+   inkscape:label="75106 PARIS - 6e ARRONDISSEMENT 40389"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="ccccccccc"
    d="m 2.3147483,43.608025 0.014407,-0.005 0.0092,-0.0086 0.011066,0.0023 0.00515,0.0046 -0.00789,0.0058 -0.00878,0.0068 -0.015511,-0.0049 z" />
       <path
    id="75105"
-   inkscape:label="75105 PARIS-5E-ARRONDISSEMENT 55252"
+   inkscape:label="75105 PARIS - 5e ARRONDISSEMENT 55252"
    style="fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="cccccccc"
    d="m 2.3663917,43.617876 0.00915,-0.0059 -0.00355,-0.0031 -0.017428,-0.0076 -0.00789,0.0058 -0.00878,0.0068 0.01502,0.005 z" />
       <path
    id="751CT"
-   inkscape:label="751CT PARIS-CENTRE 94472"
+   inkscape:label="751CT PARIS - CENTRE 94472"
    style="display:inline;fill:none;stroke:#787878;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1"
    inkscape:connector-curvature="0"
    sodipodi:nodetypes="ccccccccc"
@@ -91111,7 +91111,12 @@
    inkscape:label="78644 LA VERRIÈRE 5994"
    style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.00122036;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
    inkscape:connector-curvature="0"
-   d="m 1.9371228,43.703849 0.00307,-0.0084 0.011754,-0.0027 0.012503,-0.0027 0.00335,0.0051 -0.00965,0.0016 -0.00164,0.0066 -0.019386,4.95e-4 z" />
+   d="m 1.9371228,43.703849 0.00307,-0.0084 0.011754,-0.0027 0.012503,-0.0027 0.00335,0.0051 -0.00965,0.0016 -0.00164,0.0066 -0.019386,4.95e-4 z" /><path
+   id="path45676"
+   inkscape:label="78646 VERSAILLE 84095"
+   style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.00122036;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+   inkscape:connector-curvature="0"
+   d="m 2.1463951,43.661308 -0.00438,-0.0015 -0.017,0.0115 -0.019542,9.1e-5 -0.035221,-0.0091 0.012923,-0.02914 0.00595,-0.0074 0.00262,0.0025 0.00886,-3.37e-4 0.012076,-0.0044 0.00133,0.0066 0.017006,0.007 0.00506,-7.3e-5 0.00436,-0.0095 0.00804,-0.004 0.00299,0.0071 -7.21e-4,0.0026 0.01053,0.0061 -0.00112,0.01246 0.00801,0.01246 -0.00624,0.0056 -0.015534,-0.0086 z" />
       <path
    id="78647"
    inkscape:label="78647 VERT 852"
@@ -91184,12 +91189,7 @@
    style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.00122036;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
    inkscape:connector-curvature="0"
    d="m 2.0684465,43.695439 -0.00744,0.0046 -0.015818,8.27e-4 -0.019645,-0.0045 0.024388,-0.01361 0.0038,0.0019 0.014711,0.0108 z" />
-      <path
-   id="path45676"
-   inkscape:label="Versaille"
-   style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.00122036;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
-   inkscape:connector-curvature="0"
-   d="m 2.1463951,43.661308 -0.00438,-0.0015 -0.017,0.0115 -0.019542,9.1e-5 -0.035221,-0.0091 0.012923,-0.02914 0.00595,-0.0074 0.00262,0.0025 0.00886,-3.37e-4 0.012076,-0.0044 0.00133,0.0066 0.017006,0.007 0.00506,-7.3e-5 0.00436,-0.0095 0.00804,-0.004 0.00299,0.0071 -7.21e-4,0.0026 0.01053,0.0061 -0.00112,0.01246 0.00801,0.01246 -0.00624,0.0056 -0.015534,-0.0086 z" />
+      
     </g>
     <g
    id="91"
@@ -212357,81 +212357,7 @@
    id="g1"
    inkscape:label="Métropole de Lyon"
    style="fill:none;fill-opacity:1">
-        <g
-   id="g40086"
-   style="fill:none;fill-opacity:1"
-   inkscape:label="LYON">
-          
-          <path
-   id="69381"
-   inkscape:label="69381 LYON-1ER-ARRONDISSEMENT 28717"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   d="m 4.8304901,46.687442 -0.00226,-0.0026 -0.00854,1.69e-4 -0.00683,-0.0041 0.022751,-0.0033 0.00412,0.0016 1.81e-5,0.0068 -0.00927,0.0016 z" />
-          <path
-   id="69382"
-   inkscape:label="69382 LYON-2E-ARRONDISSEMENT 29981"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="cccccccccc"
-   d="m 4.8182288,46.703731 -0.00454,0.0085 0.00372,0.01139 0.00811,-0.0076 0.00554,-0.0079 0.00591,-0.01027 0.00246,-0.01142 -0.00838,0.0016 -0.00498,0.0076 z" />
-          <path
-   id="69383"
-   inkscape:label="69383 LYON-3E-ARRONDISSEMENT 100679"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="ccccccc"
-   d="m 4.8373633,46.696582 0.0014,-0.007 0.031651,-3.17e-4 0.0059,0.0075 0.022446,0.0028 -0.00486,0.0106 z" />
-          <path
-   id="69384"
-   inkscape:label="69384 LYON-4E-ARRONDISSEMENT 34752"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="ccccccccc"
-   d="m 4.818716,46.662647 -0.006,0.0079 -0.00131,0.0068 0.00145,0.0035 0.022751,-0.0033 0.00412,0.0016 0.00343,-0.0056 -0.017634,-0.0055 z" />
-          <path
-   id="69385"
-   inkscape:label="69385 LYON-5E-ARRONDISSEMENT 47777"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="cccccccccccccccc"
-   d="m 4.8184436,46.703411 -0.00518,7.8e-4 -0.00808,-0.0029 -0.018031,0.005 -0.00947,-0.0012 -0.00554,-0.0036 0.010384,-0.0052 0.00598,-0.01121 0.022307,0.0065 1.155e-4,-0.0045 0.010162,-1.57e-4 6.036e-4,-0.0018 0.00663,-2.24e-4 0.00231,0.003 -0.00478,0.0076 z" />
-          <path
-   id="69386"
-   inkscape:label="69386 LYON-6E-ARRONDISSEMENT 49385"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="cccccccccc"
-   d="m 4.8395881,46.679193 5.34e-5,0.0072 -8.734e-4,0.0032 0.031651,-3.17e-4 -0.00709,-0.0063 -0.005,-0.0044 0.00212,-0.01284 -0.00884,4.91e-4 -0.00808,0.0076 z" />
-          <path
-   id="69387"
-   inkscape:label="69387 LYON-7E-ARRONDISSEMENT 88326"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="cccccccccccc"
-   d="m 4.8570138,46.701507 -0.00723,0.03118 -0.010431,0.0013 0.00104,0.01005 -0.017231,-0.0066 -0.00245,-0.0041 -0.00301,-0.0094 0.00799,-0.0074 0.00521,-0.0079 0.00574,-0.0099 9.756e-4,-0.0023 z" />
-          <path
-   id="69388"
-   inkscape:label="69388 LYON-8E-ARRONDISSEMENT 85943"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="ccccccccc"
-   d="m 4.8570138,46.701507 -0.00723,0.03118 0.00451,-6.99e-4 0.00234,-0.0095 0.026292,0.0076 0.00379,-5.6e-4 1.971e-4,-0.0038 0.007,-0.01559 z" />
-          <path
-   id="69389"
-   inkscape:label="69389 LYON-9E-ARRONDISSEMENT 53567"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="ccccccccccccccccccc"
-   d="m 4.8063579,46.662624 0.012654,-0.01001 0.017986,-0.0085 0.00406,0.0044 -0.02188,0.01404 -0.00612,0.0077 -0.00166,0.0068 0.00126,0.0036 0.00638,0.0045 0.00224,8.9e-5 -1.136e-4,0.0016 -0.00962,2.68e-4 -8.268e-4,0.0046 -0.022069,-0.0066 0.00551,-0.0089 -0.00741,-0.01081 0.00223,-0.0024 0.013933,-0.002 z" /><path
-   id="69123"
-   inkscape:label="69123 LYON 519127"
-   style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-   transform="matrix(0.01469884,0,0,0.01013192,-5.1390171,41.362759)"
-   inkscape:connector-curvature="0"
-   sodipodi:nodetypes="cccccccccccccccccccccccccccccccccccccccccc"
-   d="m 674.9668,526.4375 -0.71485,0.48438 0.39258,0.36523 0.63672,0.13867 1.22461,-0.51367 0.58789,0.29687 0.32227,-0.0859 -0.33399,0.83593 0.38477,1.48633 0.11718,0.60742 0.16016,0.42383 1.19141,0.65039 -0.0684,-0.98256 0.65429,-0.10937 0.002,0.008 -5e-5,-5e-5 0.35351,-0.078 0.12305,-0.94726 1.77734,0.75976 0.31641,-0.0762 0.002,-0.33594 0.35931,-1.29298 0.45703,-1.32227 -1.5293,-0.27539 -0.44336,-0.83984 -0.78123,-0.97266 0.12696,-1.26367 -0.60547,0.0605 -0.57422,0.70118 -1.20117,-0.55274 -0.42383,-0.52148 1.51758,-1.37114 -0.3086,-0.46289 -1.26953,0.86914 -0.81836,0.9668 -0.24218,-0.20703 -0.95313,0.2168 -0.15039,0.25586 0.55273,1.07226 -0.14453,0.26758 -0.40039,0.89648 z" />
-        </g>
+        
         <path
    id="69003"
    inkscape:label="69003 ALBIGNY-SUR-SAÔNE 3057"
@@ -212770,7 +212696,81 @@
    inkscape:label="69296 SOLAIZE 3144"
    style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
    inkscape:connector-curvature="0"
-   d="m 4.8361601,46.820833 -0.013183,-0.0028 -0.00207,-0.0063 -0.012256,0.0045 0.00337,-0.0064 0.016566,-0.01169 0.0014,-0.0067 0.018557,0.0013 0.00891,-0.0026 -0.00268,0.02104 -0.00473,0.0062 -0.013891,0.0034 z" />
+   d="m 4.8361601,46.820833 -0.013183,-0.0028 -0.00207,-0.0063 -0.012256,0.0045 0.00337,-0.0064 0.016566,-0.01169 0.0014,-0.0067 0.018557,0.0013 0.00891,-0.0026 -0.00268,0.02104 -0.00473,0.0062 -0.013891,0.0034 z" /><g
+   id="g40086"
+   style="display:inline;fill:none;fill-opacity:1"
+   inkscape:label="LYON">
+          
+          <path
+   id="69381"
+   inkscape:label="69381 LYON - 1er ARRONDISSEMENT 28717"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   d="m 4.8304901,46.687442 -0.00226,-0.0026 -0.00854,1.69e-4 -0.00683,-0.0041 0.022751,-0.0033 0.00412,0.0016 1.81e-5,0.0068 -0.00927,0.0016 z" />
+          <path
+   id="69382"
+   inkscape:label="69382 LYON 2e ARRONDISSEMENT 29981"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="cccccccccc"
+   d="m 4.8182288,46.703731 -0.00454,0.0085 0.00372,0.01139 0.00811,-0.0076 0.00554,-0.0079 0.00591,-0.01027 0.00246,-0.01142 -0.00838,0.0016 -0.00498,0.0076 z" />
+          <path
+   id="69383"
+   inkscape:label="69383 LYON 3e ARRONDISSEMENT 100679"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="ccccccc"
+   d="m 4.8373633,46.696582 0.0014,-0.007 0.031651,-3.17e-4 0.0059,0.0075 0.022446,0.0028 -0.00486,0.0106 z" />
+          <path
+   id="69384"
+   inkscape:label="69384 LYON 4e ARRONDISSEMENT 34752"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="ccccccccc"
+   d="m 4.818716,46.662647 -0.006,0.0079 -0.00131,0.0068 0.00145,0.0035 0.022751,-0.0033 0.00412,0.0016 0.00343,-0.0056 -0.017634,-0.0055 z" />
+          <path
+   id="69385"
+   inkscape:label="69385 LYON 5e ARRONDISSEMENT 47777"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="cccccccccccccccc"
+   d="m 4.8184436,46.703411 -0.00518,7.8e-4 -0.00808,-0.0029 -0.018031,0.005 -0.00947,-0.0012 -0.00554,-0.0036 0.010384,-0.0052 0.00598,-0.01121 0.022307,0.0065 1.155e-4,-0.0045 0.010162,-1.57e-4 6.036e-4,-0.0018 0.00663,-2.24e-4 0.00231,0.003 -0.00478,0.0076 z" />
+          <path
+   id="69386"
+   inkscape:label="69386 LYON 6e ARRONDISSEMENT 49385"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="cccccccccc"
+   d="m 4.8395881,46.679193 5.34e-5,0.0072 -8.734e-4,0.0032 0.031651,-3.17e-4 -0.00709,-0.0063 -0.005,-0.0044 0.00212,-0.01284 -0.00884,4.91e-4 -0.00808,0.0076 z" />
+          <path
+   id="69387"
+   inkscape:label="69387 LYON 7e ARRONDISSEMENT 88326"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="cccccccccccc"
+   d="m 4.8570138,46.701507 -0.00723,0.03118 -0.010431,0.0013 0.00104,0.01005 -0.017231,-0.0066 -0.00245,-0.0041 -0.00301,-0.0094 0.00799,-0.0074 0.00521,-0.0079 0.00574,-0.0099 9.756e-4,-0.0023 z" />
+          <path
+   id="69388"
+   inkscape:label="69388 LYON 8e ARRONDISSEMENT 85943"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="ccccccccc"
+   d="m 4.8570138,46.701507 -0.00723,0.03118 0.00451,-6.99e-4 0.00234,-0.0095 0.026292,0.0076 0.00379,-5.6e-4 1.971e-4,-0.0038 0.007,-0.01559 z" />
+          <path
+   id="69389"
+   inkscape:label="69389 LYON 9e ARRONDISSEMENT 53567"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#969696;stroke-width:0.00122036;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="ccccccccccccccccccc"
+   d="m 4.8063579,46.662624 0.012654,-0.01001 0.017986,-0.0085 0.00406,0.0044 -0.02188,0.01404 -0.00612,0.0077 -0.00166,0.0068 0.00126,0.0036 0.00638,0.0045 0.00224,8.9e-5 -1.136e-4,0.0016 -0.00962,2.68e-4 -8.268e-4,0.0046 -0.022069,-0.0066 0.00551,-0.0089 -0.00741,-0.01081 0.00223,-0.0024 0.013933,-0.002 z" /><path
+   id="69123"
+   inkscape:label="69123 LYON 519127"
+   style="display:inline;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+   transform="matrix(0.01469884,0,0,0.01013192,-5.1390171,41.362759)"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="cccccccccccccccccccccccccccccccccccccccccc"
+   d="m 674.9668,526.4375 -0.71485,0.48438 0.39258,0.36523 0.63672,0.13867 1.22461,-0.51367 0.58789,0.29687 0.32227,-0.0859 -0.33399,0.83593 0.38477,1.48633 0.11718,0.60742 0.16016,0.42383 1.19141,0.65039 -0.0684,-0.98256 0.65429,-0.10937 0.002,0.008 -5e-5,-5e-5 0.35351,-0.078 0.12305,-0.94726 1.77734,0.75976 0.31641,-0.0762 0.002,-0.33594 0.35931,-1.29298 0.45703,-1.32227 -1.5293,-0.27539 -0.44336,-0.83984 -0.78123,-0.97266 0.12696,-1.26367 -0.60547,0.0605 -0.57422,0.70118 -1.20117,-0.55274 -0.42383,-0.52148 1.51758,-1.37114 -0.3086,-0.46289 -1.26953,0.86914 -0.81836,0.9668 -0.24218,-0.20703 -0.95313,0.2168 -0.15039,0.25586 0.55273,1.07226 -0.14453,0.26758 -0.40039,0.89648 z" />
+        </g>
       </g>
     </g>
     <g
