@@ -185,4 +185,16 @@
     }
 }
 
+.carte-interactive svg path.carte-commune-selectionnee,
+.carte-interactive svg path.carte-commune-selectionnee:hover {
+    fill: #3c6cfd !important;
+    stroke: #051850 !important;
+}
+
+[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee,
+[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee:hover {
+    fill: var(--couleur-secondary-hover) !important;
+    stroke: #ffffff !important;
+}
+
 /* #endregion */
