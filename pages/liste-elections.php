@@ -26,6 +26,19 @@
                 //récupération des données pour chaque élection
                 foreach($bdd->query("SELECT * FROM election;") as $election) {
                     //récupération du nom de la commune/métropole/secteur/arrondissement
+
+
+                    //cas d'une commune
+                    $stmt = $bdd->query("SELECT Code_INSEE_Commune FROM election_commune WHERE id_election = ".$election['id_election'].";");
+                    $lieu = $stmt->fetch();
+                    if($lieu !== false) {
+                        $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$lieu['Code_INSEE_Commune']."';");
+                        $nom = $stmt->fetch();
+                    }
+
+                    //cas d'une métropole
+                    //cas d'un arrondissement
+                    //cas d'un secteur
                     //affichage
                 }
             ?>
