@@ -34,9 +34,18 @@
                     if($lieu !== false) {
                         $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$lieu['Code_INSEE_Commune']."';");
                         $nom = $stmt->fetch();
+                    } else {
+                        //cas d'une métropole
+                        $stmt = $bdd->query("SELECT id_Metropole FROM election_metropole WHERE id_election = ".$election['id_election'].";");
+                        $lieu = $stmt->fetch();
+                        if($lieu !== false) {
+                            $stmt = $bdd->query("SELECT Nom_Metropole FROM metropole WHERE id_Metropole = '".$lieu['id_Metropole']."';");
+                            $nom = $stmt->fetch();
+                        } else {
+
+                        }
                     }
 
-                    //cas d'une métropole
                     //cas d'un arrondissement
                     //cas d'un secteur
                     //affichage
