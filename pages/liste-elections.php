@@ -20,7 +20,7 @@
             <?php
                 //test de la connexion
                 if(!$bdd->query("SELECT * FROM election;")) {
-                    echo "Erreur 501 : Erreur de connexion à la base de données";
+                    echo "Erreur 500";
                 }
 
                 //récupération des données pour chaque élection
@@ -78,8 +78,14 @@
                                 }
                             }
                         }
-                        //affichage
                     }
+
+                    //dernière vérification
+                    if($nom === null) {
+                        echo "Erreur 503 : Aucune données";
+                    }
+
+                    //affichage
                 }
             ?>
         </div>
