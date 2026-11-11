@@ -1,13 +1,13 @@
 <?php
-    require_once __DIR__ . '/vendor/autoload.php';
+    require_once __DIR__ . '/../../vendor/autoload.php';
 
     function db_connect() {
-        $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+        $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . "/../..");
         $dotenv->load();
-        $base = getenv('DB_MAIN_NAME');
-        $server = getenv('DB_MAIN_HOST');
-        $user = getenv('DB_USER');
-        $mdp = getenv('DB_PASSWORD');
+        $base = $_ENV['DB_MAIN_NAME'];
+        $server = $_ENV['DB_MAIN_HOST'];
+        $user = $_ENV['DB_USER'];
+        $mdp = $_ENV['DB_PASSWORD'];
 
         $dsn="mysql:dbname=". $base .";host=". $server; 
         try{ 
