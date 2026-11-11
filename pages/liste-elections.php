@@ -34,6 +34,7 @@
                     if($lieu !== false) {
                         $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$lieu['Code_INSEE_Commune']."';");
                         $nom = $stmt->fetch();
+                        $nom = $lieu['Code_INSEE_Commune'] . " - " . $nom;
                     } else {
                         //cas d'une métropole
                         $stmt = $bdd->query("SELECT id_Metropole FROM election_metropole WHERE id_election = ".$election['id_election'].";");
@@ -53,9 +54,9 @@
                                     $nom = $stmt->fetch();
                                     $code = substr($lieu,3);
                                     if($code == "CT") {
-                                        $nom = $nom . " (Centre)";
+                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom . " (Centre)";
                                     } else {
-                                        $nom = $nom . "(" . $code . "e)";
+                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom . "(" . $code . "e)";
                                     }
                                 } else {
                                     echo "Erreur 502 : donnée manquante";
@@ -70,7 +71,7 @@
                                     if($comm !== false) {
                                         $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$comm['Code_INSEE_Commune']."';");
                                         $nom = $stmt->fetch();
-                                        $nom = $nom . "(Secteur " . $comm['Numero'] . ")";
+                                        $nom = $lieu['Code_INSEE_Secteur'] . " - " . $nom . "(Secteur " . $comm['Numero'] . ")";
                                     } else {
                                         echo "Erreur 502 : donnée manquante";
                                     }
