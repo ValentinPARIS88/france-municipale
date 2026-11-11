@@ -42,11 +42,29 @@
                             $stmt = $bdd->query("SELECT Nom_Metropole FROM metropole WHERE id_Metropole = '".$lieu['id_Metropole']."';");
                             $nom = $stmt->fetch();
                         } else {
+                            //cas d'un arrondissement
+                            $stmt = $bdd->query("SELECT Code_INSEE_Arrondissement FROM election_arrondissement WHERE id_election = ".$election['id_election'].";");
+                            $lieu = $stmt->fetch();
+                            if($lieu !== false) {
+                                $stmt = $bdd->query("SELECT Code_INSEE_Commune FROM arrondissement WHERE Code_INSEE_Arrondissement = '".$lieu['Code_INSEE_Arrondissement']."';");
+                                $comm = $stmt->fetch();
+                                if($comm !== false) {
+                                    $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$comm['Code_INSEE_Commune']."';");
+                                    $nom = $stmt->fetch();
+                                    $code = substr($lieu,3);
+                                    if($code == "CT") {
+                                        $nom = $nom . " (Centre)";
+                                    } else {
+                                        $nom = $nom . "(" . $code . "e)";
+                                    }
+                                } else {
+                                    echo "Erreur 502 : donnée manquante";
+                                }
+                            } else {
 
+                            }
                         }
                     }
-
-                    //cas d'un arrondissement
                     //cas d'un secteur
                     //affichage
                 }
