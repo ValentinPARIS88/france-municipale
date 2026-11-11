@@ -12,7 +12,7 @@
     <body>
         <?php
             require __DIR__ . '/../parts/part_header.php';
-            require __DIR__ . '/../parts/part_connect.php';
+            require __DIR__ . '/../assets/inc/db_connect.php';
             $bdd = db_connect();
         ?>
         <h1>Liste des élections programmées</h1>
