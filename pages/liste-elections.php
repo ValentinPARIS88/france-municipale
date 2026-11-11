@@ -85,7 +85,23 @@
                         echo "Erreur 503 : Aucune données";
                     }
 
+                    //récupération des dates
+                    $dates_tour_1 = "" . $election['Date_Debut_Election_Tour_1'] . "-" . $election['Date_Fin_Election_Tour_1'];
+
+                    if($election['Second_Tour'] == true) {
+                        $dates_tour_2 = "" . $election['Date_Debut_Election_Tour_2'] . "-" . $election['Date_Fin_Election_Tour_2'];
+                    } else {
+                        $dates_tour_2 = "∅";
+                    }
+
                     //affichage
+                    echo 
+                    "<article class ='election'>
+                        <h1>" . $nom . "</h1>
+                        <p><b>1er Tour :</b> " . $dates_tour_1 . "</p>
+                        <p><b>2nd Tour :</b> " . $dates_tour_2 . "</p>
+                        <p><i>" . $election['Raison_Election'] . "</i></p>
+                    </article>";
                 }
             ?>
         </div>
