@@ -61,12 +61,24 @@
                                     echo "Erreur 502 : donnée manquante";
                                 }
                             } else {
-
+                                //cas d'un secteur
+                                $stmt = $bdd->query("SELECT Code_INSEE_Secteur FROM election_secteur WHERE id_election = ".$election['id_election'].";");
+                                $lieu = $stmt->fetch();
+                                if($lieu !== false) {
+                                    $stmt = $bdd->query("SELECT Code_INSEE_Commune, Numero FROM secteur WHERE Code_INSEE_Secteur = '".$lieu['Code_INSEE_Secteur']."';");
+                                    $comm = $stmt->fetch();
+                                    if($comm !== false) {
+                                        $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$comm['Code_INSEE_Commune']."';");
+                                        $nom = $stmt->fetch();
+                                        $nom = $nom . "(Secteur " . $comm['Numero'] . ")";
+                                    } else {
+                                        echo "Erreur 502 : donnée manquante";
+                                    }
+                                }
                             }
                         }
+                        //affichage
                     }
-                    //cas d'un secteur
-                    //affichage
                 }
             ?>
         </div>
