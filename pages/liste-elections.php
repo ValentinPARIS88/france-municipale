@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="/france-municipale/assets/css/liste-elec.css">
         <link rel="icon" href="/france-municipale/assets/img/logo/logo_light.png">
         <script src="/france-municipale/assets/js/theme.js" defer></script>
+        <script src="/france-municipale/assets/js/search elec.js" search></script>
     </head>
     <body>
         <?php
@@ -17,6 +18,7 @@
             $bdd = db_connect();
         ?>
         <h1>Liste des élections programmées</h1>
+        <input type="text" class="searchinput" id="searchInput" onkeyup="filter()" placeholder="Rechercher...">
         <div class="liste">
             <?php
                 //test de la connexion
