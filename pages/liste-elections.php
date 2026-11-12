@@ -11,5 +11,6 @@
     </head>
     <body>
         <?php require __DIR__ . '/../parts/part_header.php'; ?>
+        <?php require __DIR__ . '/../parts/part_footer.php'; ?>
     </body>
 </html>

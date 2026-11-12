@@ -14,6 +14,7 @@
         <div class="banniere"> 
             <img src="assets/img/images/banniere.png" alt="Bannière"> 
         </div>
+        <?php require __DIR__ . '/../parts/part_footer.php'; ?>
     </body>
 </html>
         
