@@ -56,7 +56,7 @@
                                     $nom = $stmt->fetch();
                                     $code = substr($lieu['Code_INSEE_Arrondissement'],3);
                                     if($code == "CT") {
-                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " (Centre)";
+                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " Centre";
                                     } else {
                                         $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " (" . $code . "e)";
                                     }
