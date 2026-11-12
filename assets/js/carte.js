@@ -3,6 +3,9 @@ let carteEnZoom = false;
 let regionSelectionnee = null;
 let departementSelectionne = null;
 let communeSelectionnee = null;
+let groupeZoomRegion = null;
+let groupeZoomDepartement = null;
+let departementsRegionSelectionnee = [];
 
 // #region Gestion des couleurs
 
@@ -12,6 +15,39 @@ function changerCouleur(element, couleur) {
 function retablirCouleur(element) {
     element.style.removeProperty('fill');
 }
+// #endregion
+
+// #region Gestion du zoom
+
+function creerGroupeZoom(element) {
+    const groupe = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    element.parentNode.insertBefore(groupe, element);
+    groupe.appendChild(element);
+    return groupe;
+}
+
+function appliquerZoom(groupe, element, zone) {
+    const dimensions = element.getBBox();
+    const echelle = Math.min(
+        zone.width / dimensions.width,
+        zone.height / dimensions.height
+    );
+    const centreX = dimensions.x + dimensions.width / 2;
+    const centreY = dimensions.y + dimensions.height / 2;
+    const translationX = zone.x + zone.width / 2 - centreX * echelle;
+    const translationY = zone.y + zone.height / 2 - centreY * echelle;
+
+    groupe.setAttribute(
+        'transform',
+        `translate(${translationX} ${translationY}) scale(${echelle})`
+    );
+}
+
+function retirerGroupeZoom(groupe, element) {
+    groupe.parentNode.insertBefore(element, groupe);
+    groupe.remove();
+}
+
 // #endregion
 
 // #region Chargement de la carte
@@ -37,6 +73,7 @@ function InteractionsCarte() {
     const carte = carteContenu.querySelector('svg');
     const boutonRetour = document.getElementById('retour-carte');
     boutonRetour.addEventListener('click', reinitialiserCarte);
+    boutonRetour.style.display = 'none';
     viewBoxInitial = carte.getAttribute('viewBox');
     console.log('ViewBox initial :', viewBoxInitial);
     const regions = carte.querySelectorAll(':scope > g');
@@ -78,13 +115,15 @@ function InteractionsCarte() {
                 }
                 event.stopPropagation();
                 console.log('Département sélectionné :', departement.id);
-                const dimensions = departement.getBBox();
-                const marge = 0.2;
-                const x = dimensions.x - marge;
-                const y = dimensions.y - marge;
-                const width = dimensions.width + marge * 2;
-                const height = dimensions.height + marge * 2;
-                carte.setAttribute('viewBox', `${x} ${y} ${width} ${height}`);
+                const dimensionsRegion = regionSelectionnee.getBBox();
+                const zone = {
+                    x: dimensionsRegion.x,
+                    y: dimensionsRegion.y,
+                    width: dimensionsRegion.width,
+                    height: dimensionsRegion.height
+                };
+                groupeZoomDepartement = creerGroupeZoom(departement);
+                appliquerZoom(groupeZoomDepartement, departement, zone);
                 departements.forEach(autreDepartement => {
 
                     if (autreDepartement !== departement) {
@@ -165,14 +204,21 @@ function InteractionsCarte() {
             if (carteEnZoom || departementSelectionne !== null) {
                 return;
             }
-            const dimensions = region.getBBox();
-            const marge = 0.5;
-            const x = dimensions.x - marge;
-            const y = dimensions.y - marge;
-            const width = dimensions.width + marge * 2;
-            const height = dimensions.height + marge * 2;
-            console.log('Nouvelle zone :', x, y, width, height);
-            carte.setAttribute('viewBox', `${x} ${y} ${width} ${height}`);
+            region.querySelectorAll('path').forEach(path => {
+                retablirCouleur(path);
+            });
+            const dimensionsCarte = carte.viewBox.baseVal;
+            const zone = {
+                x: dimensionsCarte.x,
+                y: dimensionsCarte.y,
+                width: dimensionsCarte.width,
+                height: dimensionsCarte.height
+            };
+            departementsRegionSelectionnee = Array.from(region.children).filter(enfant => {
+                return enfant.localName === 'g';
+            });
+            groupeZoomRegion = creerGroupeZoom(region);
+            appliquerZoom(groupeZoomRegion, region, zone);
             regions.forEach(autreRegion => {
                 if (autreRegion !== region) {
                     autreRegion.style.display = 'none';
@@ -195,10 +241,7 @@ function reinitialiserCarte() {
     const boutonRetour = document.getElementById('retour-carte');
     const titreCarte = document.getElementById('carte-titre');
     if (departementSelectionne !== null) {
-        const departements = Array.from(regionSelectionnee.children).filter(enfant => {
-            return enfant.localName === 'g';
-        });
-        departements.forEach(departement => {
+        departementsRegionSelectionnee.forEach(departement => {
             departement.style.display = '';
         });
         if (communeSelectionnee !== null) {
@@ -211,12 +254,8 @@ function reinitialiserCarte() {
         }
         communeSelectionnee = null;
         window.communeSelectionnee = null;
-        const dimensions = regionSelectionnee.getBBox();
-        const marge = 0.5;
-        carte.setAttribute(
-            'viewBox',
-            `${dimensions.x - marge} ${dimensions.y - marge} ${dimensions.width + marge * 2} ${dimensions.height + marge * 2}`
-        );
+        retirerGroupeZoom(groupeZoomDepartement, departementSelectionne);
+        groupeZoomDepartement = null;
         departementSelectionne.querySelectorAll('path').forEach(path => {
             retablirCouleur(path);
         });
@@ -225,11 +264,16 @@ function reinitialiserCarte() {
         return;
     }
     if (regionSelectionnee !== null) {
-        carte.setAttribute('viewBox', viewBoxInitial);
+        retirerGroupeZoom(groupeZoomRegion, regionSelectionnee);
+        groupeZoomRegion = null;
         const regions = carte.querySelectorAll(':scope > g');
         regions.forEach(region => {
             region.style.display = '';
         });
+        departementsRegionSelectionnee.forEach(departement => {
+            departement.style.display = '';
+        });
+        departementsRegionSelectionnee = [];
         regionSelectionnee = null;
         carteEnZoom = false;
         boutonRetour.style.display = 'none';
@@ -237,5 +281,4 @@ function reinitialiserCarte() {
     }
 }
 // #endregion
-
 window.communeSelectionnee = null;
