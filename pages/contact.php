@@ -12,7 +12,7 @@
     </head>
     <body>
         <?php require __DIR__ . '/../parts/part_header.php'; ?>
-        <main>
+        <main class="contact-main">
             <section class="contact">
                 <div class="contact__container">
                     <p class="contact__intro">

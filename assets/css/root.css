@@ -156,8 +156,22 @@ p {
   color: var(--couleur-text);
 }
 
-main:not(.carte-main) {
+main:not(.carte-main, .contact-main) {
     width: 95%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 18px 0 32px;
+}
+
+.carte-main {
+    width: 97%;
+    max-width: 1160px;
+    margin: 0 0.5% 0 2.5%;
+    padding: 18px 0 32px;
+}
+
+.contact-main {
+    width: 75%;
     max-width: 1160px;
     margin: 0 auto;
     padding: 18px 0 32px;
