@@ -31,6 +31,7 @@ function InteractionsCarte() {
     console.log('ViewBox initial :', viewBoxInitial);
     const regions = carte.querySelectorAll(':scope > g');
     console.log('Interactions de la carte initialisées');
+    const titreCarte = document.getElementById('carte-titre');
 
     // #region Détection des départements
     regions.forEach(region => {
@@ -87,6 +88,7 @@ function InteractionsCarte() {
                     path.style.fill = '';
                 });
                 departementSelectionne = departement;
+                titreCarte.textContent = `${departement.getAttribute('inkscape:label')} (${departement.id})`;
             });
 
             // #region Détection des communes
@@ -176,6 +178,7 @@ function InteractionsCarte() {
                 }
             });
             regionSelectionnee = region;
+            titreCarte.textContent = region.getAttribute('inkscape:label');
             carteEnZoom = true;
             boutonRetour.style.display = 'block';
         });
@@ -190,6 +193,7 @@ function reinitialiserCarte() {
     const carteContenu = document.getElementById('carte-contenu');
     const carte = carteContenu.querySelector('svg');
     const boutonRetour = document.getElementById('retour-carte');
+    const titreCarte = document.getElementById('carte-titre');
 
     if (departementSelectionne !== null) {
         const departements = Array.from(regionSelectionnee.children).filter(enfant => {
@@ -207,6 +211,7 @@ function reinitialiserCarte() {
                 ancienneCommune.style.fill = '';
             }
         }
+        
         communeSelectionnee = null;
         window.communeSelectionnee = null;
         const dimensions = regionSelectionnee.getBBox();
@@ -219,6 +224,7 @@ function reinitialiserCarte() {
             path.style.fill = '';
         });
         departementSelectionne = null;
+        titreCarte.textContent = regionSelectionnee.getAttribute('inkscape:label');
         return;
     }
 
@@ -231,6 +237,7 @@ function reinitialiserCarte() {
         regionSelectionnee = null;
         carteEnZoom = false;
         boutonRetour.style.display = 'none';
+        titreCarte.textContent = 'France';
     }
 }
 // #endregion
