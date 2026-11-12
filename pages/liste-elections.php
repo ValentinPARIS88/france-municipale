@@ -107,5 +107,6 @@
                 }
             ?>
         </div>
+        <?php //require __DIR__ . '/../parts/part_footer.php';?>
     </body>
 </html>
