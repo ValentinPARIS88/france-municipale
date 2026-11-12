@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="/france-municipale/assets/css/liste-elec.css">
         <link rel="icon" href="/france-municipale/assets/img/logo/logo_light.png">
         <script src="/france-municipale/assets/js/theme.js" defer></script>
+        <script src="/france-municipale/assets/js/search elec.js" search></script>
     </head>
     <body>
         <?php
@@ -16,7 +17,10 @@
             require __DIR__ . '/../assets/inc/db_connect.php';
             $bdd = db_connect();
         ?>
-        <h1>Liste des élections programmées</h1>
+        <div class ="sub-header">
+            <h1>Liste des élections programmées</h1>
+            <input type="text" class="searchinput" id="searchInput" onkeyup="filter()" placeholder="Rechercher...">
+        </div>
         <div class="liste">
             <?php
                 //test de la connexion
@@ -54,29 +58,25 @@
                                 if($comm !== false) {
                                     $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$comm['Code_INSEE_Commune']."';");
                                     $nom = $stmt->fetch();
-                                    $code = substr($lieu,3);
+                                    $code = substr($lieu['Code_INSEE_Arrondissement'],3);
                                     if($code == "CT") {
-                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " (Centre)";
+                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " Centre";
                                     } else {
-                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . "(" . $code . "e)";
+                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " (" . $code . "e)";
                                     }
                                 } else {
                                     echo "Erreur 502 : donnée manquante";
                                 }
                             } else {
                                 //cas d'un secteur
-                                $stmt = $bdd->query("SELECT Code_INSEE_Secteur FROM election_secteur WHERE id_election = ".$election['id_election'].";");
+                                $stmt = $bdd->query("SELECT Code_INSEE_Commune,Numero FROM election_secteur WHERE id_election = ".$election['id_election'].";");
                                 $lieu = $stmt->fetch();
                                 if($lieu !== false) {
-                                    $stmt = $bdd->query("SELECT Code_INSEE_Commune, Numero FROM secteur WHERE Code_INSEE_Secteur = '".$lieu['Code_INSEE_Secteur']."';");
-                                    $comm = $stmt->fetch();
-                                    if($comm !== false) {
-                                        $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$comm['Code_INSEE_Commune']."';");
-                                        $nom = $stmt->fetch();
-                                        $nom = $lieu['Code_INSEE_Secteur'] . " - " . $nom['Nom'] . "(Secteur " . $comm['Numero'] . ")";
-                                    } else {
-                                        echo "Erreur 502 : donnée manquante";
-                                    }
+                                    $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$lieu['Code_INSEE_Commune']."';");
+                                    $nom = $stmt->fetch();
+                                    $nom = $lieu['Code_INSEE_Commune'] . " - " . $nom['Nom'] . " (Secteur " . $lieu['Numero'] . ")";
+                                } else {
+                                    echo "Erreur 502 : donnée manquante";
                                 }
                             }
                         }
@@ -107,5 +107,6 @@
                 }
             ?>
         </div>
+        <?php //require __DIR__ . '/../parts/part_footer.php';?>
     </body>
 </html>
