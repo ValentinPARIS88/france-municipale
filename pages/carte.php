@@ -22,15 +22,16 @@
     </head>
     <body>
         <?php require __DIR__ . '/../parts/part_header.php'; ?>
-        <section>
-            <article>
-                <H1 id="carte-titre">France</H1>
-                <div>
-                    <button type="button" id="retour-carte" class="retour-carte">Retour</button>
-                </div>
-                <div id="carte-contenu">
-                </div>
-            </article>
-        </section>
+        <main>
+            <section class="carte-info">
+                <article>
+                    <H1 id="carte-titre">France</H1>
+                    <div>
+                        <button type="button" id="retour-carte" class="retour-carte">Retour</button>
+                    </div>
+                    <span id="carte-contenu" class="carte-contenu"></span>
+                </article>
+            </section>
+        </main>
     </body>
 </html>

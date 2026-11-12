@@ -58,6 +58,8 @@
 
   /* carte */
   --couleur-selection-carte: var(--couleur-primary-light);
+  --couleur-path: #c8c8c8;
+  --couleur-contour-path: #212121;
 }
 
 [data-theme="dark"] {
@@ -119,6 +121,8 @@
 
   /* carte */
   --couleur-selection-carte: var(--couleur-secondary-hover);
+  --couleur-path: #212121;
+  --couleur-contour-path: #c8c8c8;
 }
 
 /* #endregion */
@@ -150,4 +154,11 @@ H1, H2, H3, H4, H5, H6 {
 
 p {
   color: var(--couleur-text);
+}
+
+main {
+    width: 95%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 18px 0 32px;
 }

@@ -1,0 +1,10 @@
+.carte-contenu svg {
+    background-color: var(--couleur-card);
+    padding: 10px;
+    border-radius: 18px;
+}
+
+.carte-contenu svg path {
+    fill: var(--couleur-path) !important;
+    stroke: var(--couleur-contour-path) !important;
+}

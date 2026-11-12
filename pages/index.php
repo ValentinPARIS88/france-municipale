@@ -15,7 +15,7 @@
         <div class="banniere">
             <img src="assets/img/images/banniere.png" alt="">
         </div>
-        <main id="contenu-principal" class="accueil-main">
+        <main id="contenu-principal">
             <section class="accueil-intro" aria-labelledby="accueil-titre">
 
                 <div class="accueil-intro__contenu">
