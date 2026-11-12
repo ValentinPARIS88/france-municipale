@@ -43,6 +43,25 @@ function InteractionsCarte() {
 
         departements.forEach(departement => {
             console.log('Département :', departement.id);
+            departement.addEventListener('mouseenter', () => {
+                if (carteEnZoom && departementSelectionne === null) {
+                    const couleurSelection = getComputedStyle(document.documentElement)
+                        .getPropertyValue('--couleur-selection-carte')
+                        .trim();
+
+                    departement.querySelectorAll('path').forEach(path => {
+                        path.style.fill = couleurSelection;
+                    });
+                }
+            });
+
+            departement.addEventListener('mouseleave', () => {
+                if (carteEnZoom && departementSelectionne === null) {
+                    departement.querySelectorAll('path').forEach(path => {
+                        path.style.fill = '';
+                    });
+                }
+            });
 
             departement.addEventListener('click', (event) => {
                 console.log('Clic détecté sur le département :', departement.id);
@@ -64,6 +83,9 @@ function InteractionsCarte() {
                         autreDepartement.style.display = 'none';
                     }
                 });
+                departement.querySelectorAll('path').forEach(path => {
+                    path.style.fill = '';
+                });
                 departementSelectionne = departement;
             });
 
@@ -71,6 +93,18 @@ function InteractionsCarte() {
             const communes = departement.querySelectorAll('path');
             communes.forEach(commune => {
                 commune.style.pointerEvents = 'all';
+                commune.addEventListener('mouseenter', () => {
+                    if (departementSelectionne !== null && commune.id !== communeSelectionnee) {
+                        commune.style.fill = getComputedStyle(document.documentElement)
+                            .getPropertyValue('--couleur-selection-carte')
+                            .trim();
+                    }
+                });
+                commune.addEventListener('mouseleave', () => {
+                    if (departementSelectionne !== null && commune.id !== communeSelectionnee) {
+                        commune.style.fill = '';
+                    }
+                });
                 commune.addEventListener('click', (event) => {
                     if (!carteEnZoom || departementSelectionne === null) {
                         return;
@@ -86,7 +120,9 @@ function InteractionsCarte() {
                     }
                     communeSelectionnee = commune.id;
                     window.communeSelectionnee = commune.id;
-                    commune.style.fill = 'red';
+                    commune.style.fill = getComputedStyle(document.documentElement)
+                        .getPropertyValue('--couleur-selection-carte')
+                        .trim();
                     console.log('Commune sélectionnée :', communeSelectionnee);
 
                 });
@@ -103,15 +139,21 @@ function InteractionsCarte() {
         region.addEventListener('mouseenter', () => {
             console.log('Survol de la région :', region.id);
             if (!carteEnZoom) {
+                const couleurSelection = getComputedStyle(document.documentElement)
+                    .getPropertyValue('--couleur-selection-carte')
+                    .trim();
+
                 region.querySelectorAll('path').forEach(path => {
-                    path.style.fill = 'red';
+                    path.style.fill = couleurSelection;
                 });
             }
         });
 
         region.addEventListener('mouseleave', () => {
             region.querySelectorAll('path').forEach(path => {
-                path.style.fill = '';
+                if (path.id !== communeSelectionnee) {
+                    path.style.fill = '';
+                }
             });
         });
 
@@ -173,6 +215,9 @@ function reinitialiserCarte() {
             'viewBox',
             `${dimensions.x - marge} ${dimensions.y - marge} ${dimensions.width + marge * 2} ${dimensions.height + marge * 2}`
         );
+        departementSelectionne.querySelectorAll('path').forEach(path => {
+            path.style.fill = '';
+        });
         departementSelectionne = null;
         return;
     }

@@ -55,6 +55,9 @@
 
   --ombre-card-hover:
     0 4px 12px rgb(16 24 40 / 10%);
+
+  /* carte */
+  --couleur-selection-carte: var(--couleur-primary-light);
 }
 
 [data-theme="dark"] {
@@ -113,6 +116,9 @@
 
   --ombre-card-hover:
     0 4px 12px rgb(0 0 0 / 35%);
+
+  /* carte */
+  --couleur-selection-carte: var(--couleur-secondary-hover);
 }
 
 /* #endregion */
