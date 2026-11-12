@@ -60,9 +60,6 @@ async function chargerCarte() {
         console.error('Erreur lors du chargement de la carte :', response.statusText);
         return;
     }
-<<<<<<< HEAD
-});
-=======
     const svg = await response.text();
     const carteContenu = document.getElementById('carte-contenu');
     carteContenu.innerHTML = svg;
@@ -285,4 +282,3 @@ function reinitialiserCarte() {
 }
 // #endregion
 window.communeSelectionnee = null;
->>>>>>> parti_territoire_3
