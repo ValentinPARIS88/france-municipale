@@ -65,18 +65,14 @@
                                 }
                             } else {
                                 //cas d'un secteur
-                                $stmt = $bdd->query("SELECT Code_INSEE_Secteur FROM election_secteur WHERE id_election = ".$election['id_election'].";");
+                                $stmt = $bdd->query("SELECT Code_INSEE_Commune,Numero FROM election_secteur WHERE id_election = ".$election['id_election'].";");
                                 $lieu = $stmt->fetch();
                                 if($lieu !== false) {
-                                    $stmt = $bdd->query("SELECT Code_INSEE_Commune, Numero FROM secteur WHERE Code_INSEE_Secteur = '".$lieu['Code_INSEE_Secteur']."';");
-                                    $comm = $stmt->fetch();
-                                    if($comm !== false) {
-                                        $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$comm['Code_INSEE_Commune']."';");
-                                        $nom = $stmt->fetch();
-                                        $nom = $lieu['Code_INSEE_Secteur'] . " - " . $nom['Nom'] . "(Secteur " . $comm['Numero'] . ")";
-                                    } else {
-                                        echo "Erreur 502 : donnée manquante";
-                                    }
+                                    $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$lieu['Code_INSEE_Commune']."';");
+                                    $nom = $stmt->fetch();
+                                    $nom = $lieu['Code_INSEE_Commune'] . " - " . $nom['Nom'] . " (Secteur " . $lieu['Numero'] . ")";
+                                } else {
+                                    echo "Erreur 502 : donnée manquante";
                                 }
                             }
                         }
