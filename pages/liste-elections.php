@@ -17,8 +17,10 @@
             require __DIR__ . '/../assets/inc/db_connect.php';
             $bdd = db_connect();
         ?>
-        <h1>Liste des élections programmées</h1>
-        <input type="text" class="searchinput" id="searchInput" onkeyup="filter()" placeholder="Rechercher...">
+        <div class ="sub-header">
+            <h1>Liste des élections programmées</h1>
+            <input type="text" class="searchinput" id="searchInput" onkeyup="filter()" placeholder="Rechercher...">
+        </div>
         <div class="liste">
             <?php
                 //test de la connexion
