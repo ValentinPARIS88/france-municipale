@@ -1,0 +1,102 @@
+.contact {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 14px;
+}
+
+.contact__container {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0px auto;
+}
+
+.contact__intro {
+    color: var(--couleur-text);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0px 0px 25px;
+}
+
+.contact__form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0px, 1fr));
+    box-sizing: border-box;
+    background-color: var(--couleur-bg);
+    gap: 20px 22px;
+    padding: 25px;
+    border: 1px solid var(--couleur-primary);
+    border-radius: 8px;
+}
+
+.contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0px;
+    padding: 0px;
+    border-width: 0px;
+    border-style: none;
+    border-color: currentcolor;
+    border-image: none;
+}
+
+.contact__field label {
+    color: var(--couleur-title);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.contact__field input[type="text"], .contact__field input[type="email"], .contact__field textarea, .contact__field select {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--couleur-bg);
+    color: var(--couleur-text);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1px solid var(--couleur-primary);
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact__submit {
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+    grid-column: 1 / -1;
+}
+
+.contact__field textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.contact__field:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+.contact__submit {
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+    grid-column: 1 / -1;
+}
+
+.contact__submit button {
+    min-width: 200px;
+    background-color: var(--couleur-primary);
+    color: var(--couleur-bg);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 12px 30px;
+    border: 1px solid var(--couleur-primary);
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+
