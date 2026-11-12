@@ -6,13 +6,6 @@
     object-position: center 52%;
 }
 
-.accueil-main {
-    width: 95%;
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 18px 0 32px;
-}
-
 .accueil-intro {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.75fr);

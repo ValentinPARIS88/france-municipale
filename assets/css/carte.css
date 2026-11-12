@@ -1,214 +1,57 @@
-/* #region Carte Interactive */
-.carte-page {
-    width: 100%;
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 0 20px;
-    box-sizing: border-box;
+.carte-main {
+    width: 97%;
+    max-width: 1160px;
+    margin: 0 0.5% 0 2.5%;
+    padding: 18px 0 32px;
 }
 
-.carte-entete {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.carte-entete h1 {
-    margin: 0 0 8px;
-    color: var(--couleur-title);
-}
-
-.carte-entete p {
-    margin: 0;
-    color: var(--couleur-text);
-}
-
-.carte-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
-.carte-retour,
-.carte-bouton-subdivisions {
-    padding: 10px 16px;
-    border: none;
-    border-radius: 8px;
-    background-color: var(--couleur-primary);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.carte-retour:hover,
-.carte-bouton-subdivisions:hover {
-    background-color: var(--couleur-secondary);
-}
-
-.carte-retour[hidden],
-.carte-bouton-subdivisions[hidden] {
-    display: none !important;
-}
-
-.carte-interactive {
-    width: 100%;
-    max-width: 980px;
-    height: auto;
-    margin: 0 auto;
-    padding: 15px;
-    box-sizing: border-box;
-    overflow: hidden;
-    background-color: var(--couleur-card);
-    border-radius: 12px;
-    box-shadow: var(--ombre-card);
-}
-
-.carte-interactive svg {
+.carte-contenu svg {
     display: block;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    max-height: none;
-    filter: none !important;
-}
-
-.carte-interactive svg path {
-    fill: #e1e1e1 !important;
-    stroke: #051850 !important;
-    stroke-width: 0.5px;
-    pointer-events: all;
-    cursor: pointer;
-    transition: none !important;
-}
-
-.carte-interactive svg path:hover,
-.carte-interactive svg g.carte-survolee path {
-    fill: #3c6cfd !important;
-}
-
-.carte-interactive svg g[id] {
-    cursor: pointer;
-}
-
-.carte-interactive svg path.carte-commune-selectionnee,
-.carte-interactive svg path.carte-commune-selectionnee:hover {
-    fill: #3c6cfd !important;
-    stroke: #051850 !important;
-}
-
-.carte-interactive svg path.carte-subdivisions-masque {
-    display: none !important;
-}
-
-[data-theme="dark"] .carte-interactive svg path {
-    fill: #090a0c !important;
-    stroke: #aab7d0 !important;
-    stroke-width: 0.5px;
-}
-
-[data-theme="dark"] .carte-interactive svg path:hover,
-[data-theme="dark"] .carte-interactive svg g.carte-survolee path {
-    fill: var(--couleur-secondary-hover) !important;
-    stroke: #ffffff !important;
-}
-
-[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee,
-[data-theme="dark"] .carte-interactive svg path.carte-commune-selectionnee:hover {
-    fill: var(--couleur-secondary-hover) !important;
-    stroke: #ffffff !important;
-}
-
-[data-theme="dark"] .carte-interactive svg {
-    filter: none !important;
-}
-
-.carte-page.carte-avec-fiche {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
-    grid-template-areas:
-        "entete fiche"
-        "carte fiche";
-    align-items: start;
-    gap: 20px;
-    width: calc(100% - 20px);
-    max-width: none;
-    margin: 30px 10px;
-    padding: 0;
-}
-
-.carte-page.carte-avec-fiche .carte-entete {
-    grid-area: entete;
-    margin-bottom: 0;
-}
-
-.carte-page.carte-avec-fiche .carte-interactive {
-    grid-area: carte;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-}
-
-.carte-fiche-commune {
-    grid-area: fiche;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-}
-
-.carte-fiche-commune[hidden] {
-    display: none !important;
-}
-
-.carte-fiche-commune > * {
-    padding: 18px 20px;
-    box-sizing: border-box;
+    margin: 0 auto;
     background-color: var(--couleur-card);
-    color: var(--couleur-text);
-    border-radius: 12px;
-    box-shadow: var(--ombre-card);
+    padding: 0 10px;
+    border-radius: 18px;
+
+    width: 70%;
+    height: auto;
+
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
-.carte-interactive svg .carte-masquee {
-    display: none !important;
+.carte-contenu svg path {
+    fill: var(--couleur-path) !important;
+    stroke: var(--couleur-contour-path) !important;
 }
 
-.carte-chargement {
-    display: flex;
-    flex-direction: column;
+.carte-info article {
+    position: relative;
+}
+
+.retour-carte {
+    position: absolute;
+    top: 0;
+    right: 0;
     align-items: center;
     justify-content: center;
-    gap: 15px;
-    min-height: 450px;
-    color: var(--couleur-text);
+    gap: 12px;
+    padding: 11px 19px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    background: var(--couleur-primary);
+    color: #fff;
 }
 
-.carte-chargement p {
-    margin: 0;
-    font-size: 14px;
-    opacity: 0.7;
+.retour-carte:hover {
+    background: var(--couleur-primary-hover);
+    transform: translateY(-2px);
 }
 
-.carte-spinner {
-    width: 38px;
-    height: 38px;
-    box-sizing: border-box;
-    border: 4px solid var(--couleur-border);
-    border-top-color: var(--couleur-primary);
-    border-radius: 50%;
-    animation: carte-rotation 0.8s linear infinite;
+.carte-info-contenu {
+    display: flex;
+    justify-content: center;
 }
-
-@keyframes carte-rotation {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* #endregion Carte Interactive */

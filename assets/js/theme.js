@@ -14,7 +14,6 @@
 
     appliquerTheme(theme);
 
-
     function initialiserImagesTheme() {
         const images = document.querySelectorAll('img[src*="_light."]');
 
@@ -36,10 +35,10 @@
         const isDark = root.getAttribute('data-theme') === 'dark';
 
         document.querySelectorAll('img[data-theme-initialized]').forEach(img => {
-
             const nouvelleSource = isDark
                 ? img.dataset.darkSrc
                 : img.dataset.lightSrc;
+
             if (img.getAttribute('src') !== nouvelleSource) {
                 img.setAttribute('src', nouvelleSource);
             }
@@ -53,16 +52,17 @@
 
         const isDark = root.getAttribute('data-theme') === 'dark';
 
-        bouton.textContent = isDark ? '☀️' : '🌙';
+        bouton.innerHTML = isDark
+            ? '<span aria-hidden="true">☀️</span>'
+            : '<span aria-hidden="true">🌙</span>';
 
         bouton.setAttribute(
             'aria-label',
-            isDark ? 'Passer mode clair' : 'Passer mode sombre'
+            isDark ? 'Activer le mode clair' : 'Activer le mode sombre'
         );
     }
 
     function initialiserTheme() {
-
         initialiserImagesTheme();
 
         actualiserImagesTheme();
@@ -74,7 +74,6 @@
         if (!bouton) return;
 
         bouton.addEventListener('click', () => {
-
             const isDark = root.getAttribute('data-theme') === 'dark';
 
             const nouveauTheme = isDark ? 'light' : 'dark';
@@ -86,7 +85,6 @@
             actualiserBoutonTheme();
 
             actualiserImagesTheme();
-
         });
     }
 
@@ -95,5 +93,4 @@
     } else {
         initialiserTheme();
     }
-
 })();
