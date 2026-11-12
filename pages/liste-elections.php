@@ -54,11 +54,11 @@
                                 if($comm !== false) {
                                     $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$comm['Code_INSEE_Commune']."';");
                                     $nom = $stmt->fetch();
-                                    $code = substr($lieu,3);
+                                    $code = substr($lieu['Code_INSEE_Arrondissement'],3);
                                     if($code == "CT") {
                                         $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " (Centre)";
                                     } else {
-                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . "(" . $code . "e)";
+                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " (" . $code . "e)";
                                     }
                                 } else {
                                     echo "Erreur 502 : donnée manquante";
