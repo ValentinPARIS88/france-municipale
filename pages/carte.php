@@ -31,9 +31,35 @@
                     </div>
                     <div class="carte-info-contenu">
                         <span id="carte-contenu" class="carte-contenu"></span>
+                        <div id="informations-commune" class="carte-informations">
+                            <div class="carte-info-card carte-info-nom">
+                                <h3 class="carte-info-titre">Nom</h3>
+                                <p id="info-nom" class="carte-info-valeur"></p>
+                            </div>
+                            <div class="carte-info-card">
+                                <h3 class="carte-info-titre">Code INSEE</h3>
+                                <p id="info-insee" class="carte-info-valeur"></p>
+                            </div>
+
+                            <div class="carte-info-card">
+                                <h3 class="carte-info-titre">Population</h3>
+                                <p id="info-population" class="carte-info-valeur"></p>
+                            </div>
+
+                            <div class="carte-info-card">
+                                <h3 class="carte-info-titre">Maire</h3>
+                                <p id="info-maire" class="carte-info-valeur"></p>
+                            </div>
+
+                            <div class="carte-info-card">
+                                <h3 class="carte-info-titre">Nombre de sièges municipaux</h3>
+                                <p id="info-sieges" class="carte-info-valeur"></p>
+                            </div>
+                        </div>
                     </div>
                 </article>
             </section>
+            
         </main>
         <?php require __DIR__ . '/../parts/part_footer.php'; ?>
     </body>
