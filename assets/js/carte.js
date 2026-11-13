@@ -168,6 +168,7 @@ function InteractionsCarte() {
                     }
                     communeSelectionnee = commune.id;
                     window.communeSelectionnee = commune.id;
+                    chargerInformationsCommune(commune.id);
                     const couleurSelection = getComputedStyle(document.documentElement)
                         .getPropertyValue('--couleur-selection-carte')
                         .trim();
@@ -241,6 +242,7 @@ function reinitialiserCarte() {
     const boutonRetour = document.getElementById('retour-carte');
     const titreCarte = document.getElementById('carte-titre');
     if (departementSelectionne !== null) {
+        document.getElementById('informations-commune').style.display = 'none';
         departementsRegionSelectionnee.forEach(departement => {
             departement.style.display = '';
         });
@@ -280,5 +282,47 @@ function reinitialiserCarte() {
         titreCarte.textContent = 'France';
     }
 }
+
+// #endregion
+
+// #region Informations de la commune
+
+async function chargerInformationsCommune(codeINSEE) {
+
+    const informations = document.getElementById('informations-commune');
+
+    try {
+
+        const response = await fetch(
+            `/france-municipale/assets/inc/donne_carte.php?code=${encodeURIComponent(codeINSEE)}`
+        );
+
+        if (!response.ok) {
+            const erreur = await response.json();
+            console.error('Erreur PHP :', erreur);
+            throw new Error(erreur.erreur);
+        }
+
+        const donnees = await response.json();
+        console.log('Données reçues du PHP :', donnees);
+
+        document.getElementById('info-nom').textContent = donnees.nom;
+        document.getElementById('info-insee').textContent = donnees.insee;
+        document.getElementById('info-population').textContent =
+            donnees.population.toLocaleString('fr-FR') + ' habitants';
+        document.getElementById('info-maire').textContent = donnees.maire;
+        document.getElementById('info-sieges').textContent =
+            donnees.sieges ?? 'Non renseigné';
+
+        informations.style.display = 'grid';
+
+    } catch (erreur) {
+
+        console.error('Erreur :', erreur);
+
+    }
+
+}
+
 // #endregion
 window.communeSelectionnee = null;
