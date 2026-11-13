@@ -15,18 +15,26 @@
 /* #endregion */
 
 
-/* #region Titre et bouton retour */
+/* #region En-tête de la carte */
+
+.carte-entete {
+    display: grid;
+    grid-template-columns: auto 400px auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: 100%;
+    margin: 0 auto;
+}
 
 .carte-titre {
-    width: 100%;
     margin: 0;
+    white-space: nowrap;
     text-align: left;
 }
 
 .retour-carte {
-    position: absolute;
-    top: 0;
-    right: 0;
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
@@ -39,11 +47,62 @@
     transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
     background: var(--couleur-primary);
     color: #fff;
+    white-space: nowrap;
 }
 
 .retour-carte:hover {
     background: var(--couleur-primary-hover);
     transform: translateY(-2px);
+}
+
+/* #endregion */
+
+
+/* #region Recherche de commune */
+
+.carte-recherche {
+    position: relative;
+    width: 100%;
+}
+
+#recherche-commune {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 16px;
+    border: 1px solid var(--couleur-text-muted);
+    border-radius: 10px;
+    outline: none;
+    background: var(--couleur-card);
+    color: var(--couleur-text);
+    font-size: 15px;
+}
+
+#recherche-commune:focus {
+    border-color: var(--couleur-primary);
+}
+
+.resultats-recherche {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--couleur-card);
+    box-shadow: var(--ombre-card);
+}
+
+.resultat-recherche {
+    padding: 11px 15px;
+    cursor: pointer;
+    color: var(--couleur-text);
+}
+
+.resultat-recherche:hover {
+    background: var(--couleur-card-hover);
 }
 
 /* #endregion */
@@ -81,22 +140,6 @@
 .carte-contenu svg path {
     fill: var(--couleur-path) !important;
     stroke: var(--couleur-contour-path) !important;
-}
-
-/* Affichage avec commune sélectionnée */
-
-.carte-info-contenu:has(.carte-informations[style*="grid"]) {
-    justify-content: center;
-    align-items: flex-start;
-    gap: 15px;
-}
-
-.carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-contenu {
-    flex: 0 0 800px;
-}
-
-.carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-informations {
-    flex: 0 0 440px;
 }
 
 /* #endregion */
@@ -149,10 +192,54 @@
 /* #endregion */
 
 
-/* #region Alignement du titre et du bouton */
+/* #region Affichage avec commune sélectionnée */
 
 .carte-info article:has(.carte-informations[style*="grid"]) {
     width: 1248px;
+}
+
+/* Disposition de la carte et des informations */
+
+.carte-info-contenu:has(.carte-informations[style*="grid"]) {
+    justify-content: center;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-contenu {
+    flex: 0 0 800px;
+}
+
+.carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-informations {
+    flex: 0 0 440px;
+}
+
+/* Alignement de l'en-tête avec la carte */
+
+.carte-info article:has(.carte-informations[style*="grid"]) .carte-entete {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    justify-content: initial;
+    gap: 25px;
+    width: 800px;
+    margin: 0;
+}
+
+.carte-info article:has(.carte-informations[style*="grid"]) .carte-titre {
+    text-align: left;
+}
+
+.carte-info article:has(.carte-informations[style*="grid"]) .carte-recherche {
+    grid-column: 2;
+    justify-self: end;
+}
+
+/* Position du bouton retour */
+
+.carte-info article:has(.carte-informations[style*="grid"]) .retour-carte {
+    position: absolute;
+    top: 0;
+    right: 0;
 }
 
 /* #endregion */

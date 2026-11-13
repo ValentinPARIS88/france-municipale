@@ -25,9 +25,15 @@
         <main class="carte-main">
             <section class="carte-info">
                 <article>
-                    <H1 id="carte-titre" class="carte-titre">France</H1>
-                    <div>
-                        <button type="button" id="retour-carte" class="retour-carte">Retour</button>
+                    <div class="carte-entete">
+                        <h1 id="carte-titre" class="carte-titre">France</h1>
+                        <div class="carte-recherche">
+                            <input type="text" id="recherche-commune" placeholder="Rechercher une commune ou un code INSEE..." autocomplete="off">
+                            <div id="resultats-recherche" class="resultats-recherche"></div>
+                        </div>
+                        <button type="button" id="retour-carte" class="retour-carte">
+                            Retour
+                        </button>
                     </div>
                     <div class="carte-info-contenu">
                         <span id="carte-contenu" class="carte-contenu"></span>
@@ -40,17 +46,14 @@
                                 <h3 class="carte-info-titre">Code INSEE</h3>
                                 <p id="info-insee" class="carte-info-valeur"></p>
                             </div>
-
                             <div class="carte-info-card">
                                 <h3 class="carte-info-titre">Population</h3>
                                 <p id="info-population" class="carte-info-valeur"></p>
                             </div>
-
                             <div class="carte-info-card">
                                 <h3 class="carte-info-titre">Maire</h3>
                                 <p id="info-maire" class="carte-info-valeur"></p>
                             </div>
-
                             <div class="carte-info-card">
                                 <h3 class="carte-info-titre">Nombre de sièges municipaux</h3>
                                 <p id="info-sieges" class="carte-info-valeur"></p>
@@ -59,7 +62,6 @@
                     </div>
                 </article>
             </section>
-            
         </main>
         <?php require __DIR__ . '/../parts/part_footer.php'; ?>
     </body>
