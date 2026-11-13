@@ -4,7 +4,16 @@
         <span>FRANCE<br>MUNICIPALE</span>
     </a>
     <div>
-        <?php require __DIR__ . '/../parts/part_nav.php'; ?>
+        <nav aria-label="Menu principal">
+            <ul>
+                <li>
+                    <a href="liste-elections">Liste des élections</a>
+                </li>
+                <li>
+                    <a href="carte">Carte électorale et résultats</a>
+                </li>
+            </ul>
+        </nav>
     </div>
     <div class="header-actions">
         <a href="login" class="login-button">Connexion</a>
