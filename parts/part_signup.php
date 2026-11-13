@@ -18,7 +18,9 @@
         <label>Identifiant Unique<input name="id" type="number" required></label>
         <label>Mot de Passe<input name="mpd" type="password" required></label>
         <label>Confirmer Mot de Passe<input name="cmpd" type="password" required></label>
-        <button class="signup-submit" type="submit">S'inscrire</button>
+        <div class="form-actions">
+            <button class="signup-submit" type="submit">S'inscrire</button>
+        </div>
     </form>
     <p>Déjà inscrit ? <a href="#" onclick='showDiv("login");'>Se connecter</a></p>
 </div>

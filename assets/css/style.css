@@ -216,7 +216,13 @@ nav li:focus-within>ul {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: rgba(0, 0, 0, 0.25);
+    background: linear-gradient(
+        to bottom,
+        #00000020 0%,
+        #00000020 60%,
+        #00000020 90%,
+        #00000003 100%
+    );
     pointer-events: none;
 }
 
@@ -262,12 +268,15 @@ nav li:focus-within>ul {
 
 .footer-colomn a {
     display: block;
-    margin-bottom: 8px;
     transition: .25s;    
 }
 
 .footer-colomn a,.footer-colomn h3 {
     color: var(--couleur-title);
+}
+
+.footer-colomn h3{
+    margin: 0 0 10px;
 }
 
 .footer-colomn a:hover {

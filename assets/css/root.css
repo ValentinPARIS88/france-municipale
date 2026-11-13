@@ -81,7 +81,8 @@
 
   /* text */
 
-  --couleur-title: #005eff;
+  /* --couleur-title: #005eff; */
+  --couleur-title: #0a39d4;
   --couleur-title-2: var(--couleur-secondary);
   --couleur-text: #cccdcf;
   --couleur-text-muted: #8b919a;
@@ -156,7 +157,7 @@ p {
   color: var(--couleur-text);
 }
 
-main:not(.carte-main, .contact-main) {
+main:not(.carte-main, .contact-main, .login-main, .accueil-banniere) {
     width: 95%;
     margin: 0 auto;
     padding: 18px 0 32px;
@@ -172,4 +173,9 @@ main:not(.carte-main, .contact-main) {
     width: 75%;
     margin: 0 auto;
     padding: 18px 0 32px;
+}
+
+.accueil-main {
+    padding: 0 0 32px;
+    margin-top: -30px !important;
 }

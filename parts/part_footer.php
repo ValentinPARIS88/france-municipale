@@ -1,7 +1,7 @@
 <footer>
     <div class="footer-container">
         <div class="footer-colomn first-colomn">
-            <img src="assets/img/images/Université_de_Lorraine_IUT_Saint-Dié_logo.png" alt="logo-univ-lorraine" class="">
+            <img src="/france-municipale/assets/img/images/Université_de_Lorraine_IUT_Saint-Dié_logo_light.png" alt="Université de Lorraine - IUT de Saint-Dié" class="">
         </div>
         <div class="footer-colomn">
             <h3>contact</h3>

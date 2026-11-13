@@ -16,6 +16,11 @@
     margin-top: 45px;
     margin-bottom: 39px;
     border-radius: 15px;
+    border: 2px solid var(--couleur-primary);
+    background-color: var(--couleur-card);
+}
+
+.sub-header input:hover{
     border: 2px solid var(--couleur-secondary-hover);
 }
 
@@ -49,3 +54,8 @@
     margin: 0,0,0,0;
     color: var(--couleur-primary-hover);
 }
+
+[data-theme="dark"] .election H1 {
+    color: var(--couleur-secondary-hover)
+}
+

@@ -65,12 +65,12 @@
     width: 100%;
 }
 
-#recherche-commune {
+.recherche-commune {
     display: block;
     width: 100%;
     box-sizing: border-box;
     padding: 11px 16px;
-    border: 1px solid var(--couleur-text-muted);
+    border: 1px solid var(--couleur-primary);
     border-radius: 10px;
     outline: none;
     background: var(--couleur-card);
@@ -78,8 +78,8 @@
     font-size: 15px;
 }
 
-#recherche-commune:focus {
-    border-color: var(--couleur-primary);
+.recherche-commune:focus {
+    border-color: var(--couleur-secondary-hover);
 }
 
 .resultats-recherche {

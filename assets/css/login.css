@@ -1,4 +1,13 @@
 /* Login */
+.login-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95%;
+    margin: 0 auto;
+    padding: 0 0 0;
+}
+
 h1,h2,p{
     text-align: center;
 }
@@ -6,18 +15,19 @@ h1,h2,p{
 h1{
     color: var(--couleur-title);
     font-size: 50px;
+    margin-top: 10px;
 }
 
-form{
+H2 {
+    margin : 0;
+}
+
+form {
     background-color: var(--couleur-card);
     border-radius: 35px;
-    margin-top: 4%;
-    width: 25%;
-    margin-left: 37.5%;
-    padding-top: 0.3%;
-    padding-left: 1.5%;
-    padding-right: 1.5%;
-    padding-bottom: 1%;
+    width: 380px;
+    padding: 0.3% 1.5% 1%;
+    box-sizing: border-box;
 }
 
 form h2{
@@ -64,7 +74,6 @@ form a{
 }
 
 form button{
-    margin-left: 78%;
     background-color: var(--couleur-primary);
     color: var(--couleur-primary-light);
     padding: 7px 10px;
@@ -79,6 +88,42 @@ form button{
     font-size: 16px;
     transition: .25s;
 }
-form button.login-submit{
-    margin-left: 70%;
+
+
+main > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+main > div > form {
+    margin: 40px auto 10px;
+    box-sizing: border-box;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-actions a {
+    align-self: flex-start;
+    font-size: 13px;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    color : var(--couleur-text);
+}
+
+.contact-login {
+    color: var(--couleur-text);
+}
+
+.form-actions a:hover, .contact-login:hover {
+    color : var(--couleur-secondary);
+}
+
+.form-actions button {
+    margin: 0 auto;
 }

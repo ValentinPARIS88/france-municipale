@@ -10,7 +10,7 @@
                     <a href="liste-elections">Liste des élections</a>
                 </li>
                 <li>
-                    <a href="carte">Carte électorale et résultats</a>
+                    <a href="carte">Carte et resultats</a>
                 </li>
             </ul>
         </nav>

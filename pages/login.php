@@ -12,17 +12,14 @@
         <script src="/france-municipale/assets/js/login divs.js" dynamic_div></script>
     </head>
     <body>
-        <header>
-            <a href="/france-municipale/" aria-label="Accueil France Municipale">
-                <img src="assets/img/logo/logo_light.png" alt="" class="site-logo">
-                <span>FRANCE<br>MUNICIPALE</span>
-            </a>
-        </header>
-        <?php require __DIR__ . '/../parts/part_login.php'; ?>
-        <?php require __DIR__ . '/../parts/part_signup.php'; ?>
-        <?php require __DIR__ . '/../parts/part_mdpo.php'; ?>
-        <script>
-            showDiv("login");
-        </script>
+        <?php require __DIR__ . '/../parts/part_header.php'; ?>
+        <main class="login-main">
+            <?php require __DIR__ . '/../parts/part_login.php'; ?>
+            <?php require __DIR__ . '/../parts/part_signup.php'; ?>
+            <?php require __DIR__ . '/../parts/part_mdpo.php'; ?>
+            <script>
+                showDiv("login");
+            </script>
+        </main>
     </body>
 </html>
