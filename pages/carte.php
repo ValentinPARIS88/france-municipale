@@ -25,7 +25,7 @@
         <main class="carte-main">
             <section class="carte-info">
                 <article>
-                    <H1 id="carte-titre">France</H1>
+                    <H1 id="carte-titre" class="carte-titre">France</H1>
                     <div>
                         <button type="button" id="retour-carte" class="retour-carte">Retour</button>
                     </div>

@@ -8,12 +8,20 @@
 
 .carte-info article {
     position: relative;
+    width: fit-content;
+    margin: 0 auto;
 }
 
 /* #endregion */
 
 
-/* #region Bouton retour */
+/* #region Titre et bouton retour */
+
+.carte-titre {
+    width: 100%;
+    margin: 0;
+    text-align: left;
+}
 
 .retour-carte {
     position: absolute;
@@ -47,7 +55,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: 10px;
     width: 100%;
     margin-top: 25px;
 }
@@ -66,6 +74,7 @@
     padding: 0 10px;
     background-color: var(--couleur-card);
     border-radius: 18px;
+    box-shadow: var(--ombre-card);
     box-sizing: border-box;
 }
 
@@ -79,7 +88,7 @@
 .carte-info-contenu:has(.carte-informations[style*="grid"]) {
     justify-content: center;
     align-items: flex-start;
-    gap: 8px;
+    gap: 15px;
 }
 
 .carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-contenu {
@@ -107,7 +116,7 @@
 .carte-info-card {
     min-width: 0;
     padding: 12px 14px;
-    border: 1px solid color-mix(in srgb, var(--couleur-text-muted) 25%, transparent);
+    border: 0 solid color-mix(in srgb, var(--couleur-text-muted) 25%, transparent);
     border-radius: 15px;
     background: var(--couleur-card);
     box-shadow: var(--ombre-card);
@@ -135,6 +144,15 @@
 .carte-info-nom .carte-info-valeur {
     font-size: 25px;
     font-weight: 700;
+}
+
+/* #endregion */
+
+
+/* #region Alignement du titre et du bouton */
+
+.carte-info article:has(.carte-informations[style*="grid"]) {
+    width: 1248px;
 }
 
 /* #endregion */
