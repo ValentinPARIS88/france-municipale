@@ -34,13 +34,13 @@ GRANT SELECT ON france_municipale_db.election_secteur TO 'DBL'@'127.0.0.1';
 
 -- DBLogin : connexion et gestion du mot de passe
 
-GRANT SELECT (id_Compte, Mdp_Hash)
+GRANT SELECT (id_Compte, Nom, Prenom, Sexe, Date_Naissance, Mdp_Hash)
 ON france_municipale_db.compte TO 'DBLogin'@'127.0.0.1';
 
 GRANT INSERT (Nom, Prenom, Sexe, Date_Naissance, Mdp_Hash)
 ON france_municipale_db.compte TO 'DBLogin'@'127.0.0.1';
 
-GRANT UPDATE (Mdp_Hash)
+GRANT UPDATE (Nom, Prenom, Sexe, Mdp_Hash)
 ON france_municipale_db.compte TO 'DBLogin'@'127.0.0.1';
 
 
