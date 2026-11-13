@@ -72,13 +72,13 @@ form button{
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border-radius: 999px;
+    border-radius: 50px;
+    border: none;
     text-decoration: none;
     font-weight: 700;
     font-size: 16px;
     transition: .25s;
 }
 form button.login-submit{
-    margin-left: 74%;
+    margin-left: 70%;
 }
-/* #endregion */
