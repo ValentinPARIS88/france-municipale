@@ -1,4 +1,4 @@
-/* Login */
+/* #region Login */
 .login-main {
     display: flex;
     justify-content: center;
@@ -127,3 +127,79 @@ main > div > form {
 .form-actions button {
     margin: 0 auto;
 }
+/* #endregion */
+
+/* #region responsive */
+
+.login-main {
+    width: min(100% - 32px, 960px);
+    min-width: 0;
+    padding: 18px 0 32px;
+}
+
+#login,
+#signup,
+#mdpo {
+    width: 100%;
+    min-width: 0;
+}
+
+#login h1,
+#signup h1,
+#mdpo h1 {
+    font-size: clamp(2rem, 5vw, 3.125rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+#login h2,
+#signup h2,
+#mdpo h2 {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    line-height: 1.45;
+}
+
+#login form,
+#signup form {
+    width: min(100%, 420px);
+    padding: 22px clamp(16px, 4vw, 26px);
+    border-radius: 26px;
+}
+
+#login form h2,
+#signup form h2 {
+    margin-bottom: 20px;
+    font-size: clamp(1.45rem, 4vw, 1.875rem);
+}
+
+#login form input,
+#signup form input {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#login > p,
+#signup > p,
+#mdpo > p {
+    padding-inline: 8px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .login-main {
+        width: calc(100% - 24px);
+        padding-top: 20px;
+    }
+
+    #login form,
+    #signup form {
+        margin-top: 24px;
+        border-radius: 22px;
+    }
+
+    .form-actions a {
+        margin-top: -10px;
+    }
+}
+
+/* #endregion */

@@ -1,5 +1,4 @@
 /* #region Header */
-
 header {
     background-color: var(--couleur-card);
     display: flex;
@@ -78,9 +77,6 @@ header>a>span {
 .theme-toggle:hover {
     background: var(--couleur-secondary);
 }
-
-
-/* #region nav */
 
 nav {
     display: flex;
@@ -190,9 +186,6 @@ nav li:focus-within>ul {
     display: block;
 }
 
-
-/* #endregion */
-
 .banniere {
     position: relative;
     isolation: isolate;
@@ -225,13 +218,9 @@ nav li:focus-within>ul {
     );
     pointer-events: none;
 }
-
-
 /* #endregion */
 
-
 /* #region footer */
-
 .footer-container {
     position: relative;
     z-index: 2;
@@ -287,12 +276,9 @@ nav li:focus-within>ul {
 .footer-container .footer-colomn:not(:last-child) {
     border-right: 1.2px solid var(--couleur-primary);
 }
-
 /* #endregion footer */
 
-
 /* #region Carte interactive */
-
 .carte-page {
     max-width: 1200px;
     margin: 30px auto;
@@ -356,9 +342,6 @@ nav li:focus-within>ul {
     max-height: none;
 }
 
-
-/* Communes de la carte */
-
 .carte-interactive svg path {
     fill: var(--couleur-bg) !important;
     stroke: var(--couleur-text) !important;
@@ -366,9 +349,6 @@ nav li:focus-within>ul {
     cursor: pointer;
     transition: fill 0.15s ease;
 }
-
-
-/* Survol d'une commune */
 
 .carte-interactive svg path:hover {
     fill: var(--couleur-primary-light) !important;
@@ -378,9 +358,6 @@ nav li:focus-within>ul {
     fill: var(--couleur-secondary-hover) !important;
 }
 
-
-/* Survol d'une région ou d'un département entier */
-
 .carte-interactive svg g.carte-survolee path {
     fill: var(--couleur-primary-light) !important;
 }
@@ -389,15 +366,9 @@ nav li:focus-within>ul {
     fill: var(--couleur-secondary-hover) !important;
 }
 
-
-/* Curseur sur les éléments interactifs */
-
 .carte-interactive svg g[id] {
     cursor: pointer;
 }
-
-
-/* Disposition de la carte avec la fiche commune */
 
 .carte-page.carte-avec-fiche {
     display: grid;
@@ -422,9 +393,6 @@ nav li:focus-within>ul {
     margin: 0;
 }
 
-
-/* Fiche commune */
-
 .carte-fiche-commune {
     grid-area: fiche;
     display: flex;
@@ -444,12 +412,182 @@ nav li:focus-within>ul {
     box-shadow: var(--ombre-card);
 }
 
-
-/* Masquer les groupes non sélectionnés du SVG */
-
 .carte-interactive svg .carte-masquee {
     display: none !important;
 }
 
+/* #endregion */
+
+/* #region responsive globale */
+
+@media (max-width: 1100px) {
+    nav {
+        gap: 20px;
+    }
+
+    nav > ul {
+        gap: 20px;
+    }
+
+    nav a,
+    nav p {
+        font-size: 16px;
+    }
+
+    .footer-container {
+        grid-template-columns: minmax(0, 1.2fr) minmax(140px, 0.8fr) minmax(190px, 1fr);
+        gap: 24px;
+    }
+
+    .footer-container img {
+        width: min(100%, 420px);
+    }
+}
+
+@media (max-width: 1000px) {
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "brand actions"
+            "navigation navigation";
+        align-items: center;
+        gap: 12px 16px;
+        padding: 10px 16px;
+    }
+
+    header > a {
+        grid-area: brand;
+        min-width: 0;
+    }
+
+    header > a > img {
+        width: 54px;
+    }
+
+    header > div:not(.header-actions) {
+        grid-area: navigation;
+        width: 100%;
+        min-width: 0;
+    }
+
+    header nav,
+    header nav > ul {
+        width: 100%;
+    }
+
+    header nav > ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px clamp(16px, 4vw, 34px);
+    }
+
+    .header-actions {
+        grid-area: actions;
+        padding-right: 0;
+        gap: 8px;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 32px;
+    }
+
+    .footer-container .first-colomn {
+        grid-column: 1 / -1;
+        border-right: 0;
+        justify-content: center;
+    }
+
+    .footer-container img {
+        width: min(100%, 320px);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 9px 12px;
+        gap: 10px 8px;
+    }
+
+    header > a {
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    header > a > img {
+        width: 44px;
+    }
+
+    header > a > span {
+        line-height: 1.05;
+    }
+
+    header nav > ul {
+        justify-content: space-around;
+        gap: 8px 16px;
+    }
+
+    nav a,
+    nav p {
+        font-size: clamp(12px, 3.4vw, 14px);
+    }
+
+    nav > ul > li > a,
+    nav > ul > li > p {
+        padding-bottom: 2px;
+    }
+
+    .login-button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .theme-toggle {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+    }
+
+    .footer-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding: 22px 20px;
+    }
+
+    .footer-container .first-colomn {
+        grid-column: auto;
+        justify-content: center;
+        padding-bottom: 8px;
+    }
+
+    .footer-colomn {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-container .footer-colomn:not(:last-child) {
+        border-right: 0;
+    }
+
+    .footer-container img {
+        width: min(100%, 260px);
+    }
+}
+
+@media (max-width: 360px) {
+    header {
+        padding-inline: 9px;
+    }
+
+    .login-button {
+        padding-inline: 8px;
+        font-size: 10px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+}
 
 /* #endregion */

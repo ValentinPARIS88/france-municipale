@@ -158,24 +158,70 @@ p {
 }
 
 main:not(.carte-main, .contact-main, .login-main, .accueil-banniere) {
-    width: 95%;
-    margin: 0 auto;
-    padding: 18px 0 32px;
+  width: 95%;
+  margin: 0 auto;
+  padding: 18px 0 32px;
 }
 
 .carte-main {
-    width: 97%;
-    margin: 0 0.5% 0 2.5%;
-    padding: 18px 0 32px;
+  width: 97%;
+  margin: 0 0.5% 0 2.5%;
+  padding: 18px 0 32px;
 }
 
 .contact-main {
-    width: 75%;
-    margin: 0 auto;
-    padding: 18px 0 32px;
+  width: 75%;
+  margin: 0 auto;
+  padding: 18px 0 32px;
 }
 
 .accueil-main {
-    padding: 0 0 32px;
-    margin-top: -30px !important;
+  padding: 0 0 32px;
+  margin-top: -30px !important;
 }
+/* #region responsive */
+
+img,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 900px) {
+  .contact-main {
+    width: min(88%, 1100px);
+  }
+}
+
+@media (max-width: 600px) {
+
+  main:not(.carte-main, .contact-main, .login-main, .accueil-banniere) {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+
+  .contact-main {
+    width: calc(100% - 24px);
+    padding-top: 10px;
+    padding-bottom: 24px;
+  }
+
+  body {
+    min-width: 320px;
+  }
+}
+
+/* #endregion */

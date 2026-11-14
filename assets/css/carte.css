@@ -241,5 +241,162 @@
     top: 0;
     right: 0;
 }
+/* #endregion */
+
+/* #region responsie */
+.carte-main {
+    width: min(calc(100% - 40px), 1440px);
+    margin: 0 auto;
+    padding: 20px 0 32px;
+}
+
+.carte-info article {
+    width: 100%;
+    max-width: 820px;
+}
+
+.carte-entete {
+    grid-template-columns: minmax(110px, auto) minmax(0, 400px) auto;
+    gap: clamp(10px, 2vw, 25px);
+}
+
+.carte-titre {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.carte-contenu {
+    width: 100%;
+    min-width: 0;
+}
+
+.carte-contenu svg {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+}
+
+.carte-info article:has(.carte-informations[style*="grid"]) {
+    width: 100%;
+    max-width: 1248px;
+}
+
+.carte-info-contenu:has(.carte-informations[style*="grid"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+    align-items: start;
+    justify-content: stretch;
+    gap: 16px;
+}
+
+.carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-contenu,
+.carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-informations {
+    min-width: 0;
+    width: 100%;
+    flex: initial;
+}
+
+.carte-info article:has(.carte-informations[style*="grid"]) .carte-entete {
+    width: 100%;
+    grid-template-columns: minmax(110px, auto) minmax(0, 400px) auto;
+    gap: clamp(10px, 2vw, 25px);
+}
+
+.carte-info article:has(.carte-informations[style*="grid"]) .retour-carte {
+    position: static;
+    justify-self: end;
+}
+
+.carte-info article:has(.carte-informations[style*="grid"]) .carte-recherche {
+    grid-column: auto;
+    justify-self: stretch;
+}
+
+@media (max-width: 900px) {
+    .carte-main {
+        width: calc(100% - 32px);
+    }
+
+    .carte-entete,
+    .carte-info article:has(.carte-informations[style*="grid"]) .carte-entete {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: 12px;
+    }
+
+    .carte-titre {
+        grid-column: 1 / -1;
+    }
+
+    .carte-recherche {
+        grid-column: 1;
+    }
+
+    .retour-carte {
+        grid-column: 2;
+        justify-self: end;
+    }
+
+    .carte-info-contenu:has(.carte-informations[style*="grid"]) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-contenu {
+        width: 100%;
+    }
+
+    .carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-informations {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .carte-main {
+        width: calc(100% - 24px);
+        padding-top: 14px;
+    }
+
+    .carte-entete,
+    .carte-info article:has(.carte-informations[style*="grid"]) .carte-entete {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .carte-titre,
+    .carte-recherche,
+    .retour-carte {
+        grid-column: 1;
+    }
+
+    .carte-titre {
+        font-size: clamp(1.6rem, 8vw, 2.2rem);
+    }
+
+    .retour-carte {
+        justify-self: start;
+    }
+
+    .carte-info-contenu {
+        margin-top: 16px;
+    }
+
+    .carte-info-contenu:has(.carte-informations[style*="grid"]) .carte-informations {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .carte-info-nom .carte-info-valeur {
+        font-size: 21px;
+    }
+
+    .carte-info-card {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 560px) {
+    .carte-info article:has(.carte-informations[style*="grid"]) .retour-carte {
+        justify-self: start;
+    }
+}
 
 /* #endregion */
