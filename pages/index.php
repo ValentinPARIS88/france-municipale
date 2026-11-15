@@ -19,10 +19,10 @@
             <section class="accueil-intro" aria-labelledby="accueil-titre">
                 <div class="accueil-intro__contenu">
                     <p class="accueil-surtitre">La plateforme des élections municipales en France</p>
-                    <h1 id="accueil-titre">Les élections municipales, <span>au cœur de votre territoire.</span></h1>
+                    <h1 id="accueil-titre">Les élections municipales,<br /> <span>au cœur de votre territoire.</span></h1>
                     <p class="accueil-intro__texte">
-                        France Municipale est une plateforme web conçu pour centraliser
-                        les élections municipales : gestion des candidatures,
+                        France Municipale est une plateforme conçu pour centraliser
+                        les élections municipales :<br /> gestion des candidatures,
                         organisation des scrutins, participation des électeurs, consultation des
                         résultats et statistiques.
                     </p>

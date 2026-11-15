@@ -227,15 +227,11 @@ nav li:focus-within>ul {
     padding: 20px 4% 10px;
     display: grid;
     grid-template-columns: 1.4fr .6fr 1fr;
+    grid-template-areas: "logo contact information";
     gap: 35px;
     background-color: var(--couleur-card);
     border-top: 1.8px solid transparent;
-    border-image: linear-gradient(
-        to right,
-        var(--couleur-primary) 0% 33.33%,
-        #FFFFFF 33.33% 66.66%,
-        var(--couleur-secondary) 66.66% 100%
-    ) 1;
+    border-image: linear-gradient(to right, var(--couleur-primary) 0% 33.33%, #FFFFFF 33.33% 66.66%, var(--couleur-secondary) 66.66% 100%) 1;
 }
 
 .footer-container img {
@@ -250,9 +246,18 @@ nav li:focus-within>ul {
 }
 
 .first-colomn {
+    grid-area: logo;
     display: flex;
     flex-direction: row;
     align-items: center;
+}
+
+.footer-container .footer-colomn:nth-child(2) {
+    grid-area: contact;
+}
+
+.footer-container .footer-colomn:nth-child(3) {
+    grid-area: information;
 }
 
 .footer-colomn a {
@@ -419,6 +424,33 @@ nav li:focus-within>ul {
 /* #endregion */
 
 /* #region responsive globale */
+@media (max-width: 1399px) {
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "contact information"
+            "logo logo";
+        gap: 24px;
+    }
+
+    .footer-container .first-colomn {
+        grid-column: 1 / -1;
+        justify-content: center;
+        border-right: 0;
+    }
+
+    .footer-container .footer-colomn:nth-child(2) {
+        border-right: 1.2px solid var(--couleur-primary);
+    }
+
+    .footer-container .footer-colomn:nth-child(1) {
+        border-right: 0;
+    }
+
+    .footer-container img {
+        width: min(100%, 420px);
+    }
+}
 
 @media (max-width: 1100px) {
     nav {
@@ -432,15 +464,6 @@ nav li:focus-within>ul {
     nav a,
     nav p {
         font-size: 16px;
-    }
-
-    .footer-container {
-        grid-template-columns: minmax(0, 1.2fr) minmax(140px, 0.8fr) minmax(190px, 1fr);
-        gap: 24px;
-    }
-
-    .footer-container img {
-        width: min(100%, 420px);
     }
 }
 
@@ -487,24 +510,48 @@ nav li:focus-within>ul {
         padding-right: 0;
         gap: 8px;
     }
-
-    .footer-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 32px;
-    }
-
-    .footer-container .first-colomn {
-        grid-column: 1 / -1;
-        border-right: 0;
-        justify-content: center;
-    }
-
-    .footer-container img {
-        width: min(100%, 320px);
-    }
 }
 
 @media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "contact"
+            "information"
+            "logo";
+        gap: 18px;
+        padding: 22px 20px;
+    }
+
+    .footer-colomn {
+        align-items: center;
+        text-align: center;
+        border-right: 0;
+    }
+
+    .footer-colomn h3 {
+        display: none;
+    }
+
+    .footer-container .footer-colomn {
+        border-right: 0;
+    }
+
+    .footer-container .first-colomn {
+        grid-column: auto;
+        justify-content: center;
+        padding-top: 8px;
+        border-right: 0;
+    }
+
+    .footer-container img {
+        width: min(100%, 260px);
+    }
+
+    .footer-container .footer-colomn {
+        border-right: 0 !important;
+    }
+
     header {
         padding: 9px 12px;
         gap: 10px 8px;
@@ -548,31 +595,6 @@ nav li:focus-within>ul {
         height: 36px;
         padding: 6px;
     }
-
-    .footer-container {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 22px;
-        padding: 22px 20px;
-    }
-
-    .footer-container .first-colomn {
-        grid-column: auto;
-        justify-content: center;
-        padding-bottom: 8px;
-    }
-
-    .footer-colomn {
-        align-items: center;
-        text-align: center;
-    }
-
-    .footer-container .footer-colomn:not(:last-child) {
-        border-right: 0;
-    }
-
-    .footer-container img {
-        width: min(100%, 260px);
-    }
 }
 
 @media (max-width: 360px) {
@@ -589,5 +611,4 @@ nav li:focus-within>ul {
         gap: 6px;
     }
 }
-
 /* #endregion */
