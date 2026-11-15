@@ -17,6 +17,7 @@ Le site utilise une identité visuelle avec les couleurs du drapeau français : 
 | Arrière-plan | Gris clair | `#e1e1e1` |
 | Fond des cartes | Gris | `#b6b4b4` |
 | Fond des cartes au survol (pas utilisé pour el moment) | Gris clair | `#b9b9b9` |
+| Texte | bleu | `#051850` |
 | Titres | Bleu | `#002395` |
 | Texte secondaire | Gris bleuté | `#6e7785` |
 
