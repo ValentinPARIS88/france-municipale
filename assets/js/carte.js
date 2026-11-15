@@ -12,7 +12,7 @@ let departementsCarte = [];
 // #region Gestion des couleurs
 
 function changerCouleur(element, couleur) {
-    element.style.setProperty('fill', couleur, 'important');
+    element.style.setProperty('fill', 'var(--couleur-selection-carte)', 'important');
 }
 
 function retablirCouleur(element) {
