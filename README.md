@@ -1,93 +1,152 @@
-# France Municipale
+## Charte graphique
+
+Le site utilise une identité visuelle avec les couleurs du drapeau français : bleu,blanc rouge. Les couleurs sont pour la plus part dans `assets/css/root.css` afin de garantir une cohérence graphique sur l'ensemble du site et facilité la maintenance.
+
+### Palette de couleurs
+
+#### Thème clair
+
+| Élément | Couleur | Code hexadécimal |
+|---|---|---|
+| bleu | Bleu marine | `#051850` |
+| Bleu au survol | Bleu foncé | `#05237e` |
+| Bleu clair | Bleu | `#3c6cfd` |
+| rouge | Rouge | `#ec1920` |
+| Rouge au survol | Rouge foncé | `#ba0209` |
+| Rouge clair | Rouge corail | `#f36c65` |
+| Arrière-plan | Gris clair | `#e1e1e1` |
+| Fond des cartes | Gris | `#b6b4b4` |
+| Fond des cartes au survol (pas utilisé pour el moment) | Gris clair | `#b9b9b9` |
+| Titres | Bleu | `#002395` |
+| Texte secondaire | Gris bleuté | `#6e7785` |
+
+#### Thème sombre
+
+| Élément | Couleur | Code hexadécimal |
+|---|---|---|
+| bleu | Bleu | `#002395` |
+| Bleu au survol | Bleu vif | `#134aef` |
+| Bleu clair | Bleu | `#537efd` |
+| rouge| Rouge | `#ec1920` |
+| Rouge au survol | Rouge foncé | `#ba0209` |
+| Rouge clair | Rouge corail | `#f36c65` |
+| Arrière-plan | Noir bleuté | `#10131a` |
+| Fond des cartes | Gris bleuté foncé | `#1b202b` |
+| Fond des cartes au survol (pas utilisé pour el moment) | Gris bleuté | `#252c39` |
+| Titres | Bleu | `#0a39d4` |
+| Texte | Gris clair | `#cccdcf` |
+| Texte secondaire | Gris | `#8b919a` |
+
+le mode dark garde la majorité des couleur français sauf le blanc remplacé par un gros foncé
+pour les titre défois on utilise le rouge principale mais par déffait c'est le bleu de titre
+
+### Couleurs fonctionnelles
+
+Le site utilisera des couleurs dédiées aux différents états pour l'espace connecté :
+
+- **Succès :** `#16803c`
+- **Succès clair :** `#3df07c`
+- **Avertissement :** `#9e640f`
+- **Avertissement clair :** `#d9a82b`
+- **Erreur :** `#ec1920`
+- **Information :** bleu principal ou bleu clair selon le thème.
+
+### Typographie
+
+La police principale du site est définie dans `root.css` :
+
+`Arial, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`
+
+Les titres utilisent la couleur dédiée aux titres. Les textes courants utilisent la couleur principale du texte, adaptée automatiquement au thème sélectionné.
+
+### Éléments graphiques
+
+- Les boutons principaux utilisent le bleu, avec un passage au rouge au survol.
+- Les cartes et panneaux utilisent les couleurs de surface du thème actif. (pas très respecté)
+- Les liens changent de couleur au survol.
+- Les en-têtes et pieds de page utilisent une bordure dégradée bleu, blanc et rouge.
+- Les éléments interactifs disposent de transitions et d'ombres pour améliorer leur lisibilité.
+
+### Carte interactive
+
+La carte utilise des variables spécifiques :
+
+| Élément | Thème clair | Thème sombre |
+|---|---|---|
+| Fond des communes | `#c8c8c8` | `#212121` |
+| Contour des communes | `#212121` | `#c8c8c8` |
+| Sélection | `#3c6cfd` | `#ba0209` |
+
+Les couleurs de la carte sont définies à partir des variables `--couleur-path`, `--couleur-contour-path` et `--couleur-selection-carte`.
+
+### Gestion des thèmes
+
+Le site propose deux thèmes : clair et sombre. les variables CSS changent automatiquement selon le thème actif, ce qui permet de conserver une identité visuelle cohérente sur toutes les pages.
+
+## utilisation de l'ia :
+### Jérémy
+- ia pour créé le logo de l'appli
+
+### louis
+- aide au javascript et php de ses parti (statistique politique et participation éléctorale)
+
+### yohan
+- pas d'ia 
+
+### valentin
+- pas d'ia en HTML et CSS et PHP (acceuille, header, strcuture, carte)
+- aide de l'ia pour patch des bug sur javascript et pour se rensigner (recherhce) sur certaine chose du code en lui meme afin de codé lels fichier sur mes parti (carte)
+- aide de l'ia pour le .htaccess
+- utilisation de l'ia pour la création de l'iamge de la baniere de index.php 
 
 
+## répartition du travaille :
+### MVP1
+#### Jérémy
+- login [connexion, inscription, mots de passe oublié] (html, css & JS)
+- systeme des liste des éléction en cour (html, css, js, php)
+- aide au js pour louis
+- un peu de responsive (css)
 
-## Getting started
+#### louis
+- statistique politique & participation éléctorale (html, css, js, php)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+#### yohan
+- page de contact (html & css)
+- footer (html & css) [sauf passage du logo UL de light a dark]
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+#### valentin
+- structure et organisation de l'appli en elle meme (gitlab et création des fichier)
+- organisation et répartition du travaille
+- header (html, css)
+- systeme de passage mode claire <--> dark (js)
+- root (css)
+- réaction du server apach avec les lien (.htaccess)
+- contenue de la page d'acceuil (html & css)
+- systeme de carte (html, css, php, js, svg)
+- création, config et mise a jour de la base de donnée (sql)
+- création et config des compte phpmyadmin (sql)
+- responsive du site et correction des bug css (css)
+- création des logo UL et logo d'app en mode dark (photoshop)
 
-## Add your files
+### MVP2
+#### Jérémy
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+#### louis
 
-```
-cd existing_repo
-git remote add origin https://gitlab.univ-lorraine.fr/Valentin.paris/france-municipale.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+#### yohan
 
-* [Set up project integrations](https://gitlab.univ-lorraine.fr/Valentin.paris/france-municipale/-/settings/integrations)
 
-## Collaborate with your team
+#### valentin
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Final
+#### Jérémy
 
-## Test and Deploy
+#### louis
 
-Use the built-in continuous integration in GitLab.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+#### yohan
 
-***
 
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+#### valentin
