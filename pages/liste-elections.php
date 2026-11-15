@@ -59,11 +59,7 @@
                                     $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$comm['Code_INSEE_Commune']."';");
                                     $nom = $stmt->fetch();
                                     $code = substr($lieu['Code_INSEE_Arrondissement'],3);
-                                    if($code == "CT") {
-                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " Centre";
-                                    } else {
-                                        $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " (" . $code . "e)";
-                                    }
+                                    $nom = $lieu['Code_INSEE_Arrondissement'] . " - " . $nom['Nom'] . " (" . $code . "e)";
                                 } else {
                                     echo "Erreur 502 : donnée manquante";
                                 }
@@ -74,7 +70,11 @@
                                 if($lieu !== false) {
                                     $stmt = $bdd->query("SELECT Nom FROM commune WHERE Code_INSEE_Commune = '".$lieu['Code_INSEE_Commune']."';");
                                     $nom = $stmt->fetch();
-                                    $nom = $lieu['Code_INSEE_Commune'] . " - " . $nom['Nom'] . " (Secteur " . $lieu['Numero'] . ")";
+                                    if($lieu['Code_INSEE_Commune'] == '75056') {
+                                        $nom = '75056 - PARIS CENTRE';
+                                    } else {
+                                        $nom = $lieu['Code_INSEE_Commune'] . " - " . $nom['Nom'] . " (Secteur " . $lieu['Numero'] . ")";
+                                    }
                                 } else {
                                     echo "Erreur 502 : donnée manquante";
                                 }
