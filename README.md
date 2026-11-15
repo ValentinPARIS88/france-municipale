@@ -117,17 +117,13 @@ Le site propose deux thèmes : clair et sombre. les variables CSS changent autom
 - footer (html & css) [sauf passage du logo UL de light a dark]
 
 #### valentin
-- structure et organisation de l'appli en elle meme (gitlab et création des fichier)
+- structure et organisation de l'appli en elle meme (gitlab et création des fichiers)
 - organisation et répartition du travaille
-- header (html, css)
-- systeme de passage mode claire <--> dark (js)
-- root (css)
-- réaction du server apach avec les lien (.htaccess)
-- contenue de la page d'acceuil (html & css)
+- configuration de base du site (base de donnée, compte phpmyadmin et .htaccess)
+- header et contenue de la page d'acceuil (html & css)
+- systeme de passage mode claire <--> dark et root (css & js)
 - systeme de carte (html, css, php, js, svg)
-- création, config et mise a jour de la base de donnée (sql)
-- création et config des compte phpmyadmin (sql)
-- responsive du site et correction des bug css (css)
+- responsive du site et correction des bug css
 - création des logo UL et logo d'app en mode dark (photoshop)
 
 ### MVP2
