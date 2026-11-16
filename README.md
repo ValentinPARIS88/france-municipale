@@ -87,6 +87,7 @@ Le site propose deux thèmes : clair et sombre. les variables CSS changent autom
 ## utilisation de l'ia :
 ### Jérémy
 - ia pour créé le logo de l'appli
+- utilisation de Mistral Vibe à quelques occasions pour du debugging
 
 ### louis
 - aide au javascript et php de ses parti (statistique politique et participation éléctorale)
@@ -95,13 +96,13 @@ Le site propose deux thèmes : clair et sombre. les variables CSS changent autom
 - pas d'ia 
 
 ### valentin
-- pas d'ia en HTML et CSS et PHP (acceuille, header, strcuture, carte)
-- aide de l'ia pour patch des bug sur javascript et pour se rensigner (recherhce) sur certaine chose du code en lui meme afin de codé lels fichier sur mes parti (carte)
+- pas d'ia en HTML et CSS et PHP (acceuil, header, strcuture, carte)
+- aide de l'ia pour patch des bug sur javascript et pour se rensigner (recherhce) sur certaine chose du code en lui meme afin de codé les fichier sur mes parti (carte)
 - aide de l'ia pour le .htaccess
 - utilisation de l'ia pour la création de l'iamge de la baniere de index.php 
 
 
-## répartition du travaille :
+## répartition du travail :
 ### MVP1
 #### Jérémy
 - login [connexion, inscription, mots de passe oublié] (html, css & JS)
