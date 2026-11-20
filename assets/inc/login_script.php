@@ -1,17 +1,34 @@
 <?php
     require __DIR__ . '/db_connect.php';
 
-    if (isset($_POST['login'])) {
-        if (isset($_POST["password"])) {
+    if (isset($_POST['id'])) {
+        if (isset($_POST['mdp'])) {
             $db = db_connect("DBLogin");
 
-            if(!$db->query("SELECT COUNT(*) FROM 'compte'")) {
+            if(!$db->query("SELECT COUNT(*) FROM compte")) {
                 echo "<h1>Erreur 500</h1>"; 
             }
             else {
-                //préparation de la requête
-                //vérification des infos de connexion
-                //mise en place de variables de session
+                //préparation d'une requête pour vérifier des identifiants
+                $query = $db->prepare("SELECT id_Compte FROM compte WHERE id_Compte = :id AND Mdp_Hash= :mdp");
+                $query->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
+                $query->bindValue(':mdp', $_POST['mdp'], PDO::PARAM_STR);
+
+                //éxécution de la requête
+                $query->execute();
+                $members_array = $query->fetchAll();
+
+                $row_count = count($members_array);
+
+                //Vérification qu'au moins un compte correspondant à été trouvé
+                if($row_count>0) 
+                {
+                    $member_row = $members_array[0];
+                    echo "connecté";
+                }
+                else {
+                    echo "Identifants incorrects";
+                }
             }
         }
     }
