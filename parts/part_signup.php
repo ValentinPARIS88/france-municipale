@@ -16,8 +16,8 @@
         </div>
         <label>Date de Naissance<input name="date" type="date" required></label>
         <label>Identifiant Unique<input name="id" type="number" required></label>
-        <label>Mot de Passe<input name="mpd" type="password" required></label>
-        <label>Confirmer Mot de Passe<input name="cmpd" type="password" required></label>
+        <label>Mot de Passe<input name="mdp" type="password" required></label>
+        <label>Confirmer Mot de Passe<input name="cmdp" type="password" required></label>
         <div class="form-actions">
             <button class="signup-submit" type="submit">S'inscrire</button>
         </div>
