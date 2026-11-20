@@ -1,7 +1,7 @@
 <div id = "login">
     <h1>Se connecter</h1>
     <h2>Connectez-vous à votre compte France Municipale pour accéder à vos services</h2>
-    <form data-action="login">
+    <form data-action="login" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
         <h2>Connexion</h2>
         <label>Identifiant Unique<input name="id" type="number" required></label>
         <label class="mdp">Mot de Passe<input name="mpd" type="password" required></label>
