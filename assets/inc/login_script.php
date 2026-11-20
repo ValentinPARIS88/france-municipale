@@ -1,6 +1,9 @@
 <?php
     require __DIR__ . '/db_connect.php';
 
+    //chargement de la session
+    session_start();
+
     if (isset($_POST['id'])) {
         if (isset($_POST['mdp'])) {
             $db = db_connect("DBLogin");
@@ -24,7 +27,7 @@
                 if($row_count>0) 
                 {
                     $member_row = $members_array[0];
-                    echo "connecté";
+                    $_SESSION['compte'] = $member_row;
                 }
                 else {
                     echo "Identifants incorrects";
