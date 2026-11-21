@@ -11,7 +11,6 @@ CREATE USER
 'DBL'@'127.0.0.1' IDENTIFIED BY 'LY$SVy1q12XNGY)#?]MtC6L$ddG7ZV',
 'DBLogin'@'127.0.0.1' IDENTIFIED BY 'y+OCPI&wOX^r1*?)}G,werj5UdtKt<',
 'DBLoginPermission'@'127.0.0.1' IDENTIFIED BY '~&KWqFw)4[:C#t>qU5dGdkh?PN>{$~',
-'DBElecteur'@'127.0.0.1' IDENTIFIED BY '*S#_g&=>NW;!7ZN~;ZRPUN51ePN@@{',
 'DBListe'@'127.0.0.1' IDENTIFIED BY '1piz5Par!&X}If}W&)HH{y9!.y,3~=',
 'DBCommune'@'127.0.0.1' IDENTIFIED BY 'wRn.Gu*v6y(-tR4,K6XR<+_)I<q0LM',
 'DBElection'@'127.0.0.1' IDENTIFIED BY '~3-]3;*CP+%S2pn;(J%eR#C$kD_ii5';
@@ -37,10 +36,10 @@ GRANT SELECT ON france_municipale_db.election_secteur TO 'DBL'@'127.0.0.1';
 GRANT SELECT (id_Compte, Nom, Prenom, Sexe, Date_Naissance, Mdp_Hash)
 ON france_municipale_db.compte TO 'DBLogin'@'127.0.0.1';
 
-GRANT INSERT (Nom, Prenom, Sexe, Date_Naissance, Mdp_Hash)
+GRANT INSERT (id_Compte, Nom, Prenom, Sexe, Date_Naissance, Mdp_Hash)
 ON france_municipale_db.compte TO 'DBLogin'@'127.0.0.1';
 
-GRANT UPDATE (Nom, Prenom, Sexe, Mdp_Hash)
+GRANT UPDATE (Nom, Prenom, Sexe, Date_Naissance, Mdp_Hash)
 ON france_municipale_db.compte TO 'DBLogin'@'127.0.0.1';
 
 
@@ -56,32 +55,16 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 ON france_municipale_db.compte_ministere TO 'DBLoginPermission'@'127.0.0.1';
 
 GRANT SELECT, INSERT, UPDATE, DELETE
-ON france_municipale_db.compte_prefecture TO 'DBLoginPermission'@'127.0.0.1';
-
-GRANT SELECT, INSERT, UPDATE, DELETE
 ON france_municipale_db.compte_tribunal TO 'DBLoginPermission'@'127.0.0.1';
+
+GRANT SELECT, INSERT, UPDATE
+ON france_municipale_db.compte_electeur TO 'DBLoginPermission'@'127.0.0.1';
 
 GRANT SELECT (id_Compte)
 ON france_municipale_db.compte TO 'DBLoginPermission'@'127.0.0.1';
 
-GRANT SELECT (id_Departement)
-ON france_municipale_db.prefecture TO 'DBLoginPermission'@'127.0.0.1';
-
 GRANT SELECT (id_Conseil_Municipal)
 ON france_municipale_db.conseil_municipal TO 'DBLoginPermission'@'127.0.0.1';
-
-
--- DBElecteur : consultation et gestion des informations de l'électeur
-
-GRANT SELECT (id_Compte, Nom, Prenom, Sexe, Date_Naissance)
-ON france_municipale_db.compte TO 'DBElecteur'@'127.0.0.1';
-
-GRANT UPDATE (Nom, Prenom, Sexe, Date_Naissance)
-ON france_municipale_db.compte TO 'DBElecteur'@'127.0.0.1';
-
-GRANT SELECT, INSERT, UPDATE
-ON france_municipale_db.compte_electeur TO 'DBElecteur'@'127.0.0.1';
-
 
 -- DBListe : gestion des listes, candidats et formations politiques
 
