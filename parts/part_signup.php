@@ -18,6 +18,7 @@
         <label>Identifiant Unique<input name="id" type="number" required></label>
         <label>Mot de Passe<input name="mdp" type="password" required></label>
         <label>Confirmer Mot de Passe<input name="cmdp" type="password" required></label>
+        <input type="hidden" name="action" value="signup">
         <div class="form-actions">
             <button class="signup-submit" type="submit">S'inscrire</button>
         </div>

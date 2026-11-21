@@ -5,6 +5,7 @@
         <h2>Connexion</h2>
         <label>Identifiant Unique<input name="id" type="number" required></label>
         <label class="mdp">Mot de Passe<input name="mdp" type="password" required></label>
+        <input type="hidden" name="action" value="login">
         <div class="form-actions">
             <a href="#" onclick='showDiv("mdpo");'>Mot de Passe oublié</a>
             <button class="login-submit" type="submit">Se connecter</button>
