@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : dim. 15 nov. 2026 à 12:35
+-- Généré le : ven. 20 nov. 2026 à 13:17
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
 
@@ -72076,13 +72076,10 @@ CREATE TABLE IF NOT EXISTS `compte_electeur` (
   `Code_INSEE_Commune` varchar(5) COLLATE utf8mb4_unicode_ci NOT NULL,
   `Code_INSEE_Arrondissement` varchar(5) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `Numero_Secteur` int DEFAULT NULL,
-  `Lien_Fichier_signature_av` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `a_vote` tinyint DEFAULT '0',
-  `Lien_Fichier_signature_ap` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `token` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id_Compte`),
   UNIQUE KEY `Code_Electeur` (`Code_Electeur`),
-  UNIQUE KEY `Lien_Fichier_signature_av` (`Lien_Fichier_signature_av`),
-  UNIQUE KEY `Lien_Fichier_signature_ap` (`Lien_Fichier_signature_ap`),
   KEY `Code_INSEE_Arrondissement` (`Code_INSEE_Arrondissement`),
   KEY `Code_INSEE_Commune` (`Code_INSEE_Commune`,`Numero_Secteur`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
