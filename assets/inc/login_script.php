@@ -39,7 +39,7 @@
 
     function get_perms():void {
         //établissement de la connexion à la bdd
-        $db = db_connect("DBLogin");
+        $db = db_connect("DBLoginPermission");
 
         //initialisation des roles
         $_SESSION['roles'] = [];
