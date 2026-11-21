@@ -7,7 +7,7 @@
         <label>Prénom<input name="prenom" type="text" required></label>
         <p>Genre</p>
         <div class="genre">
-            <input type="radio" id="m" name="genre" value="m">
+            <input type="radio" id="m" name="genre" value="m"required>
             <label for="m">M</label>
             <input type="radio" id="f" name="genre" value="f">
             <label for="f">F</label>
