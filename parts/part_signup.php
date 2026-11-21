@@ -1,7 +1,7 @@
 <div id = "signup">
     <h1>S'inscrire</h1>
     <h2>Créez un compte France Municipale pour accéder aux services</h2>
-    <form data-action="signup">
+    <form data-action="signup" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
         <h2>Inscription</h2>
         <label>Nom<input name="nom" type="text" required></label>
         <label>Prénom<input name="prenom" type="text" required></label>
