@@ -51,35 +51,36 @@
         $perm = $stmt->fetchAll();
         if($perm !== false) {
             $_SESSION['roles'][] = "ELECTEUR";
-            return;
         }
 
         $stmt = $db->query("SELECT COUNT(*) FROM compte_maintenance WHERE id_Compte = $id");
         $perm = $stmt->fetchAll();
         if($perm !== false) {
             $_SESSION['roles'][] = "MAINTENANCE";
-            return;
         }
 
         $stmt = $db->query("SELECT COUNT(*) FROM compte_mairie WHERE id_Compte = $id");
         $perm = $stmt->fetchAll();
         if($perm !== false) {
             $_SESSION['roles'][] = "MAIRIE";
-            return;
         }
 
         $stmt = $db->query("SELECT COUNT(*) FROM compte_ministere WHERE id_Compte = $id");
         $perm = $stmt->fetchAll();
         if($perm !== false) {
             $_SESSION['roles'][] = "MINISTERE";
-            return;
         }
 
         $stmt = $db->query("SELECT COUNT(*) FROM compte_tribunal WHERE id_Compte = $id");
         $perm = $stmt->fetchAll();
         if($perm !== false) {
             $_SESSION['roles'][] = "TRIBUNAL";
-            return;
+        }
+
+        $stmt = $db->query("SELECT COUNT(*) FROM candidat WHERE id_Compte = $id");
+        $perm = $stmt->fetchAll();
+        if($perm !== false) {
+            $_SESSION['roles'][] = "CANDIDAT";
         }
     }
 ?>
