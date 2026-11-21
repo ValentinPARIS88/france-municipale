@@ -145,16 +145,12 @@ GRANT SELECT ON france_municipale_db.arrondissement TO 'DBCommune'@'127.0.0.1';
 GRANT SELECT ON france_municipale_db.secteur TO 'DBCommune'@'127.0.0.1';
 GRANT SELECT ON france_municipale_db.conseil_municipal TO 'DBCommune'@'127.0.0.1';
 
-GRANT INSERT (id_Departement, Nom_Departement, Nom_Region)
-ON france_municipale_db.prefecture TO 'DBCommune'@'127.0.0.1';
 
-GRANT UPDATE (Nom_Departement, Nom_Region)
-ON france_municipale_db.prefecture TO 'DBCommune'@'127.0.0.1';
 
-GRANT INSERT (Code_INSEE_Commune, Nom, Population, id_Departement, Nb_Sieges, id_Conseil_Municipal)
+GRANT INSERT (Code_INSEE_Commune, Nom, Population,  Nb_Sieges, id_Conseil_Municipal)
 ON france_municipale_db.commune TO 'DBCommune'@'127.0.0.1';
 
-GRANT UPDATE (Nom, Population, id_Departement, Nb_Sieges)
+GRANT UPDATE (Nom, Population,  Nb_Sieges)
 ON france_municipale_db.commune TO 'DBCommune'@'127.0.0.1';
 
 GRANT INSERT (Code_INSEE_Commune, id_Metropole)
