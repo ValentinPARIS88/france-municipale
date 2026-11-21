@@ -57,8 +57,14 @@ ON france_municipale_db.compte_ministere TO 'DBLoginPermission'@'127.0.0.1';
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON france_municipale_db.compte_tribunal TO 'DBLoginPermission'@'127.0.0.1';
 
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON france_municipale_db.compte_tribunal TO 'DBLoginPermission'@'127.0.0.1';
+
 GRANT SELECT, INSERT, UPDATE
 ON france_municipale_db.compte_electeur TO 'DBLoginPermission'@'127.0.0.1';
+
+GRANT SELECT, INSERT, UPDATE
+ON france_municipale_db.candidats TO 'DBLoginPermission'@'127.0.0.1';
 
 GRANT SELECT (id_Compte)
 ON france_municipale_db.compte TO 'DBLoginPermission'@'127.0.0.1';
