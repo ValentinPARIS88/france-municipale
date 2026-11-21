@@ -12,5 +12,6 @@
         <script src="/france-municipale/assets/js/search elec.js" search></script>
     </head>
     <body>
+        <?php require __DIR__ . '/../parts/part_header.php'; ?>
     </body>
 </html>
