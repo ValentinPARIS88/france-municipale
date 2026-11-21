@@ -1,0 +1,16 @@
+<!Doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Liste des élections — France Municipale</title>
+        <link rel="stylesheet" href="/france-municipale/assets/css/root.css">
+        <link rel="stylesheet" href="/france-municipale/assets/css/style.css">
+        <link rel="stylesheet" href="/france-municipale/assets/css/mon-espace.css">
+        <link rel="icon" href="/france-municipale/assets/img/logo/logo_light.png">
+        <script src="/france-municipale/assets/js/theme.js" defer></script>
+        <script src="/france-municipale/assets/js/search elec.js" search></script>
+    </head>
+    <body>
+    </body>
+</html>
