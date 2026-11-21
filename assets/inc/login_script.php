@@ -7,9 +7,10 @@
     if (isset($_POST['id'])) {
         if (isset($_POST['mdp'])) {
             $db = db_connect("DBLogin");
-
-            if(!$db->query("SELECT COUNT(*) FROM compte")) {
-                echo "<h1>Erreur 500</h1>"; 
+            if ($db === false) {
+                http_response_code(500);
+                echo "<h1>Erreur 500</h1>";
+                exit;
             }
             else {
                 //préparation d'une requête pour vérifier des identifiants
@@ -28,6 +29,7 @@
                 {
                     $compte = $comptes[0];
                     $_SESSION['compte'] = $compte;
+                    $db=null;
                     get_perms();
 
                 }
@@ -38,55 +40,41 @@
         }
     }
 
-    function get_perms():void {
-        //établissement de la connexion à la bdd
+    function get_perms() {
         $db = db_connect("DBLoginPermission");
-        if(!$db->query("SELECT COUNT(*) FROM compte_electeur")) {
-            echo "<h1>Erreur 500</h1>"; 
+        if ($db === false) {
+            http_response_code(500);
+            echo "<h1>Erreur 500</h1>";
+            exit;
         }
 
-        //initialisation des roles
-        $_SESSION['roles'] = [];
+        //asociation table/role
+        $tables = [
+            'compte_electeur'    => 'ELECTEUR',
+            'compte_maintenance' => 'MAINTENANCE',
+            'compte_mairie'      => 'MAIRIE',
+            'compte_ministere'   => 'MINISTERE',
+            'compte_tribunal'    => 'TRIBUNAL',
+            'candidats'          => 'CANDIDAT',
+        ];
 
-        //vérifications
-        $id = $_SESSION['compte']['id_Compte'];
+        $id = $db->quote($_SESSION['compte']['id_Compte']);
+        $roles = [];
 
-        $stmt = $db->query("SELECT COUNT(*) FROM compte_electeur WHERE id_Compte = '".$id."';");
-        $perm = $stmt->fetch();
-        if($perm !== false) {
-            $_SESSION['roles'][] = "ELECTEUR";
+        try {
+            foreach ($tables as $table => $role) {
+                $res = $db->query("SELECT 1 FROM `{$table}` WHERE id_Compte = {$id} LIMIT 1");
+                if ($res !== false && $res->fetchColumn() !== false) {
+                    $roles[] = $role;
+                }
+            }
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            http_response_code(500);
+            echo "<h1>Erreur 500</h1>";
+            exit;
         }
 
-        $stmt = $db->query("SELECT COUNT(*) FROM compte_maintenance WHERE id_Compte = '".$id."';");
-        $perm = $stmt->fetch();
-        if($perm !== false) {
-            $_SESSION['roles'][] = "MAINTENANCE";
-        }
-
-        $stmt = $db->query("SELECT COUNT(*) FROM compte_mairie WHERE id_Compte = '".$id."';");
-        $perm = $stmt->fetch();
-        if($perm !== false) {
-            $_SESSION['roles'][] = "MAIRIE";
-        }
-
-        $stmt = $db->query("SELECT COUNT(*) FROM compte_ministere WHERE id_Compte = '".$id."';");
-        $perm = $stmt->fetch();
-        if($perm !== false) {
-            $_SESSION['roles'][] = "MINISTERE";
-        }
-
-        $stmt = $db->query("SELECT COUNT(*) FROM compte_tribunal WHERE id_Compte = '".$id."';");
-        $perm = $stmt->fetch();
-        if($perm !== false) {
-            $_SESSION['roles'][] = "TRIBUNAL";
-        }
-
-        $stmt = $db->query("SELECT COUNT(*) FROM candidat WHERE id_Compte = '".$id."';");
-        $perm = $stmt->fetch();
-        if($perm !== false) {
-            $_SESSION['roles'][] = "CANDIDAT";
-        }
-
-        return;
+        $_SESSION['roles'] = $roles;
     }
 ?>
