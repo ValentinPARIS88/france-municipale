@@ -10,6 +10,18 @@
                 exit;
             }
 
+            //vérification de l'unicité de l'identifiant
+            $requete = $db->prepare("SELECT id_compte FROM compte WHERE id_Compte = :id");
+            $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
+            $requete->execute();
+            $comptes = $requete->fetchAll();
+
+            $nombre = count($comptes);
+            if ($nombre>0) {
+                echo "identifiant déjà utilisé";
+                exit;
+            }
+
             //préparation de la requête d'insertion dans la bdd
             $requete = $db->prepare("INSERT INTO compte(id_Compte,Nom,Prenom,Sexe,Date_Naissance,Mdp_Hash) VALUES(:id,:nom,:prenom,:sexe,:nat,:mdp)");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
@@ -28,6 +40,28 @@
                 exit;
             }
             $db->commit();
+
+            //récuperation du nouveau compte
+            $requete = $db->prepare("SELECT id_compte FROM compte WHERE id_Compte = :id");
+            $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
+            $requete->execute();
+            $comptes = $requete->fetchAll();
+
+            $nombre = count($comptes);
+
+            if($nombre>0) 
+            {
+                $compte = $comptes[0];
+                $_SESSION['compte'] = $compte;
+                $db=null;
+                get_perms();
+
+            }
+            else {
+                http_response_code(500);
+                echo "<h1>Erreur 500</h1>";
+                exit;
+            }
         }
         else {
             echo "les deux mots de passe doivent être identiques";
