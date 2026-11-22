@@ -26,6 +26,9 @@
                 exit;
             }
 
+            //hachage du mdp
+            $hash = cipher($_POST['mdp']);
+
             //préparation de la requête d'insertion dans la bdd
             $requete = $db->prepare("INSERT INTO compte(id_Compte,Nom,Prenom,Sexe,Date_Naissance,Mdp_Hash) VALUES(:id,:nom,:prenom,:sexe,:nat,:mdp)");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
@@ -33,7 +36,7 @@
             $requete->bindValue(':prenom', $_POST['prenom'], PDO::PARAM_STR);
             $requete->bindValue(':sexe', $_POST['genre'], PDO::PARAM_STR);
             $requete->bindValue(':nat', $_POST['date'], PDO::PARAM_STR);
-            $requete->bindValue(':mdp', $_POST['mdp'], PDO::PARAM_STR);
+            $requete->bindValue(':mdp', $hash, PDO::PARAM_STR);
 
             //éxécution de la requête
             try {

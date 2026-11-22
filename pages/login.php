@@ -23,6 +23,7 @@
             </script>
             <p class = "err" id = "err"></p>
             <?php require __DIR__ . '/../assets/inc/perms_script.php'; ?>
+            <?php require __DIR__ . '/../assets/inc/hash.php'; ?>
             <?php require __DIR__ . '/../assets/inc/login_script.php'; ?>
             <?php require __DIR__ . '/../assets/inc/signup_script.php'; ?>
         </main>

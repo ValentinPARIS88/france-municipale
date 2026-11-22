@@ -12,10 +12,13 @@
             exit;
         }
         else {
+            //hachage du mdp
+            $hash = cipher($_POST['mdp']);
+
             //préparation d'une requête pour vérifier des identifiants
             $requete = $db->prepare("SELECT id_Compte FROM compte WHERE id_Compte = :id AND Mdp_Hash= :mdp");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
-            $requete->bindValue(':mdp', $_POST['mdp'], PDO::PARAM_STR);
+            $requete->bindValue(':mdp', $hash, PDO::PARAM_STR);
 
             //éxécution de la requête
             $requete->execute();
