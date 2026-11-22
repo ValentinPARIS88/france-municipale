@@ -14,6 +14,7 @@
     <body>
         <?php require __DIR__ . '/../parts/part_header.php'; ?>
         <main class="login-main">
+            <?php require __DIR__ . '/../assets/inc/perms_script.php'; ?>
             <?php require __DIR__ . '/../assets/inc/login_script.php'; ?>
             <?php require __DIR__ . '/../assets/inc/signup_script.php'; ?>
             <?php require __DIR__ . '/../parts/part_login.php'; ?>
