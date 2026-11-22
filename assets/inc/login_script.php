@@ -31,7 +31,8 @@
                     $_SESSION['compte'] = $compte;
                     $db=null;
                     get_perms();
-
+                    header("Location: /france-municipale/mon_espace");
+                    exit;
                 }
                 else {
                     echo "Identifants incorrects";
