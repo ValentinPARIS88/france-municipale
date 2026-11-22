@@ -7,9 +7,9 @@
         <label class="mdp">Mot de Passe<input name="mdp" type="password" required></label>
         <input type="hidden" name="action" value="login">
         <div class="form-actions">
-            <a href="#" onclick='showDiv("mdpo");'>Mot de Passe oublié</a>
+            <a href="#" onclick='setErr("");showDiv("mdpo");'>Mot de Passe oublié</a>
             <button class="login-submit" type="submit">Se connecter</button>
         </div>
     </form>
-    <p>Pas encore inscrit ? <a href="#" onclick='showDiv("signup");'>Créer un compte</a></p>
+    <p>Pas encore inscrit ? <a href="#" onclick='setErr("");showDiv("signup");'>Créer un compte</a></p>
 </div>

@@ -18,7 +18,11 @@
 
             $nombre = count($comptes);
             if ($nombre>0) {
-                echo "identifiant déjà utilisé";
+                echo
+                '<script>
+                    setErr("Identifiant unique associé à un compte existant");
+                    showDiv("signup");
+                </script>';
                 exit;
             }
 
@@ -64,7 +68,11 @@
             }
         }
         else {
-            echo "les deux mots de passe doivent être identiques";
+            echo
+            '<script>
+                setErr("Les deux mots de passe doivent être égaux");
+                showDiv("signup");
+            </script>';
         }
     }
 ?>

@@ -10,19 +10,21 @@
         <link rel="icon" href="/france-municipale/assets/img/logo/logo_light.png">
         <script src="/france-municipale/assets/js/theme.js" defer></script>
         <script src="/france-municipale/assets/js/login divs.js" dynamic_div></script>
+        <script src="/france-municipale/assets/js/login err.js" dynamic_err></script>
     </head>
     <body>
         <?php require __DIR__ . '/../parts/part_header.php'; ?>
         <main class="login-main">
-            <?php require __DIR__ . '/../assets/inc/perms_script.php'; ?>
-            <?php require __DIR__ . '/../assets/inc/login_script.php'; ?>
-            <?php require __DIR__ . '/../assets/inc/signup_script.php'; ?>
             <?php require __DIR__ . '/../parts/part_login.php'; ?>
             <?php require __DIR__ . '/../parts/part_signup.php'; ?>
             <?php require __DIR__ . '/../parts/part_mdpo.php'; ?>
             <script>
                 showDiv("login");
             </script>
+            <p class = "err" id = "err"></p>
+            <?php require __DIR__ . '/../assets/inc/perms_script.php'; ?>
+            <?php require __DIR__ . '/../assets/inc/login_script.php'; ?>
+            <?php require __DIR__ . '/../assets/inc/signup_script.php'; ?>
         </main>
     </body>
 </html>

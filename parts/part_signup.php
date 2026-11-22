@@ -23,5 +23,5 @@
             <button class="signup-submit" type="submit">S'inscrire</button>
         </div>
     </form>
-    <p>Déjà inscrit ? <a href="#" onclick='showDiv("login");'>Se connecter</a></p>
+    <p>Déjà inscrit ? <a href="#" onclick='setErr("");showDiv("login");'>Se connecter</a></p>
 </div>

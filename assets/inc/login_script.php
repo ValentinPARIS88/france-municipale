@@ -33,7 +33,11 @@
 
             }
             else {
-                echo "Identifants incorrects";
+                echo
+                '<script>
+                    setErr("Identifiants incorrects");
+                    showDiv("login");
+                </script>';
             }
         }
     }
