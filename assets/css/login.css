@@ -1,12 +1,4 @@
 /* #region Login */
-.login-main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 95%;
-    margin: 0 auto;
-    padding: 0 0 0;
-}
 
 h1,h2,p{
     text-align: center;
@@ -127,11 +119,17 @@ main > div > form {
 .form-actions button {
     margin: 0 auto;
 }
+
+p.err {
+    font-size: 20px;
+    color: var(--couleur-danger);
+}
+
 /* #endregion */
 
 /* #region responsive */
 
-.login-main {
+main {
     width: min(100% - 32px, 960px);
     min-width: 0;
     padding: 18px 0 32px;
@@ -186,7 +184,7 @@ main > div > form {
 }
 
 @media (max-width: 600px) {
-    .login-main {
+    main {
         width: calc(100% - 24px);
         padding-top: 20px;
     }
