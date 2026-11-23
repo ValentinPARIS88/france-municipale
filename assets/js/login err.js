@@ -1,6 +1,11 @@
+
 function setErr(msg) {
-    let placeholder = document.getElementById("err_login");
-    placeholder.innerText = msg;
-    placeholder = document.getElementById("err__signup");
-    placeholder.innerText = msg;
+    let loginError = document.getElementById("err_login");
+    let signupError = document.getElementById("err__signup");
+    if (loginError) {
+        loginError.innerText = msg;
+    }
+    if (signupError) {
+        signupError.innerText = msg;
+    }
 }
