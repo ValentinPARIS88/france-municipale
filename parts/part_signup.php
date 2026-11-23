@@ -1,13 +1,14 @@
 <div id = "signup">
     <h1>S'inscrire</h1>
     <h2>Créez un compte France Municipale pour accéder aux services</h2>
-    <form data-action="signup">
+    <p class = "err" id = "err_signup"></p>
+    <form data-action="signup" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
         <h2>Inscription</h2>
         <label>Nom<input name="nom" type="text" required></label>
         <label>Prénom<input name="prenom" type="text" required></label>
         <p>Genre</p>
         <div class="genre">
-            <input type="radio" id="m" name="genre" value="m">
+            <input type="radio" id="m" name="genre" value="m"required>
             <label for="m">M</label>
             <input type="radio" id="f" name="genre" value="f">
             <label for="f">F</label>
@@ -18,9 +19,10 @@
         <label>Identifiant Unique<input name="id" type="number" required></label>
         <label>Mot de Passe<input name="mdp" type="password" required></label>
         <label>Confirmer Mot de Passe<input name="cmdp" type="password" required></label>
+        <input type="hidden" name="action" value="signup">
         <div class="form-actions">
             <button class="signup-submit" type="submit">S'inscrire</button>
         </div>
     </form>
-    <p>Déjà inscrit ? <a href="#" onclick='showDiv("login");'>Se connecter</a></p>
+    <p>Déjà inscrit ? <a href="#" onclick='setErr("");showDiv("login");'>Se connecter</a></p>
 </div>
