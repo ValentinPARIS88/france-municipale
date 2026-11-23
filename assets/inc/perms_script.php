@@ -2,7 +2,6 @@
     function get_perms() {
         $db = db_connect("DBLoginPermission");
         if ($db === false) {
-            http_response_code(500);
             echo "<h1>Erreur 500</h1>";
             exit;
         }
@@ -28,8 +27,6 @@
                 }
             }
         } catch (PDOException $e) {
-            error_log($e->getMessage());
-            http_response_code(500);
             echo "<h1>Erreur 500</h1>";
             exit;
         }

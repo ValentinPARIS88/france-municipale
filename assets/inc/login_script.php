@@ -4,7 +4,6 @@
     if (isset($_POST['action']) && $_POST['action'] == "login") {
         $db = db_connect("DBLogin");
         if ($db === false) {
-            http_response_code(500);
             echo "<h1>Erreur 500</h1>";
             exit;
         }
@@ -30,7 +29,8 @@
                 $_SESSION['compte'] = $compte;
                 $db=null;
                 get_perms();
-
+                header("Location: /france-municipale/mon_espace");
+                exit;
             }
             else {
                 echo

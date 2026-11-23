@@ -15,6 +15,10 @@
     <body>
         <?php session_start(); require __DIR__ . '/../parts/part_header.php'; ?>
         <main>
+            <?php require __DIR__ . '/../assets/inc/perms_script.php'; ?>
+            <?php require __DIR__ . '/../assets/inc/hash.php'; ?>
+            <?php require __DIR__ . '/../assets/inc/login_script.php'; ?>
+            <?php require __DIR__ . '/../assets/inc/signup_script.php'; ?>
             <?php require __DIR__ . '/../parts/part_login.php'; ?>
             <?php require __DIR__ . '/../parts/part_signup.php'; ?>
             <?php require __DIR__ . '/../parts/part_mdpo.php'; ?>
@@ -22,10 +26,6 @@
                 showDiv("login");
             </script>
             <p class = "err" id = "err"></p>
-            <?php require __DIR__ . '/../assets/inc/perms_script.php'; ?>
-            <?php require __DIR__ . '/../assets/inc/hash.php'; ?>
-            <?php require __DIR__ . '/../assets/inc/login_script.php'; ?>
-            <?php require __DIR__ . '/../assets/inc/signup_script.php'; ?>
         </main>
     </body>
 </html>
