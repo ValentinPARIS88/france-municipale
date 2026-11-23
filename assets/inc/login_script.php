@@ -33,11 +33,7 @@
                 exit;
             }
             else {
-                echo
-                '<script>
-                    setErr("Identifiants incorrects");
-                    showDiv("login");
-                </script>';
+                $login_error = "Identifiants incorrects";
             }
         }
     }
