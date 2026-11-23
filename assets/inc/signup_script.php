@@ -71,11 +71,7 @@
             }
         }
         else {
-            echo
-            '<script>
-                setErr("Les deux mots de passe doivent être égaux");
-                showDiv("signup");
-            </script>';
+            $signup_error = "Les deux mots de passe doivent être égaux";
         }
     }
 ?>
