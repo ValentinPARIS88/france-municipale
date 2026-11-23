@@ -13,7 +13,7 @@
         <script src="/france-municipale/assets/js/login err.js" dynamic_err></script>
     </head>
     <body>
-        <?php require __DIR__ . '/../parts/part_header.php'; ?>
+        <?php session_start(); require __DIR__ . '/../parts/part_header.php'; ?>
         <main>
             <?php require __DIR__ . '/../parts/part_login.php'; ?>
             <?php require __DIR__ . '/../parts/part_signup.php'; ?>

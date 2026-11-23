@@ -1,9 +1,6 @@
 <?php
     require __DIR__ . '/db_connect.php';
 
-    //chargement de la session
-    session_start();
-
     if (isset($_POST['action']) && $_POST['action'] == "login") {
         $db = db_connect("DBLogin");
         if ($db === false) {
