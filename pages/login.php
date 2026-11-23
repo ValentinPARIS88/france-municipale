@@ -25,12 +25,10 @@
             <script>
                 showDiv("login");
             </script>
-            <p class = "err" id = "err"></p>
         </main>
         <?php if (isset($login_error)) : ?>
         <script>
             setErr(<?= json_encode($login_error) ?>);
-            showDiv("login");
         </script>
         <?php endif; ?>
     </body>
