@@ -8,7 +8,7 @@ function calculerStatistiques(
     array $codesSelectionnes = []
 ): array
 {
-    $pdoElecteurs = db_connect('DBElecteur');
+    $pdoElecteurs = db_connect('DBLoginPermission');
 
     $codesCommunes = null;
     if ($niveau !== 'france') {
