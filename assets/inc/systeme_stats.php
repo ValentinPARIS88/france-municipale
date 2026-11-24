@@ -32,7 +32,7 @@ function calculerStatistiques(
             $rechercheCommunes->execute(['identifiant' => $identifiant]);
 
             $codesCommunes = array_column(
-                $rechercheCommunes->fetchAll(),
+                $rechercheCommunes->fetchAll(PDO::FETCH_ASSOC),
                 'Code_INSEE_Commune'
             );
         }
@@ -87,35 +87,58 @@ function calculerStatistiques(
 
     $requete = $pdoElecteurs->prepare("
         SELECT
-            e.id_Compte,
-            e.a_vote
+            COUNT(*) AS total,
+            COALESCE(SUM(CASE WHEN e.a_vote = 1 THEN 1 ELSE 0 END), 0) AS votants
         FROM compte_electeur e
-        INNER JOIN compte c ON c.id_Compte = e.id_Compte
         $where
     ");
 
     $requete->execute($parametres);
-    $electeurs = $requete->fetchAll(PDO::FETCH_ASSOC);
+    $resultat = $requete->fetch(PDO::FETCH_ASSOC);
 
-    $total = count($electeurs);
-    $votants = 0;
+    $total = (int) $resultat['total'];
+    $votants = (int) $resultat['votants'];
 
-    $identifiants = [];
+    $tailleLot = 5000;
+    $dernierId = 0;
+    $aujourdHui = new DateTimeImmutable('today');
 
-    foreach ($electeurs as $electeur) {
-        $identifiants[] = (int) $electeur['id_Compte'];
+    do {
 
-        if ((int) $electeur['a_vote'] === 1) {
-            $votants++;
+        $conditionPagination = $where === ''
+            ? ' WHERE e.id_Compte > ?'
+            : $where . ' AND e.id_Compte > ?';
+
+        $requeteElecteurs = $pdoElecteurs->prepare("
+            SELECT
+                e.id_Compte,
+                e.a_vote
+            FROM compte_electeur e
+            $conditionPagination
+            ORDER BY e.id_Compte ASC
+            LIMIT $tailleLot
+        ");
+
+        $requeteElecteurs->execute(
+            array_merge($parametres, [$dernierId])
+        );
+
+        $electeurs = $requeteElecteurs->fetchAll(PDO::FETCH_ASSOC);
+
+        $nombreElecteurs = count($electeurs);
+
+        if ($nombreElecteurs === 0) {
+            break;
         }
-    }
 
-    $identifiants = array_values(array_unique($identifiants));
-    $informationsComptes = [];
+        $identifiants = array_values(array_unique(
+            array_column($electeurs, 'id_Compte')
+        ));
 
-    foreach (array_chunk($identifiants, 500) as $lot) {
-
-        $placeholdersComptes = implode(',', array_fill(0, count($lot), '?'));
+        $placeholdersComptes = implode(
+            ',',
+            array_fill(0, count($identifiants), '?')
+        );
 
         $requeteComptes = $pdoComptes->prepare("
             SELECT
@@ -126,83 +149,93 @@ function calculerStatistiques(
             WHERE id_Compte IN ($placeholdersComptes)
         ");
 
-        $requeteComptes->execute($lot);
+        $requeteComptes->execute($identifiants);
+
+        $informationsComptes = [];
 
         foreach ($requeteComptes->fetchAll(PDO::FETCH_ASSOC) as $compte) {
             $informationsComptes[(int) $compte['id_Compte']] = $compte;
         }
-    }
 
-    $aujourdHui = new DateTimeImmutable('today');
+        foreach ($electeurs as $electeur) {
 
-    foreach ($electeurs as $electeur) {
+            $idCompte = (int) $electeur['id_Compte'];
+            $dernierId = max($dernierId, $idCompte);
 
-        $idCompte = (int) $electeur['id_Compte'];
-        $aVote = (int) $electeur['a_vote'] === 1;
+            $aVote = (int) $electeur['a_vote'] === 1;
 
-        $compte = $informationsComptes[$idCompte] ?? [];
+            $compte = $informationsComptes[$idCompte] ?? [];
 
-        $sexe = strtoupper(trim($compte['Sexe'] ?? ''));
+            $sexe = strtoupper(trim($compte['Sexe'] ?? ''));
 
-        if ($sexe === 'M') {
-            $libelleGenre = 'Hommes';
-        } elseif ($sexe === 'F') {
-            $libelleGenre = 'Femmes';
-        } else {
-            $libelleGenre = 'Autre / non renseigné';
-        }
-
-        foreach ($genres as &$genre) {
-            if ($genre['libelle'] === $libelleGenre) {
-                $genre['total']++;
-
-                if ($aVote) {
-                    $genre['votants']++;
-                }
-
-                break;
+            if ($sexe === 'M') {
+                $libelleGenre = 'Hommes';
+            } elseif ($sexe === 'F') {
+                $libelleGenre = 'Femmes';
+            } else {
+                $libelleGenre = 'Autre / non renseigné';
             }
-        }
 
-        unset($genre);
+            foreach ($genres as &$genre) {
+                if ($genre['libelle'] === $libelleGenre) {
+                    $genre['total']++;
 
-        $dateNaissance = $compte['Date_Naissance'] ?? null;
+                    if ($aVote) {
+                        $genre['votants']++;
+                    }
 
-        if (empty($dateNaissance)) {
+                    break;
+                }
+            }
 
-            $trancheAge = '65 ans et plus';
+            unset($genre);
 
-        } else {
+            $dateNaissance = $compte['Date_Naissance'] ?? null;
 
-            try {
-                $naissance = new DateTimeImmutable($dateNaissance);
-                $age = $naissance->diff($aujourdHui)->invert
-                    ? -$naissance->diff($aujourdHui)->y
-                    : $naissance->diff($aujourdHui)->y;
+            if (empty($dateNaissance)) {
 
-                if ($age < 25) {
-                    $trancheAge = '18-24 ans';
-                } elseif ($age < 35) {
-                    $trancheAge = '25-34 ans';
-                } elseif ($age < 50) {
-                    $trancheAge = '35-49 ans';
-                } elseif ($age < 65) {
-                    $trancheAge = '50-64 ans';
-                } else {
+                $trancheAge = '65 ans et plus';
+
+            } else {
+
+                try {
+
+                    $naissance = new DateTimeImmutable($dateNaissance);
+
+                    if ($naissance > $aujourdHui) {
+                        $trancheAge = '18-24 ans';
+                    } else {
+
+                        $age = $naissance->diff($aujourdHui)->y;
+
+                        if ($age < 25) {
+                            $trancheAge = '18-24 ans';
+                        } elseif ($age < 35) {
+                            $trancheAge = '25-34 ans';
+                        } elseif ($age < 50) {
+                            $trancheAge = '35-49 ans';
+                        } elseif ($age < 65) {
+                            $trancheAge = '50-64 ans';
+                        } else {
+                            $trancheAge = '65 ans et plus';
+                        }
+                    }
+
+                } catch (Exception $e) {
                     $trancheAge = '65 ans et plus';
                 }
+            }
 
-            } catch (Exception $e) {
-                $trancheAge = '65 ans et plus';
+            $tranchesAge[$trancheAge]['total']++;
+
+            if ($aVote) {
+                $tranchesAge[$trancheAge]['votants']++;
             }
         }
 
-        $tranchesAge[$trancheAge]['total']++;
+        unset($electeurs, $informationsComptes, $identifiants);
 
-        if ($aVote) {
-            $tranchesAge[$trancheAge]['votants']++;
-        }
-    }
+    } while ($nombreElecteurs === $tailleLot);
 
     $ages = [];
 
@@ -252,7 +285,7 @@ function calculerStatistiques(
                     'votes' => (int) $ligne['votes']
                 ];
             },
-            $requetePartis->fetchAll()
+            $requetePartis->fetchAll(PDO::FETCH_ASSOC)
         );
 
         $totalVotesPartis = array_sum(array_column($partis, 'votes'));
