@@ -134,7 +134,10 @@ function InteractionsCarte() {
                     retablirCouleur(path);
                 });
                 departementSelectionne = departement;
+                window.departementSelectionneCode = departement.id;
+                window.communeSelectionnee = null;
                 titreCarte.textContent = `${departement.getAttribute('inkscape:label')} (${departement.id})`;
+                console.log('Département sélectionné :', window.departementSelectionneCode);
             });
 
             const communes = departement.querySelectorAll('path');
@@ -226,9 +229,14 @@ function InteractionsCarte() {
                 }
             });
             regionSelectionnee = region;
+            window.regionSelectionneeCode = region.id;
+            window.departementSelectionneCode = null;
+            window.communeSelectionnee = null;
+            window.cartefrance = false;
             titreCarte.textContent = region.getAttribute('inkscape:label');
             carteEnZoom = true;
             boutonRetour.style.display = 'block';
+            console.log('Région sélectionnée :', window.regionSelectionneeCode);
         });
     });
     // #endregion
@@ -241,45 +249,78 @@ function reinitialiserCarte() {
     const carte = carteContenu.querySelector('svg');
     const boutonRetour = document.getElementById('retour-carte');
     const titreCarte = document.getElementById('carte-titre');
-    if (departementSelectionne !== null) {
+
+    // Retour commune -> département
+    if (communeSelectionnee !== null) {
+        const ancienneCommune = carte.querySelector(
+            `#${CSS.escape(communeSelectionnee)}`
+        );
+
+        if (ancienneCommune) {
+            retablirCouleur(ancienneCommune);
+        }
+
+        communeSelectionnee = null;
+        window.communeSelectionnee = null;
+
         document.getElementById('informations-commune').style.display = 'none';
+
+        console.log('Retour au département :', window.departementSelectionneCode);
+        return;
+    }
+
+    // Retour département -> région
+    if (departementSelectionne !== null) {
         departementsRegionSelectionnee.forEach(departement => {
             departement.style.display = '';
         });
-        if (communeSelectionnee !== null) {
-            const ancienneCommune = carte.querySelector(
-                `#${CSS.escape(communeSelectionnee)}`
-            );
-            if (ancienneCommune) {
-                retablirCouleur(ancienneCommune);
-            }
-        }
-        communeSelectionnee = null;
-        window.communeSelectionnee = null;
+
         retirerGroupeZoom(groupeZoomDepartement, departementSelectionne);
         groupeZoomDepartement = null;
+
         departementSelectionne.querySelectorAll('path').forEach(path => {
             retablirCouleur(path);
         });
+
         departementSelectionne = null;
+        window.departementSelectionneCode = null;
+        window.communeSelectionnee = null;
+
         titreCarte.textContent = regionSelectionnee.getAttribute('inkscape:label');
+
+        console.log('Retour à la région :', window.regionSelectionneeCode);
         return;
     }
+
+    // Retour région -> France
     if (regionSelectionnee !== null) {
         retirerGroupeZoom(groupeZoomRegion, regionSelectionnee);
         groupeZoomRegion = null;
+
         const regions = carte.querySelectorAll(':scope > g');
+
         regions.forEach(region => {
             region.style.display = '';
         });
+
         departementsRegionSelectionnee.forEach(departement => {
             departement.style.display = '';
         });
+
         departementsRegionSelectionnee = [];
+
         regionSelectionnee = null;
         carteEnZoom = false;
+
+        window.regionSelectionneeCode = null;
+        window.departementSelectionneCode = null;
+        window.communeSelectionnee = null;
+        window.cartefrance = true;
+
         boutonRetour.style.display = 'none';
         titreCarte.textContent = 'France';
+
+        console.log('Toutes les sélections ont été réinitialisées');
     }
 }
 
@@ -309,7 +350,9 @@ async function chargerInformationsCommune(codeINSEE) {
         document.getElementById('info-nom').textContent = donnees.nom;
         document.getElementById('info-insee').textContent = donnees.insee;
         document.getElementById('info-population').textContent =
-            donnees.population.toLocaleString('fr-FR') + ' habitants';
+            donnees.population != null
+                ? Number(donnees.population).toLocaleString('fr-FR') + ' habitants'
+                : 'Non renseignée';
         document.getElementById('info-maire').textContent = donnees.maire;
         document.getElementById('info-sieges').textContent =
             donnees.sieges ?? 'Non renseigné';
@@ -325,4 +368,8 @@ async function chargerInformationsCommune(codeINSEE) {
 }
 
 // #endregion
+
 window.communeSelectionnee = null;
+window.regionSelectionneeCode = null;
+window.departementSelectionneCode = null;
+window.cartefrance = true;
