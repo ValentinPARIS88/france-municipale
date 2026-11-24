@@ -53,12 +53,6 @@ function db_connect(string $compte = 'DBL'): PDO
             'password' => 'DB_MAIN_DBLOGINPERMISSION_PASSWORD'
         ],
 
-        'DBElecteur' => [
-            'prefix' => 'DB_MAIN',
-            'user' => 'DB_MAIN_DBELECTEUR_USER',
-            'password' => 'DB_MAIN_DBELECTEUR_PASSWORD'
-        ],
-
         'DBListe' => [
             'prefix' => 'DB_MAIN',
             'user' => 'DB_MAIN_DBLISTE_USER',
