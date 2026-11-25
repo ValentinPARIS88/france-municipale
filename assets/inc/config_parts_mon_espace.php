@@ -19,7 +19,6 @@ $config_parts = [
     'MAIRIE' => [
         'part_ME_gestion_politique.php',
         'part_ME_gerer_listes_candidats.php',
-        'part_ME_gerer_election.php',
         'part_ME_gestion_elections.php',
         'part_ME_gestion_citoyens.php',
         'part_ME_messagerie.php',
@@ -29,8 +28,7 @@ $config_parts = [
         'part_ME_gestion_politique.php',
         'part_ME_carte.php',
         'part_ME_gestion_elections_nationale.php',
-        'part_ME_gestion_mairie.php',
-        'part_ME_gestion_maintenance.php',
+        'part_ME_gestion_compte.php',
     ],
 
     'TRIBUNAL' => [
@@ -46,11 +44,7 @@ $config_parts = [
         'part_ME_gerer_listes_candidats_generale.php',
         'part_ME_gestion_citoyens_generale.php',
         'part_ME_support.php',
-        'part_ME_gestion_mairie.php',
-        'part_ME_gestion_ministere.php',
-        'part_ME_gestion_justice.php',
-        'part_ME_gestion_maintenance.php',
-
+        'part_ME_gestion_compte.php',
     ],
 
 ];
