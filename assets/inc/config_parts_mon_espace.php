@@ -5,7 +5,7 @@ $roles = $_SESSION['roles'] ?? [];
 $config_parts = [
 
     'COMMUN' => [
-        'parts_devenir_candidats.php'
+        'parts_ME_devenir_candidats.php'
     ],
 
     'ELECTEUR' => [
@@ -15,15 +15,19 @@ $config_parts = [
     ],
 
     'MAIRIE' => [
+        'parts_ME_gestion_politique.php'
     ],
 
     'MINISTERE' => [
+        'parts_ME_gestion_politique.php'
     ],
 
     'TRIBUNAL' => [
+        'parts_ME_gestion_politique.php'
     ],
 
     'MAINTENANCE' => [
+        'parts_ME_gestion_politique.php'
     ],
 
 ];
@@ -43,7 +47,7 @@ foreach ($config_parts as $condition => $parts) {
         foreach ($parts as $part) {
 
             if (!in_array($part, $parts_chargees, true)) {
-                require_once __DIR__ . '/../parts/' . $part;
+                require_once __DIR__ . '/../../parts/' . $part;
                 $parts_chargees[] = $part;
             }
 

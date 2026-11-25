@@ -16,10 +16,9 @@ $roles = $_SESSION['roles'] ?? [];
         <script src="/france-municipale/assets/js/search elec.js" defer></script>
     </head>
     <body>
-        <?php
-        require __DIR__ . '/../parts/part_header.php'; ?>
+        <?php require __DIR__ . '/../parts/part_header.php'; ?>
         <main>
-            <?php require __DIR__ . '/charger_parts_mon_espace.php'; ?>
+            <?php require_once __DIR__ . '/../assets/inc/config_parts_mon_espace.php'; ?>
         </main>
     </body>
 </html>
