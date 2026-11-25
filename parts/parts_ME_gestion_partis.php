@@ -1,1 +1,0 @@
-parts_ME_gestion_partis

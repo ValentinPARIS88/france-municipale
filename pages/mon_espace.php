@@ -20,5 +20,6 @@ $roles = $_SESSION['roles'] ?? [];
         <main>
             <?php require_once __DIR__ . '/../assets/inc/config_parts_mon_espace.php'; ?>
         </main>
+        <?php require __DIR__ . '/../parts/part_footer.php'; ?>
     </body>
 </html>
