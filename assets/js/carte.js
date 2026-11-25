@@ -164,9 +164,10 @@ function InteractionsCarte() {
                 });
 
                 departementSelectionne = departement;
-
-                titreCarte.textContent =
-                    `${departement.getAttribute('inkscape:label')} (${departement.id})`;
+                window.departementSelectionneCode = departement.id;
+                window.communeSelectionnee = null;
+                titreCarte.textContent = `${departement.getAttribute('inkscape:label')} (${departement.id})`;
+                console.log('Département sélectionné :', window.departementSelectionneCode);
             });
 
             const communes = departement.querySelectorAll('path');
@@ -277,9 +278,14 @@ function InteractionsCarte() {
             });
 
             regionSelectionnee = region;
+            window.regionSelectionneeCode = region.id;
+            window.departementSelectionneCode = null;
+            window.communeSelectionnee = null;
+            window.cartefrance = false;
             titreCarte.textContent = region.getAttribute('inkscape:label');
             carteEnZoom = true;
             boutonRetour.style.display = 'block';
+            console.log('Région sélectionnée :', window.regionSelectionneeCode);
         });
     });
 }
@@ -294,25 +300,30 @@ function reinitialiserCarte() {
     const boutonRetour = document.getElementById('retour-carte');
     const titreCarte = document.getElementById('carte-titre');
 
-    if (departementSelectionne !== null) {
-        document.getElementById('informations-commune').style.display = 'none';
+    // Retour commune -> département
+    if (communeSelectionnee !== null) {
+        const ancienneCommune = carte.querySelector(
+            `#${CSS.escape(communeSelectionnee)}`
+        );
 
-        departementsRegionSelectionnee.forEach(departement => {
-            departement.style.display = '';
-        });
-
-        if (communeSelectionnee !== null) {
-            const ancienneCommune = carte.querySelector(
-                `#${CSS.escape(communeSelectionnee)}`
-            );
-
-            if (ancienneCommune) {
-                retablirCouleur(ancienneCommune);
-            }
+        if (ancienneCommune) {
+            retablirCouleur(ancienneCommune);
         }
 
         communeSelectionnee = null;
         window.communeSelectionnee = null;
+
+        document.getElementById('informations-commune').style.display = 'none';
+
+        console.log('Retour au département :', window.departementSelectionneCode);
+        return;
+    }
+
+    // Retour département -> région
+    if (departementSelectionne !== null) {
+        departementsRegionSelectionnee.forEach(departement => {
+            departement.style.display = '';
+        });
 
         retirerGroupeZoom(groupeZoomDepartement, departementSelectionne);
         groupeZoomDepartement = null;
@@ -322,12 +333,16 @@ function reinitialiserCarte() {
         });
 
         departementSelectionne = null;
+        window.departementSelectionneCode = null;
+        window.communeSelectionnee = null;
 
         titreCarte.textContent = regionSelectionnee.getAttribute('inkscape:label');
 
+        console.log('Retour à la région :', window.regionSelectionneeCode);
         return;
     }
 
+    // Retour région -> France
     if (regionSelectionnee !== null) {
         retirerGroupeZoom(groupeZoomRegion, regionSelectionnee);
         groupeZoomRegion = null;
@@ -343,11 +358,19 @@ function reinitialiserCarte() {
         });
 
         departementsRegionSelectionnee = [];
+
         regionSelectionnee = null;
         carteEnZoom = false;
 
+        window.regionSelectionneeCode = null;
+        window.departementSelectionneCode = null;
+        window.communeSelectionnee = null;
+        window.cartefrance = true;
+
         boutonRetour.style.display = 'none';
         titreCarte.textContent = 'France';
+
+        console.log('Toutes les sélections ont été réinitialisées');
     }
 }
 
@@ -377,8 +400,9 @@ async function chargerInformationsCommune(codeINSEE) {
         document.getElementById('info-insee').textContent = donnees.insee;
 
         document.getElementById('info-population').textContent =
-            donnees.population.toLocaleString('fr-FR') + ' habitants';
-
+            donnees.population != null
+                ? Number(donnees.population).toLocaleString('fr-FR') + ' habitants'
+                : 'Non renseignée';
         document.getElementById('info-maire').textContent = donnees.maire;
 
         document.getElementById('info-sieges').textContent =
@@ -393,177 +417,7 @@ async function chargerInformationsCommune(codeINSEE) {
 
 // #endregion
 
-// #region Recherche de communes
-
-function initialiserRechercheCommune() {
-    const svg = document.querySelector('#carte-contenu svg');
-    const recherche = document.getElementById('recherche-commune');
-    const resultats = document.querySelector('.resultats-recherche');
-
-    if (!svg || !recherche || !resultats) {
-        console.error('Éléments de recherche introuvables.');
-        return;
-    }
-
-    const cheminsCommunes = svg.querySelectorAll('path[id]');
-    const communes = [];
-
-    cheminsCommunes.forEach(element => {
-        const label = element.getAttribute('inkscape:label');
-
-        if (!label) {
-            return;
-        }
-
-        const correspondance = label.match(/^(\S+)\s+(.+?)\s+(\d+)$/);
-
-        if (!correspondance) {
-            return;
-        }
-
-        communes.push({
-            code: element.id,
-            nom: correspondance[2],
-            population: correspondance[3],
-            element: element
-        });
-    });
-
-    function normaliserTexte(texte) {
-        return texte
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase()
-            .trim();
-    }
-
-    recherche.addEventListener('input', () => {
-        const texteRecherche = normaliserTexte(recherche.value);
-
-        resultats.innerHTML = '';
-
-        if (texteRecherche.length === 0) {
-            resultats.style.display = 'none';
-            return;
-        }
-
-        const communesTrouvees = communes.filter(commune => {
-            const nom = normaliserTexte(commune.nom);
-            const code = normaliserTexte(commune.code);
-
-            return nom.includes(texteRecherche) || code.includes(texteRecherche);
-        }).slice(0, 10);
-
-        if (communesTrouvees.length === 0) {
-            resultats.style.display = 'none';
-            return;
-        }
-
-        communesTrouvees.forEach(commune => {
-            const resultat = document.createElement('div');
-
-            resultat.classList.add('resultat-recherche');
-            resultat.textContent = `${commune.nom} (${commune.code})`;
-
-            resultat.addEventListener('click', () => {
-                recherche.value = commune.nom;
-                resultats.style.display = 'none';
-                selectionnerCommune(commune);
-            });
-
-            resultats.appendChild(resultat);
-        });
-
-        resultats.style.display = 'block';
-    });
-
-    document.addEventListener('click', event => {
-        if (
-            !recherche.contains(event.target) &&
-            !resultats.contains(event.target)
-        ) {
-            resultats.style.display = 'none';
-        }
-    });
-}
-
-function selectionnerCommune(commune) {
-    console.log('Commune recherchée :', commune.code);
-
-    const svg = document.querySelector('#carte-contenu svg');
-
-    if (!svg) {
-        console.error('Carte SVG introuvable.');
-        return;
-    }
-
-    const regions = regionsCarte;
-
-    const region = regions.find(element => {
-        return element.contains(commune.element);
-    });
-
-    if (!region) {
-        console.error('Région introuvable pour cette commune.');
-        return;
-    }
-
-    const departement = departementsCarte.find(element => {
-        return element.contains(commune.element);
-    });
-
-    if (!departement) {
-        console.error('Département introuvable pour cette commune.');
-        return;
-    }
-
-    if (regionSelectionnee !== null && regionSelectionnee !== region) {
-        if (departementSelectionne !== null) {
-            reinitialiserCarte();
-        }
-
-        reinitialiserCarte();
-    } else if (
-        departementSelectionne !== null &&
-        departementSelectionne !== departement
-    ) {
-        reinitialiserCarte();
-    }
-
-    if (regionSelectionnee === null) {
-        region.dispatchEvent(new MouseEvent('click', {
-            bubbles: true
-        }));
-
-        if (regionSelectionnee !== region) {
-            console.error('Échec du zoom régional.');
-            return;
-        }
-    }
-
-    if (departementSelectionne === null) {
-        departement.dispatchEvent(new MouseEvent('click', {
-            bubbles: true
-        }));
-
-        if (departementSelectionne !== departement) {
-            console.error('Échec du zoom départemental.');
-            return;
-        }
-    }
-
-    commune.element.dispatchEvent(new MouseEvent('click', {
-        bubbles: true
-    }));
-
-    if (communeSelectionnee !== commune.code) {
-        console.error('Échec de la sélection de la commune.');
-        return;
-    }
-
-    console.log('Commune sélectionnée avec succès :', commune.code);
-}
-
-// #endregion
-
 window.communeSelectionnee = null;
+window.regionSelectionneeCode = null;
+window.departementSelectionneCode = null;
+window.cartefrance = true;
