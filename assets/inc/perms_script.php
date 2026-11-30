@@ -1,6 +1,6 @@
 <?php
     function get_perms() {
-        $db = db_connect("DBLoginPermission");
+        $db = db_connect("DBLogin");
         if ($db === false) {
             echo "<h1>Erreur 500</h1>";
             exit;
