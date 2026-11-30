@@ -8,7 +8,7 @@ function calculerStatistiques(
     array $codesSelectionnes = []
 ): array {
 
-    $pdoElecteurs = db_connect('DBLoginPermission');
+    $pdoElecteurs = db_connect('DBCarte');
     $pdoComptes = db_connect('DBLogin');
 
     $codesCommunes = null;
@@ -19,13 +19,13 @@ function calculerStatistiques(
         } elseif ($niveau === 'commune') {
             $codesCommunes = [$identifiant];
         } else {
-            $pdoTerritoires = db_connect('DBCommune');
-            $colonne = $niveau === 'region' ? 'p.Nom_Region' : 'p.id_Departement';
+            $pdoTerritoires = db_connect('DBTerritoire');
+
+            $colonne = $niveau === 'region' ? 'c.reg' : 'c.dep';
 
             $rechercheCommunes = $pdoTerritoires->prepare("
                 SELECT c.Code_INSEE_Commune
                 FROM commune c
-                INNER JOIN prefecture p ON p.id_Departement = c.id_Departement
                 WHERE $colonne = :identifiant
             ");
 
@@ -247,7 +247,7 @@ function calculerStatistiques(
 
     if ($codesCommunes === null || $codesCommunes !== []) {
 
-        $pdoElection = db_connect('DBElection');
+        $pdoElection = db_connect('DBElections');
 
         $requetePartis = $pdoElection->prepare("
             SELECT

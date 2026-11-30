@@ -50,19 +50,36 @@ function actualiserRepartition(conteneurId, lignes, mode) {
 let requeteStatsEnCours = 0;
 
 function territoireSelectionne() {
-    const commune = window.communeSelectionnee;
-    if (commune) {
-        return { niveau: 'commune', id: commune };
+    if (window.communeSelectionnee !== null) {
+        return {
+            niveau: 'commune',
+            id: window.communeSelectionnee
+        };
     }
-    const titre = carteTitre.textContent.trim();
-    const departement = titre.match(/\(([^()]*)\)\s*$/);
-    if (departement !== null) {
-        return { niveau: 'departement', id: departement[1] };
+
+    if (window.departementSelectionneCode !== null) {
+        return {
+            niveau: 'departement',
+            id: window.departementSelectionneCode
+        };
     }
-    return titre === 'France'
-        ? { niveau: 'france' }
-        : { niveau: 'region', id: titre };
+
+    if (window.regionSelectionneeCode !== null) {
+        return {
+            niveau: 'region',
+            id: window.regionSelectionneeCode
+        };
+    }
+
+    if (window.cartefrance) {
+        return {
+            niveau: 'france'
+        };
+    }
+
+    return null;
 }
+
 
 async function actualiserStatistiques(territoire, codesCommunes = null) {
     const numeroRequete = ++requeteStatsEnCours;

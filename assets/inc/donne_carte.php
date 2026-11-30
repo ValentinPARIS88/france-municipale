@@ -16,8 +16,7 @@ try {
     }
 
     // Connexion aux bases de données
-    $pdoCommune = db_connect('DBL');
-    $pdoPermission = db_connect('DBLoginPermission');
+    $pdoCommune = db_connect('DBTerritoire');
     $pdoLogin = db_connect('DBLogin');
 
     // Récupération des informations de la commune
@@ -45,7 +44,7 @@ try {
     }
 
     // Récupération de l'identifiant du maire
-    $requeteIdMaire = $pdoPermission->prepare("
+    $requeteIdMaire = $pdoLogin->prepare("
         SELECT id_Compte
         FROM compte_mairie
         WHERE id_Conseil_Municipal = :idConseil

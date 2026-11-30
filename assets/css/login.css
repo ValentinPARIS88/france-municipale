@@ -24,7 +24,7 @@ form {
 
 form h2{
     font-size: 30px;
-    color: var(--couleur-primary-light);
+    color: var(--couleur-title);
 }
 
 form:not(.genre) label{
@@ -112,6 +112,10 @@ main > div > form {
     color: var(--couleur-text);
 }
 
+.form-actions a {
+    color : var(--couleur-title);
+}
+
 .form-actions a:hover, .contact-login:hover {
     color : var(--couleur-secondary);
 }
@@ -123,6 +127,54 @@ main > div > form {
 p.err {
     font-size: 20px;
     color: var(--couleur-danger);
+}
+
+.auth-form input:not([type="hidden"]) {
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    margin-top: 8px;
+
+    background-color: var(--couleur-bg);
+    color: var(--couleur-text);
+
+    border: 1px solid var(--couleur-border-bleu);
+    border-radius: 6px;
+
+    font-size: 15px;
+    outline: none;
+    transition: .25s;
+}
+
+.auth-form input:focus,
+.auth-form input:hover {
+    border-color: var(--couleur-secondary);
+    box-shadow: 0 0 3px var(--couleur-secondary);
+}
+
+.auth-form .genre input {
+    width: auto;
+    margin: 0 5px 0 0;
+    accent-color: var(--couleur-primary);
+}
+
+.auth-form button {
+    background-color: var(--couleur-primary);
+    color: white;
+    border-radius: 6px;
+    padding: 9px 16px;
+    border: none;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.auth-form button:hover {
+    background-color: var(--couleur-primary-hover);
+}
+
+input::placeholder {
+    color: #999;
+    font-style: italic;
 }
 
 /* #endregion */

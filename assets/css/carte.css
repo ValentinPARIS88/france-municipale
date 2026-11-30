@@ -78,8 +78,9 @@
     font-size: 15px;
 }
 
-.recherche-commune:focus {
+.recherche-commune:focus, .recherche-commune:hover {
     border-color: var(--couleur-secondary-hover);
+    outline: none;
 }
 
 .resultats-recherche {
