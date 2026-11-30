@@ -11,7 +11,7 @@
             }
 
             //vérification de l'unicité de l'identifiant
-            $requete = $db->prepare("SELECT id_compte FROM compte WHERE id_Compte = :id");
+            $requete = $db->prepare("SELECT id_Compte FROM compte WHERE id_Compte = :id");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
             $requete->execute();
             $comptes = $requete->fetchAll();
@@ -34,7 +34,7 @@
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
             $requete->bindValue(':nom', $_POST['nom'], PDO::PARAM_STR);
             $requete->bindValue(':prenom', $_POST['prenom'], PDO::PARAM_STR);
-            $requete->bindValue(':sexe', $_POST['genre'], PDO::PARAM_STR);
+            $requete->bindValue(':sexe', strtoupper($_POST['genre']), PDO::PARAM_STR);
             $requete->bindValue(':nat', $_POST['date'], PDO::PARAM_STR);
             $requete->bindValue(':mdp', $hash, PDO::PARAM_STR);
 
@@ -46,22 +46,20 @@
                 echo "<h1>Erreur 500</h1>";
                 exit;
             }
-            $db->commit();
 
             //récuperation du nouveau compte
-            $requete = $db->prepare("SELECT id_compte FROM compte WHERE id_Compte = :id");
+            $requete = $db->prepare("SELECT id_Compte FROM compte WHERE id_Compte = :id");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
             $requete->execute();
-            $comptes = $requete->fetchAll();
+            $compte = $requete->fetch(PDO::FETCH_ASSOC);
 
-            $nombre = count($comptes);
-
-            if($nombre>0) 
+            if($compte) 
             {
-                $compte = $comptes[0];
                 $_SESSION['compte'] = $compte;
                 $db=null;
                 get_perms();
+                header("Location: /france-municipale/");
+                exit;
 
             }
             else {
