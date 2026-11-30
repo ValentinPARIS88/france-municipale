@@ -165,6 +165,7 @@ function InteractionsCarte() {
 
                 departementSelectionne = departement;
                 window.departementSelectionneCode = departement.id;
+                window.regionSelectionneeCode = null;
                 window.communeSelectionnee = null;
                 titreCarte.textContent = `${departement.getAttribute('inkscape:label')} (${departement.id})`;
                 console.log('Département sélectionné :', window.departementSelectionneCode);
