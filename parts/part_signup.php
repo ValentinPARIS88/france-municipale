@@ -2,7 +2,7 @@
     <h1>S'inscrire</h1>
     <h2>Créez un compte France Municipale pour accéder aux services</h2>
     <p class = "err" id = "err_signup"></p>
-    <form class="auth-form" data-action="signup" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
+    <form class="auth-form" data-action="signup" action="/france-municipale/connexion" method="post">
         <h2>Inscription</h2>
         <label>Nom<input name="nom" type="text" required></label>
         <label>Prénom<input name="prenom" type="text" required></label>

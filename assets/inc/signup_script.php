@@ -11,7 +11,7 @@
             }
 
             //vérification de l'unicité de l'identifiant
-            $requete = $db->prepare("SELECT id_compte FROM compte WHERE id_Compte = :id");
+            $requete = $db->prepare("SELECT id_Compte FROM compte WHERE id_Compte = :id");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
             $requete->execute();
             $comptes = $requete->fetchAll();
@@ -46,22 +46,20 @@
                 echo "<h1>Erreur 500</h1>";
                 exit;
             }
-            $db->commit();
 
             //récuperation du nouveau compte
-            $requete = $db->prepare("SELECT id_compte FROM compte WHERE id_Compte = :id");
+            $requete = $db->prepare("SELECT id_Compte FROM compte WHERE id_Compte = :id");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
             $requete->execute();
-            $comptes = $requete->fetchAll();
+            $compte = $requete->fetch(PDO::FETCH_ASSOC);
 
-            $nombre = count($comptes);
-
-            if($nombre>0) 
+            if($compte) 
             {
-                $compte = $comptes[0];
                 $_SESSION['compte'] = $compte;
                 $db=null;
                 get_perms();
+                header("Location: /france-municipale/");
+                exit;
 
             }
             else {
