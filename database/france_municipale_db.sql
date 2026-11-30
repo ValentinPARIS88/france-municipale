@@ -488525,6 +488525,10 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 ON france_municipale_db.compte_tribunal
 TO 'DBLogin'@'127.0.0.1';
 
+GRANT SELECT
+ON france_municipale_db.candidats
+TO 'DBLogin'@'127.0.0.1';
+
 
 -- =====================================================
 -- 2. CARTES ET STATISTIQUES
