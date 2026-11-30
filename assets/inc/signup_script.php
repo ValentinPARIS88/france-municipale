@@ -34,7 +34,7 @@
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
             $requete->bindValue(':nom', $_POST['nom'], PDO::PARAM_STR);
             $requete->bindValue(':prenom', $_POST['prenom'], PDO::PARAM_STR);
-            $requete->bindValue(':sexe', $_POST['genre'], PDO::PARAM_STR);
+            $requete->bindValue(':sexe', strtoupper($_POST['genre']), PDO::PARAM_STR);
             $requete->bindValue(':nat', $_POST['date'], PDO::PARAM_STR);
             $requete->bindValue(':mdp', $hash, PDO::PARAM_STR);
 
