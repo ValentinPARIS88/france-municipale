@@ -94,3 +94,79 @@
         initialiserTheme();
     }
 })();
+
+
+(function () {
+
+    "use strict";
+    const UP_KEYS = [
+        "ArrowUp",
+        "PageUp",
+        "Home",
+        "Numpad8",
+        "Numpad9",
+        "Numpad7"
+    ];
+    const DOWN_KEYS = [
+        "ArrowDown",
+        "PageDown",
+        "End",
+        "Numpad2",
+        "Numpad3",
+        "Numpad1"
+    ];
+    const SCROLL_KEYS = [
+        "Space",
+        "Numpad0"
+    ];
+    function isTyping(element) {
+        if (!element) return false;
+        const tag = element.tagName;
+        return (
+            tag === "INPUT" ||
+            tag === "TEXTAREA" ||
+            tag === "SELECT" ||
+            element.isContentEditable
+        );
+    }
+    function protectScroll(event) {
+        if (isTyping(event.target)) return;
+        if (event.ctrlKey || event.altKey || event.metaKey) return;
+        const scrollTop = window.scrollY;
+        const maxScroll = Math.max(
+            0,
+            document.documentElement.scrollHeight - window.innerHeight
+        );
+        if (
+            scrollTop <= 0 &&
+            UP_KEYS.includes(event.code)
+        ) {
+            event.preventDefault();
+            return;
+        }
+        if (
+            scrollTop >= maxScroll &&
+            DOWN_KEYS.includes(event.code)
+        ) {
+            event.preventDefault();
+            return;
+        }
+        if (
+            scrollTop >= maxScroll &&
+            SCROLL_KEYS.includes(event.code)
+        ) {
+            event.preventDefault();
+            return;
+        }
+        if (
+            scrollTop <= 0 &&
+            event.code === "Space" &&
+            event.shiftKey
+        ) {
+            event.preventDefault();
+        }
+    }
+    window.addEventListener("keydown", protectScroll, {
+        passive: false
+    });
+})();

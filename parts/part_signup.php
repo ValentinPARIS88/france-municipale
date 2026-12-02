@@ -8,11 +8,11 @@
         <label>Prénom<input name="prenom" type="text" required></label>
         <p>Genre</p>
         <div class="genre">
-            <input type="radio" id="m" name="genre" value="m"required>
+            <input class="genre_signup" type="radio" id="m" name="genre" value="m"required>
             <label for="m">M</label>
-            <input type="radio" id="f" name="genre" value="f">
+            <input class="genre_signup" type="radio" id="f" name="genre" value="f">
             <label for="f">F</label>
-            <input type="radio" id="x" name="genre" value="x">
+            <input class="genre_signup" type="radio" id="x" name="genre" value="x">
             <label for="x">X</label>
         </div>
         <label>Date de Naissance<input name="date" type="date" required></label>
