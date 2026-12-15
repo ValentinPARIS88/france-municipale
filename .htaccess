@@ -1,6 +1,10 @@
-Options -MultiViews
+Options -MultiViews -Indexes
 RewriteEngine On
 DirectoryIndex pages/index.php
+# protect de l'access, parts et db
+RewriteRule ^assets/.*\.(php[0-9]?|phtml|phar)$ - [F,NC,L]
+RewriteRule ^assets/(.*/)?\. - [F,L]
+RewriteRule ^assets/.*\.(env|ini|log|sql|bak|old|backup|conf)$ - [F,NC,L]
 RewriteRule ^login/?$ /france-municipale/connexion [R=302,L]
 RewriteRule ^$ pages/index.php [L]
 RewriteCond %{REQUEST_FILENAME} -f [OR]

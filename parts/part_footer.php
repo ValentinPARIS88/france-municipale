@@ -11,7 +11,7 @@
             <h3>Information</h3>
             <a href="CGU">Conditions génerales d'utilisation </a><br />
             <a href="PDC">Politique de confidentialité </a><br />
-            <a href="mention légal">Mention légal</a><br />
+            <a href="mention légal">Mention légales</a><br />
             <a href="cookie">Politique de Cookie</a>
 
         </div>
