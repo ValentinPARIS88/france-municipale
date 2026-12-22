@@ -48,19 +48,27 @@
             }
 
             //récuperation du nouveau compte
-            $requete = $db->prepare("SELECT id_Compte FROM compte WHERE id_Compte = :id");
+            $requete = $db->prepare("SELECT id_Compte, Prenom FROM compte WHERE id_Compte = :id");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
             $requete->execute();
             $compte = $requete->fetch(PDO::FETCH_ASSOC);
 
-            if($compte) 
+            if ($compte)
             {
-                $_SESSION['compte'] = $compte;
-                $db=null;
+                // Sécurisation de la session après inscription
+                session_regenerate_id(true);
+
+                // Enregistrement du compte dans la session
+                $_SESSION['compte'] = [
+                    'id_Compte' => $compte['id_Compte'],
+                    'Prenom' => $compte['Prenom']
+                ];
+
+                $db = null;
                 get_perms();
+
                 header("Location: /france-municipale/");
                 exit;
-
             }
             else {
                 http_response_code(500);

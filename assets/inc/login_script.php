@@ -11,7 +11,7 @@
         }
         else {
             //récupération du compte correspondant à l'identifiant
-            $requete = $db->prepare("SELECT id_Compte, Mdp_Hash FROM compte WHERE id_Compte = :id");
+            $requete = $db->prepare("SELECT id_Compte, Prenom, Mdp_Hash FROM compte WHERE id_Compte = :id");
             $requete->bindValue(':id', $_POST['id'], PDO::PARAM_STR);
 
             //éxécution de la requête
@@ -21,8 +21,11 @@
             //Vérification du mot de passe
             if ($compte && hash_equals($compte['Mdp_Hash'], cipher($_POST['mdp']))) 
             {
+                session_regenerate_id(true);
+                
                 $_SESSION['compte'] = [
-                    'id_Compte' => $compte['id_Compte']
+                    'id_Compte' => $compte['id_Compte'],
+                    'Prenom' => $compte['Prenom']
                 ];
 
                 $db = null;

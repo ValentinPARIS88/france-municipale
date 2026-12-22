@@ -1,3 +1,26 @@
+<?php
+if (
+    ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
+    && isset($_POST['action'])
+    && $_POST['action'] === 'deconnexion'
+) {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $jeton_session = $_SESSION['csrf_deconnexion'] ?? '';
+    $jeton_formulaire = $_POST['csrf_token'] ?? '';
+    if (
+        !is_string($jeton_session)
+        || !is_string($jeton_formulaire)
+        || $jeton_session === ''
+        || !hash_equals($jeton_session, $jeton_formulaire)
+    ) {
+        http_response_code(403);
+        exit("Demande de déconnexion invalide.");
+    }
+    require __DIR__ . '/../assets/inc/deconnexion_script.php';
+}
+?>
 <!Doctype html>
 <html lang="fr">
     <head>

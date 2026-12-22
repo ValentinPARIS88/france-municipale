@@ -1,4 +1,9 @@
-<?php session_start();
+<?php
+session_start();
+if (!isset($_SESSION['compte']['id_Compte'])) {
+    header("Location: /france-municipale/connexion");
+    exit;
+}
 $roles = $_SESSION['roles'] ?? [];
 ?>
 

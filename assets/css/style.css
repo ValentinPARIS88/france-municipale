@@ -218,6 +218,178 @@ nav li:focus-within>ul {
     );
     pointer-events: none;
 }
+
+.account-dropdown {
+    position: relative;
+    z-index: 1100;
+}
+
+.account-dropdown details {
+    position: relative;
+}
+
+.account-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px 4px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    color: var(--couleur-title);
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    transition: color 0.2s ease;
+}
+
+.account-dropdown-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.account-dropdown-trigger:hover {
+    color: var(--couleur-secondary);
+}
+
+.account-dropdown-trigger::after {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+
+    transform: translateY(-2px) rotate(45deg);
+
+    transition: transform 0.2s ease;
+}
+
+.account-dropdown details[open] .account-dropdown-trigger::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.account-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 230px;
+
+    padding: 8px;
+    margin: 0;
+
+    list-style: none;
+
+    background: var(--couleur-card);
+
+    border: 1px solid var(--couleur-border-bleu);
+    border-radius: 10px;
+
+    box-shadow: var(--ombre-card-hover);
+
+    z-index: 1200;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-7px);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.account-dropdown details[open] > .account-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.account-dropdown-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.account-dropdown-menu li + li {
+    margin-top: 5px;
+    padding-top: 5px;
+
+    border-top: 1px solid var(--couleur-border-bleu);
+}
+
+.account-dropdown-menu form {
+    width: 100%;
+    margin: 0;
+}
+
+.account-dropdown-menu a,
+.account-dropdown-menu button {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    padding: 11px 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+
+    color: var(--couleur-text);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: left;
+    text-decoration: none;
+    text-transform: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.account-dropdown-menu a {
+    color: var(--couleur-title);
+}
+
+.account-dropdown-menu a:hover {
+    background: var(--couleur-primary);
+    color: #FFFFFF;
+}
+
+.account-dropdown-menu button {
+    color: var(--couleur-danger);
+}
+
+.account-dropdown-menu button:hover {
+    background: var(--couleur-danger);
+    color: #FFFFFF;
+}
+
+.account-dropdown-trigger:focus-visible,
+.account-dropdown-menu a:focus-visible,
+.account-dropdown-menu button:focus-visible {
+    outline: 2px solid var(--couleur-primary-light);
+    outline-offset: 3px;
+}
 /* #endregion */
 
 /* #region footer */
@@ -610,5 +782,25 @@ nav li:focus-within>ul {
     .header-actions {
         gap: 6px;
     }
+}
+
+@media (max-width: 600px) {
+
+    .account-dropdown-trigger {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .account-dropdown-menu {
+        min-width: 175px;
+        width: 205px;
+    }
+
+    .account-dropdown-menu a,
+    .account-dropdown-menu button {
+        padding: 12px;
+        font-size: 13px;
+    }
+
 }
 /* #endregion */
