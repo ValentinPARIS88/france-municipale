@@ -9,7 +9,7 @@ if ($est_connecte && (!isset($_SESSION['csrf_deconnexion']) || !is_string($_SESS
 ?>
 <header>
     <a href="/france-municipale/" aria-label="Accueil France Municipale">
-        <img src="assets/img/logo/logo_light.png" alt="" class="site-logo">
+        <img src="/france-municipale/assets/img/logo/logo_light.png" alt="" class="site-logo">
         <span>FRANCE<br>MUNICIPALE</span>
     </a>
     <div>

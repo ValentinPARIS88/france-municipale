@@ -1,5 +1,223 @@
 /* #region générale */
 
+.mon-espace-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: calc(100vh - 70px);
+    margin: 0;
+    padding: 0;
+    gap: 0;
+}
+
+.mon-espace-menu {
+    background: var(--couleur-card);
+    border-right: 1px solid var(--couleur-border-bleu);
+    padding: 25px 14px;
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+    border-radius: 0;
+}
+
+.mon-espace-menu h2 {
+    color: var(--couleur-title);
+    font-size: 22px;
+    font-weight: 700;
+    padding: 0 12px 22px;
+    margin: 0 0 18px;
+    border-bottom: 1px solid var(--couleur-border-bleu);
+}
+
+.mon-espace-menu-groupe {
+    border: none;
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+.mon-espace-menu-groupe summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 13px 12px;
+    color: var(--couleur-title);
+    font-weight: 600;
+    font-size: 15px;
+    list-style: none;
+    border-radius: 6px;
+    outline: none;
+    transition: color 0.2s ease;
+}
+
+.mon-espace-menu-groupe summary::-webkit-details-marker {
+    display: none;
+}
+
+.mon-espace-menu-groupe summary::before {
+    content: "▦";
+    font-size: 16px;
+    color: var(--couleur-primary);
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.mon-espace-menu-groupe summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.mon-espace-menu-groupe[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.mon-espace-menu-groupe summary:hover {
+    color: var(--couleur-primary);
+    background: transparent;
+}
+
+.mon-espace-menu-groupe summary:focus,
+.mon-espace-menu-groupe summary:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+
+.mon-espace-menu-groupe nav {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 0 12px 34px;
+    gap: 2px;
+}
+
+.mon-espace-menu-groupe nav a {
+    position: relative;
+    display: block;
+    padding: 10px 0 10px 12px;
+    color: var(--couleur-text);
+    font-size: 13px;
+    text-decoration: none;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+
+.mon-espace-menu-groupe nav a + a {
+    border-top: 1px solid var(--couleur-border-bleu);
+}
+
+.mon-espace-menu-groupe nav a:hover {
+    background: transparent !important;
+    color: var(--couleur-secondary) !important;
+    border-radius: 0;
+}
+
+.mon-espace-menu-groupe nav a.actif {
+    color: var(--couleur-title);
+    font-weight: 600;
+    background: transparent;
+}
+
+.mon-espace-menu-groupe nav a.actif::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 17px;
+    background: var(--couleur-primary);
+    border-radius: 2px;
+}
+
+.mon-espace-menu-groupe nav a:focus,
+.mon-espace-menu-groupe nav a:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+
+.mon-espace-contenu {
+    min-width: 0;
+    padding: 30px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+.mon-espace-menu h2 a {
+    color: var(--couleur-title) !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+}
+
+.mon-espace-menu-groupe summary {
+    color: var(--couleur-title) !important;
+    text-transform: none !important;
+}
+
+.mon-espace-menu-groupe summary:hover {
+    color: var(--couleur-secondary) !important;
+    background: transparent !important;
+}
+
+.mon-espace-menu-groupe nav a {
+    display: block !important;
+    width: 100%;
+    padding: 10px 0 10px 12px !important;
+    color: var(--couleur-text) !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+}
+
+.mon-espace-menu-groupe nav a:hover {
+    color: var(--couleur-secondary) !important;
+    background: transparent !important;
+}
+
+.mon-espace-menu-groupe nav a.actif {
+    color: var(--couleur-title) !important;
+    background: transparent !important;
+}
+
+.mon-espace-menu-groupe nav a.actif:hover {
+    color: var(--couleur-secondary) !important;
+}
+
+
+@media (max-width: 800px) {
+    .mon-espace-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .mon-espace-menu {
+        position: relative;
+        top: 0;
+        height: auto;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--couleur-border-bleu);
+    }
+
+    .mon-espace-contenu {
+        padding: 20px;
+    }
+}
+
 /* #endregion */
 
 /* #region gestion compte actuelle */

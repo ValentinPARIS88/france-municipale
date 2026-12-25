@@ -1,6 +1,7 @@
 Options -MultiViews -Indexes
 RewriteEngine On
 DirectoryIndex pages/index.php
+
 # protect de l'access, parts et db
 RewriteRule ^assets/.*\.(php[0-9]?|phtml|phar)$ - [F,NC,L]
 RewriteRule ^assets/(.*/)?\. - [F,L]
@@ -11,6 +12,7 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 RewriteRule ^connexion/?$ pages/login.php [L]
+RewriteRule ^mon_espace/([^/]+)/?$ pages/mon_espace.php?part=$1 [L]
 RewriteRule ^([^/]+)/?$ pages/$1.php [L]
 
 # pour la carte, jérémy merci de pas touché ^^ (-valentin)

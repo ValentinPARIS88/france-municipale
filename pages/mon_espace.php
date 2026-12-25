@@ -22,7 +22,7 @@ $roles = $_SESSION['roles'] ?? [];
     </head>
     <body>
         <?php require __DIR__ . '/../parts/part_header.php'; ?>
-        <main>
+        <main class="mon-espace">
             <?php require_once __DIR__ . '/../assets/inc/config_parts_mon_espace.php'; ?>
         </main>
         <?php require __DIR__ . '/../parts/part_footer.php'; ?>
