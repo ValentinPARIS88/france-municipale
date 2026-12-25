@@ -31,7 +31,7 @@
                 $db = null;
                 get_perms();
 
-                header("Location: /france-municipale/mon_espace");
+                header("Location: /france-municipale/mon-espace");
                 exit;
             }
             else {

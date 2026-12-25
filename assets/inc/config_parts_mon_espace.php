@@ -168,13 +168,13 @@ $part_active = $nom_part_active === 'mon_espace' ? '' : ($noms_parts[$nom_part_a
 
 <div class="mon-espace-layout">
     <aside class="mon-espace-menu">
-        <h2><a href="/france-municipale/mon_espace">Mon espace</a></h2>
+        <h2><a href="/france-municipale/mon-espace">Mon espace</a></h2>
         <?php foreach ($menu_visible as $menu): ?>
             <details class="mon-espace-menu-groupe" <?= in_array($part_active, array_column($menu['sous_menus'], 'part'), true) ? 'open' : '' ?>>
                 <summary><?= htmlspecialchars($menu['titre'], ENT_QUOTES, 'UTF-8') ?></summary>
                 <nav>
                     <?php foreach ($menu['sous_menus'] as $sous_menu): ?>
-                        <a href="/france-municipale/mon_espace/<?= urlencode(str_replace(' ', '_', $sous_menu['titre'])) ?>" class="<?= $part_active === $sous_menu['part'] ? 'actif' : '' ?>"><?= htmlspecialchars($sous_menu['titre'], ENT_QUOTES, 'UTF-8') ?></a>
+                        <a href="/france-municipale/mon-espace/<?= urlencode(str_replace(' ', '_', $sous_menu['titre'])) ?>" class="<?= $part_active === $sous_menu['part'] ? 'actif' : '' ?>"><?= htmlspecialchars($sous_menu['titre'], ENT_QUOTES, 'UTF-8') ?></a>
                     <?php endforeach; ?>
                 </nav>
             </details>

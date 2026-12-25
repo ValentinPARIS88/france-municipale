@@ -12,7 +12,8 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 RewriteRule ^connexion/?$ pages/login.php [L]
-RewriteRule ^mon_espace/([^/]+)/?$ pages/mon_espace.php?part=$1 [L]
+RewriteRule ^mon-espace/?$ pages/mon_espace.php [L]
+RewriteRule ^mon-espace/([^/]+)/?$ pages/mon_espace.php?part=$1 [L]
 RewriteRule ^([^/]+)/?$ pages/$1.php [L]
 
 # pour la carte, jérémy merci de pas touché ^^ (-valentin)

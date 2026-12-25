@@ -32,7 +32,7 @@ if ($est_connecte && (!isset($_SESSION['csrf_deconnexion']) || !is_string($_SESS
                     [
                         'type' => 'lien',
                         'label' => 'Mon espace',
-                        'url' => '/france-municipale/mon_espace'
+                        'url' => '/france-municipale/mon-espace'
                     ],
                     [
                         'type' => 'deconnexion',

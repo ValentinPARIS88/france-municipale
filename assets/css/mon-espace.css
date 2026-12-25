@@ -190,7 +190,7 @@
 }
 
 .mon-espace-menu-groupe nav a.actif {
-    color: var(--couleur-title) !important;
+    color: var(--couleur-secondary) !important;
     background: transparent !important;
 }
 
